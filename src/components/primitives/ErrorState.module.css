@@ -1,0 +1,31 @@
+.error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-7) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 2px solid color-mix(in srgb, var(--color-error-berry) 40%, transparent);
+  background: color-mix(in srgb, var(--color-error-berry) 6%, var(--color-surface));
+}
+
+.title {
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  letter-spacing: 0;
+  color: var(--color-error-berry);
+}
+
+.description {
+  color: var(--color-text);
+  max-width: 36rem;
+}
+
+.actions {
+  margin-block-start: var(--space-3);
+}
+
+.correlation {
+  margin-block-start: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}

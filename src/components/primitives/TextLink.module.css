@@ -1,0 +1,31 @@
+.link {
+  display: inline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.default {
+  color: var(--color-text);
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.default:hover {
+  color: var(--color-accent-strong);
+}
+
+.accent {
+  color: var(--color-accent-strong);
+  text-decoration-color: currentColor;
+}
+
+.accent:hover {
+  color: var(--color-journey-coral);
+}

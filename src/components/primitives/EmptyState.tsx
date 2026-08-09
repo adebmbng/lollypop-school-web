@@ -1,0 +1,18 @@
+import type { ReactNode } from 'react';
+import styles from './EmptyState.module.css';
+
+export interface EmptyStateProps {
+  title: string;
+  description?: string;
+  children?: ReactNode;
+}
+
+export function EmptyState({ title, description, children }: EmptyStateProps) {
+  return (
+    <div className={styles.empty} role="status">
+      <h3 className={styles.title}>{title}</h3>
+      {description ? <p className={styles.description}>{description}</p> : null}
+      {children ? <div className={styles.actions}>{children}</div> : null}
+    </div>
+  );
+}

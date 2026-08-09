@@ -1159,7 +1159,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 
 - [x] Replace the Vite demo.
 - [x] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
-- [ ] Build accessible primitives and layout components.
+- [x] Build accessible primitives and layout components.
 - [ ] Add router, providers, root error boundary, not-found route, skip link, and focus management.
 - [ ] Implement reduced-motion hooks and motion tokens.
 - [ ] Create typed event content schema and fictional fixtures.
@@ -1728,3 +1728,37 @@ Open risks/blockers:
 Next recommended task:
 
 - Build accessible primitives and layout components.
+
+### 2026-08-09 — Phase 1: accessible primitives and layout components
+
+Completed:
+
+- Primitives: `Button` (variants primary/secondary/ghost, sizes, loading with `aria-busy`, `type="button"` default), `TextLink` (external handling), `Skeleton`, `EmptyState`, `ErrorState` (`role="alert"` + correlation id), `FieldError`, `FormField` (wires `id`, `aria-describedby`, `aria-invalid`).
+- Feedback: `Dialog` (modal, focus trap, Escape/backdrop/close-button dismiss, scroll lock, focus restore), `ToastProvider`/`useToast` + polite live region, `UpdateBanner`.
+- Layout: `Container` (narrow variant).
+- All components use CSS Modules + design tokens with 44px+ touch targets, visible focus, and reduced-motion safe animation.
+
+Files/areas changed:
+
+- `src/components/primitives/*`, `src/components/feedback/*`, `src/components/layout/Container*`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 4 files, 9 tests passed (Button, Dialog focus/escape, ErrorState, FormField ARIA wiring).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed.
+
+Decisions/assumptions:
+
+- FormField clones a single control child to inject ARIA wiring; documented in the component JSDoc.
+- Toasts live in an `aria-live` polite region and auto-dismiss.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add router, providers, root error boundary, not-found route, skip link, and focus management.
