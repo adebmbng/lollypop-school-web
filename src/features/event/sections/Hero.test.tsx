@@ -18,7 +18,7 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The Journey to Tomorrow');
     expect(screen.getByText('Jumat, 12 Juni 2026')).toBeInTheDocument();
     expect(screen.getByText(/9.00 – 11.00/)).toBeInTheDocument();
-    expect(screen.getByText('Rumah Tumbuh Aula (fictional)')).toBeInTheDocument();
+    expect(screen.getByText('Lollypop Preschool Bandung')).toBeInTheDocument();
   });
 
   it('offers RSVP and schedule actions', () => {

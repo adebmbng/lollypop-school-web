@@ -23,8 +23,8 @@ export function createSupabaseSeatRepository(db: SupabaseClient): SeatRepository
   return {
     async getLayout() {
       const layout: VenueLayout = {
-        id: 'meadow-hill-hall',
-        name: 'Meadow Hill Community Hall',
+        id: 'lollypop-preschool-bandung',
+        name: 'Lollypop Preschool Bandung',
         stageOrientation: 'front',
         rows: ['A', 'B', 'C', 'D', 'E'],
         seatsPerRow: 8,

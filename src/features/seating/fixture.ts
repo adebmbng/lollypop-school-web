@@ -1,9 +1,9 @@
 import type { Seat, VenueLayout } from './schema';
 
-/** Fictional venue layout for the dev fixture. */
+/** Fictional seat layout for the verified school location; not production inventory. */
 export const venueLayoutFixture: VenueLayout = {
-  id: 'meadow-hill-hall',
-  name: 'Meadow Hill Community Hall',
+  id: 'lollypop-preschool-bandung',
+  name: 'Lollypop Preschool Bandung',
   stageOrientation: 'front',
   rows: ['A', 'B', 'C', 'D', 'E'],
   seatsPerRow: 8,

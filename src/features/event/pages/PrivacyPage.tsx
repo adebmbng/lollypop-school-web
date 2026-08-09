@@ -31,8 +31,8 @@ export default function PrivacyPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about privacy? Email <strong>kg-graduation@lollypop.example</strong> and
-        we&apos;ll help.
+        Questions about privacy? Email <strong>info@lollypoppreschool.com</strong> and we&apos;ll
+        help.
       </p>
     </>
   );

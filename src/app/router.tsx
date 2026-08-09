@@ -9,12 +9,14 @@ const VenuePage = lazy(() => import('@/features/event/pages/VenuePage'));
 const PrivacyPage = lazy(() => import('@/features/event/pages/PrivacyPage'));
 const AccessibilityPage = lazy(() => import('@/features/event/pages/AccessibilityPage'));
 const OfflinePage = lazy(() => import('@/features/event/pages/OfflinePage'));
+const RsvpEntryPage = lazy(() => import('@/features/invitation/pages/RsvpEntryPage'));
 const InvitationPage = lazy(() => import('@/features/invitation/pages/InvitationPage'));
 const RsvpPage = lazy(() => import('@/features/invitation/pages/RsvpPage'));
 const ConfirmationPage = lazy(() => import('@/features/invitation/pages/ConfirmationPage'));
 const SeatsPage = lazy(() => import('@/features/seating/pages/SeatsPage'));
 const GraduateProfilePage = lazy(() => import('@/features/profile/pages/GraduateProfilePage'));
 const ScannerPage = lazy(() => import('@/features/profile/pages/ScannerPage'));
+const AdminPage = lazy(() => import('@/features/admin/pages/AdminPage'));
 
 // The playground ships only in development; the dead branch is tree-shaken
 // from the production bundle.
@@ -40,6 +42,8 @@ export function AppRoutes() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
         <Route path="/offline" element={<OfflinePage />} />
+        <Route path="/rsvp" element={<RsvpEntryPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="/i/:invitationToken" element={<InvitationPage />} />
         <Route path="/i/:invitationToken/rsvp" element={<RsvpPage />} />
         <Route path="/i/:invitationToken/seats" element={<SeatsPage />} />

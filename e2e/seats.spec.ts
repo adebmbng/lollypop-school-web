@@ -9,7 +9,7 @@ test.beforeEach(async () => {
 
 test('seat map renders with legend and accessible list', async ({ page }) => {
   await page.goto(`/i/${TOKEN}/seats`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Meadow Hill Community Hall');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lollypop Preschool Bandung');
   await expect(page.getByLabel('Seat legend')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Seat list' })).toBeVisible();
 });
@@ -29,7 +29,7 @@ test('selecting a seat and holding it works after accepting RSVP', async ({ page
 
   // Continue to seats.
   await page.getByRole('link', { name: 'Choose your seats' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Meadow Hill Community Hall');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Lollypop Preschool Bandung');
   const seatButton = page.getByRole('button', { name: /^A2/ }).first();
   await seatButton.click();
   await page.getByRole('button', { name: 'Hold selected seats' }).click();

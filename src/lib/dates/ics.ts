@@ -57,7 +57,7 @@ export function buildIcs(event: IcsEvent, now: Date = new Date()): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Lollypop School//The Journey to Tomorrow//EN',
+    'PRODID:-//Lollypop Preschool Bandung//The Journey to Tomorrow//EN',
     'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT',
     `UID:${event.uid}`,

@@ -77,7 +77,7 @@ export function Hero({ event }: { event: Event }) {
 
         <div className={styles.actions}>
           <Button asChild size="lg">
-            <a href="#rsvp">Reserve your place</a>
+            <Link to="/rsvp">Reserve your place</Link>
           </Button>
           <Button asChild variant="secondary" size="lg">
             <Link to="/schedule">View schedule</Link>

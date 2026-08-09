@@ -55,13 +55,16 @@ await step('seed event', async () => {
         slug: SLUG,
         name: 'The Journey to Tomorrow',
         theme_title: 'The Journey to Tomorrow',
-        description: 'An evening celebrating our kindergarten graduates.',
+        description:
+          'Join us for a joyful morning as our kindergarten graduates take their first big step toward tomorrow.',
         start_at: '2026-06-12T09:00:00+07:00',
         end_at: '2026-06-12T11:00:00+07:00',
         timezone: 'Asia/Jakarta',
-        venue_name: 'Rumah Tumbuh Aula (fictional)',
-        venue_address: 'Jalan Mawar Fiksi No. 12, Bandung (fictional)',
-        map_url: 'https://maps.google.com/?q=Meadow+Hill+Community+Hall',
+        venue_name: 'Lollypop Preschool Bandung',
+        venue_address:
+          'Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia',
+        map_url:
+          'https://www.google.com/maps/search/?api=1&query=Lollypop+Preschool+Bandung%2C+Jl.+Cipaganti+No.+47%2C+Bandung%2C+Jawa+Barat',
       },
       { onConflict: 'slug' },
     )
@@ -171,7 +174,7 @@ await step('seed venue_layout (reset)', async () => {
     .from('venue_layout')
     .insert({
       event_id: eventId,
-      name: 'Rumah Tumbuh Aula (fictional)',
+      name: 'Lollypop Preschool Bandung',
       stage_orientation: 'front',
       rows: ['A', 'B', 'C', 'D', 'E'],
       seats_per_row: 8,

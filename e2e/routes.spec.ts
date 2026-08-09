@@ -11,6 +11,8 @@ const ROUTES: { path: string; heading: string | RegExp }[] = [
   { path: '/privacy', heading: 'Your privacy, plainly' },
   { path: '/accessibility', heading: 'Welcoming everyone' },
   { path: '/offline', heading: "You're offline" },
+  { path: '/rsvp', heading: 'Find your invitation' },
+  { path: '/admin', heading: 'Admin workspace' },
 ];
 
 test('every public route renders its heading', async ({ page }) => {

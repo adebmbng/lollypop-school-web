@@ -2,11 +2,12 @@ import { eventSchema } from '@/features/event/schema';
 import type { Event } from '@/features/event/schema';
 
 /**
- * Fictional event fixture for Lollypop Preschool Bandung — every venue,
- * address, date, and contact value is invented and clearly marked as a
- * fixture. Replace with organizer-approved production data before launch (see
- * fixture policy). The school display name "Lollypop Preschool Bandung" is the
- * approved spelling and is covered by a content-integrity test.
+ * Development event fixture for Lollypop Preschool Bandung.
+ *
+ * The public school location and contact channel below are verified facts from
+ * the school's branch page and Indonesian education registry. The ceremony
+ * date, schedule, guest data, and operational arrangements remain fixtures
+ * until the organizer approves them for production (see fixture policy).
  */
 export const eventFixture: Event = eventSchema.parse({
   id: 'evt_kg_grad_2026',
@@ -22,15 +23,17 @@ export const eventFixture: Event = eventSchema.parse({
   timezone: 'Asia/Jakarta',
   doorsOpenAt: '2026-06-12T08:30:00+07:00',
   rsvpDeadline: '2026-06-05T23:59:00+07:00',
-  venueName: 'Rumah Tumbuh Aula (fictional)',
-  venueAddress: 'Jalan Mawar Fiksi No. 12, Bandung (fictional)',
-  mapUrl: 'https://example.com/map/rumah-tumbuh',
-  contactDisplayName: 'Ibu Ratna, Kepala TK (fictional)',
-  contactChannel: 'graduation@lollypop-bandung.example',
+  venueName: 'Lollypop Preschool Bandung',
+  venueAddress: 'Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia',
+  mapUrl:
+    'https://www.google.com/maps/search/?api=1&query=Lollypop+Preschool+Bandung%2C+Jl.+Cipaganti+No.+47%2C+Bandung%2C+Jawa+Barat',
+  contactDisplayName: 'Lollypop Preschool Bandung',
+  contactChannel: '0811 8818 188 · info@lollypoppreschool.com',
   dressGuidance: 'Sunday best. Kids are welcome to dress up as much as they like.',
-  arrivalGuidance: 'Doors open 30 minutes before the ceremony. Please arrive by start time.',
+  arrivalGuidance:
+    'Ceremony timing, parking, and drop-off arrangements require organizer confirmation.',
   accessibilitySummary:
-    'The hall is fully step-free with an accessible entrance, seating, and restrooms.',
+    'Please contact the school before the event to confirm step-free access and any seating needs.',
   locale: 'id-ID',
   status: 'published',
   seatingEnabled: false,
@@ -40,16 +43,17 @@ export const eventFixture: Event = eventSchema.parse({
     ogTitle: 'The Journey to Tomorrow — Lollypop Preschool Bandung Graduation',
     updates: [
       {
-        title: 'Info cuaca',
-        body: 'Jika hujan, upacara dipindahkan ke aula dalam ruangan. Pantau halaman ini untuk pembaruan.',
+        title: 'Planning note',
+        body: 'The school location is verified. Ceremony timing and event-day arrangements remain development fixtures until the organizer confirms them.',
       },
     ],
     venueNotes: {
-      parking: 'Tersedia parkir gratis di halaman, dengan area khusus di dekat pintu masuk.',
+      parking:
+        'Parking and drop-off arrangements are event-specific; please confirm them with the school before attending.',
       transport:
-        'Dapat dijangkau dengan transportasi umum; dari halte terdekat berjalan kaki sekitar 10 menit.',
+        'Use the map link for current directions and allow extra time for traffic on Jalan Cipaganti.',
       directionsNote:
-        'Dari pusat kota Bandung, arahkan ke Jalan Mawar. Aula berada di sisi kanan setelah jembatan, dengan pintu masuk bertingkat bebas.',
+        'The school is at Jl. Cipaganti No. 47, Bandung. Keep this address available if the map service is unavailable.',
     },
   },
 });

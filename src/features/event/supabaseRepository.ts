@@ -62,28 +62,30 @@ function mapRow(row: EventRow): Event {
     venueName: row.venue_name,
     venueAddress: row.venue_address,
     mapUrl: row.map_url,
-    contactDisplayName: 'The Organizing Team',
-    contactChannel: 'graduation@lollypop-bandung.example',
-    dressGuidance: '',
-    arrivalGuidance: '',
-    accessibilitySummary: '',
+    contactDisplayName: 'Lollypop Preschool Bandung',
+    contactChannel: '0811 8818 188 · info@lollypoppreschool.com',
+    dressGuidance: 'Event dress guidance is pending organizer confirmation.',
+    arrivalGuidance:
+      'Ceremony timing, parking, and drop-off arrangements require organizer confirmation.',
+    accessibilitySummary:
+      'Please contact the school before the event to confirm step-free access and any seating needs.',
     locale: 'id-ID',
     status: 'published',
     seatingEnabled: true,
     selfieRevealEnabled: false,
-    // Clearly-fictional arrival notes (the DB event table stores the core
-    // logistics; directions/parking/transport are marked fixtures until the
-    // organizer approves real Bandung content).
+    // The event table stores the verified public address and map link. Do not
+    // invent parking, transport, or access claims while event arrangements are
+    // still awaiting organizer confirmation.
     publicMetadata: {
       heroHeadline: 'Every big dream begins with one tiny step.',
       ogTitle: 'The Journey to Tomorrow — Lollypop Preschool Bandung Graduation',
       venueNotes: {
         parking:
-          'Tersedia parkir gratis di halaman, dengan area khusus di dekat pintu masuk (fictional).',
+          'Parking and drop-off arrangements are event-specific; please confirm them with the school before attending.',
         transport:
-          'Dapat dijangkau dengan transportasi umum; dari halte terdekat berjalan kaki sekitar 10 menit (fictional).',
+          'Use the map link for current directions and allow extra time for traffic on Jalan Cipaganti.',
         directionsNote:
-          'Dari pusat kota Bandung, arahkan ke Jalan Mawar. Aula berada di sisi kanan setelah jembatan (fictional).',
+          'The school is at Jl. Cipaganti No. 47, Bandung. Keep this address available if the map service is unavailable.',
       },
     },
   });

@@ -15,10 +15,13 @@ function Envelope({ onOpen }: { onOpen: () => void }) {
       <button
         type="button"
         className={styles.envelope}
-        onClick={() => setOpening(true)}
+        onClick={() => {
+          setOpening(true);
+          onOpen();
+        }}
         aria-label="Open your invitation"
       >
-        <span className={styles.seal}>Lollypop School</span>
+        <span className={styles.seal}>Lollypop Preschool Bandung</span>
       </button>
       {opening ? null : (
         <div className={styles.envelopeActions}>

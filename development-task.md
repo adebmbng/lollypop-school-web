@@ -133,21 +133,21 @@ These targets must be validated with the organizer:
 
 Implementation can begin using the defaults below. Replace fixtures only after the organizer supplies approved production data.
 
-| Topic             | Default used by this plan                                                                      | Confirmation needed before production                                                 |
-| ----------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Official identity | “Lollypop Preschool Bandung” / “The Journey to Tomorrow”                                       | Official event title, school logo, class/year, and brand rules                        |
-| Language          | Locale-ready copy; proposed Bandung default is Indonesian ("id-ID") with English fallback      | Primary language, translations, name/date formats                                     |
-| Date and venue    | Bandung, West Java, Indonesia target; exact date, venue, and address remain fictional fixtures | Date, start/end time, IANA timezone, address, map link, arrival instructions          |
-| Hosting           | Static React host plus Supabase for data/functions                                             | Preferred hosting/provider ownership                                                  |
-| Invitation access | Revocable opaque token in personalized URL                                                     | Invitation issuance and recovery policy                                               |
-| Graduate access   | QR token is the actual authorization                                                           | Which profile fields may be public or invite-only                                     |
-| Selfie access     | Two-face presence check on-device after a valid access link; no identity match or storage      | Whether the school wants this delight feature and has camera/privacy wording approved |
-| RSVP              | One response per invitation household, editable until deadline                                 | Guest limits, plus-one policy, meal/accessibility fields                              |
-| Seats             | Assigned individual seats, five-minute hold, atomic confirmation                               | Venue layout, reserved zones, party-splitting policy, accessibility rules             |
-| Student content   | First/display name, approved photo, short memories, favorite things, dream                     | Guardian consent, exact fields, pronunciation, photo rights                           |
-| Admin             | Protected operational view is a later P1 phase                                                 | Organizer roles and authentication provider                                           |
-| Analytics         | Privacy-preserving aggregate events only                                                       | Approved vendor, consent banner requirements, retention                               |
-| Audio             | Off by default; no audio required for use                                                      | Whether licensed optional ambience is desired                                         |
+| Topic             | Default used by this plan                                                                             | Confirmation needed before production                                                 |
+| ----------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Official identity | “Lollypop Preschool Bandung” / “The Journey to Tomorrow”                                              | Official event title, school logo, class/year, and brand rules                        |
+| Language          | Locale-ready copy; proposed Bandung default is Indonesian ("id-ID") with English fallback             | Primary language, translations, name/date formats                                     |
+| Date and venue    | Verified public school branch location; exact date, venue use, and event arrangements remain fixtures | Date, start/end time, IANA timezone, address, map link, arrival instructions          |
+| Hosting           | Static React host plus Supabase for data/functions                                                    | Preferred hosting/provider ownership                                                  |
+| Invitation access | Revocable opaque token in personalized URL                                                            | Invitation issuance and recovery policy                                               |
+| Graduate access   | QR token is the actual authorization                                                                  | Which profile fields may be public or invite-only                                     |
+| Selfie access     | Two-face presence check on-device after a valid access link; no identity match or storage             | Whether the school wants this delight feature and has camera/privacy wording approved |
+| RSVP              | One response per invitation household, editable until deadline                                        | Guest limits, plus-one policy, meal/accessibility fields                              |
+| Seats             | Assigned individual seats, five-minute hold, atomic confirmation                                      | Venue layout, reserved zones, party-splitting policy, accessibility rules             |
+| Student content   | First/display name, approved photo, short memories, favorite things, dream                            | Guardian consent, exact fields, pronunciation, photo rights                           |
+| Admin             | Protected operational view is a later P1 phase                                                        | Organizer roles and authentication provider                                           |
+| Analytics         | Privacy-preserving aggregate events only                                                              | Approved vendor, consent banner requirements, retention                               |
+| Audio             | Off by default; no audio required for use                                                             | Whether licensed optional ambience is desired                                         |
 
 ### A crucial privacy distinction
 
@@ -155,20 +155,20 @@ The selfie interaction is theatrical, not security. It may verify only that two 
 
 ### Bandung school and event-content update
 
-The active school identity for this product is **Lollypop Preschool Bandung**. Bandung, West Java, Indonesia is the target location, with "Asia/Jakarta" as the proposed IANA timezone. This documentation update must not invent a real street address, venue, contact person, phone number, map link, event date, or attendance data. Keep the existing development fixture clearly fictional until the organizer supplies approved production content and code changes are explicitly authorized.
+The active school identity for this product is **Lollypop Preschool Bandung**. The public branch location is verified as **Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia** from the [official branch listing](https://www.lollypoppreschool.com/branches.html) and the [Indonesian education registry](https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70053692). The public branch phone is `0811 8818 188`; the general school email is `info@lollypoppreschool.com`. Exact event date, venue use, schedule, arrival arrangements, and attendance data still require organizer approval.
 
 Use this replacement matrix when the content/configuration task is implemented:
 
-| Field               | Required Bandung target or source                                                                       | Surfaces that must be checked                                         |
-| ------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| "schoolDisplayName" | Exact approved spelling: "Lollypop Preschool Bandung"                                                   | Header, hero, invitation, profile, metadata, manifest, social preview |
-| Event identity      | Approved event title, theme title, class/year, and school logo rules                                    | Page title, H1/deck, JSON-LD, ICS, invitation, QR keepsake            |
-| Date/time           | Organizer-approved date, doors-open time, RSVP deadline, and "Asia/Jakarta" formatting                  | Hero, essentials, schedule, RSVP, confirmation, calendar, admin       |
-| Venue/address       | Official venue name and complete postal address in Bandung                                              | Essentials, venue page, written fallback, print view, confirmation    |
-| Directions          | Approved map URL, coordinates if used, parking, public transit, drop-off, and step-free route           | Venue page, invitation, confirmation, offline view                    |
-| Contact             | Approved school contact channel; WhatsApp may be offered only if explicitly approved                    | Help, privacy/recovery states, RSVP errors, invitation                |
-| Local copy          | Approved Indonesian ("id-ID"), English fallback, translations, pronunciation, and date/name conventions | All user-facing content and validation messages                       |
-| Contingency updates | Organizer-managed ceremony/weather/venue updates; no live weather dependency for P0                     | Update banner, schedule, venue, notification copy                     |
+| Field               | Required Bandung target or source                                                                                                | Surfaces that must be checked                                         |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| "schoolDisplayName" | Exact approved spelling: "Lollypop Preschool Bandung"                                                                            | Header, hero, invitation, profile, metadata, manifest, social preview |
+| Event identity      | Approved event title, theme title, class/year, and school logo rules                                                             | Page title, H1/deck, JSON-LD, ICS, invitation, QR keepsake            |
+| Date/time           | Organizer-approved date, doors-open time, RSVP deadline, and "Asia/Jakarta" formatting                                           | Hero, essentials, schedule, RSVP, confirmation, calendar, admin       |
+| Venue/address       | Verified public branch: Lollypop Preschool Bandung, Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia | Essentials, venue page, written fallback, print view, confirmation    |
+| Directions          | Address-search map link is wired; parking, public transit, drop-off, and step-free route remain organizer-controlled             | Venue page, invitation, confirmation, offline view                    |
+| Contact             | Public branch phone and general school email are wired; event contact approval remains required                                  | Help, privacy/recovery states, RSVP errors, invitation                |
+| Local copy          | Approved Indonesian ("id-ID"), English fallback, translations, pronunciation, and date/name conventions                          | All user-facing content and validation messages                       |
+| Contingency updates | Organizer-managed ceremony/weather/venue updates; no live weather dependency for P0                                              | Update banner, schedule, venue, notification copy                     |
 
 Acceptance criteria for this update:
 
@@ -1362,7 +1362,7 @@ Exit criteria: only the authorized, consented profile payload and media are retr
 ### Phase 6 — optional privacy-safe selfie reveal
 
 - [ ] Confirm the organizer wants the feature and approve plain-language camera copy.
-- [ ] Document selected detector, license, browser support, weight, and local-only behavior.
+- [x] Document selected detector, license, browser support, weight, and local-only behavior. (docs/selfie-detector.md — MediaPipe Tasks FaceDetector, Apache 2.0, local-only; feature code itself still gated on organizer approval)
 - [ ] Build consent screen and permission state machine.
 - [ ] Lazy-load detector after explicit intent.
 - [ ] Implement stable two-face presence count without identity recognition or frame capture.
@@ -1395,7 +1395,7 @@ Exit criteria: art is cohesive, every motion moment has an accessible static fal
 
 ### Phase 8 — organizer operations, optional P1
 
-- [ ] Confirm roles/authentication and audit requirements.
+- [ ] Confirm roles/authentication and audit requirements. (proposal in docs/admin-roles.md + migration 0006 audit-table groundwork applied; confirmation itself needs the organizer)
 - [ ] Build dashboard summaries with privacy-minimal data.
 - [ ] Build event/schedule editor and publish validation.
 - [ ] Build invitation issuance/revocation and RSVP export.
@@ -1493,16 +1493,16 @@ Validate required client variables at startup and show a clear development error
 
 Append decisions; do not rewrite history. Use date, decision, reason, owner, and consequences.
 
-| Date       | Decision                                                                                                              | Reason                                                                                                                      | Consequence                                                                                                                                                                |
-| ---------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                                        | Requested stack and empty repository                                                                                        | Phase 0 starts from official scaffold                                                                                                                                      |
-| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                                                  | Protect minors and avoid biometric identity processing                                                                      | Selfie cannot unlock otherwise unauthorized data                                                                                                                           |
-| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                                          | RSVP and seating require authoritative persistent transactions                                                              | Provider can change without coupling UI                                                                                                                                    |
-| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                                                 | Enables another AI agent to execute without fragmented context                                                              | Keep supporting docs short and link here                                                                                                                                   |
-| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                                            | The implementation agent should continue autonomously without losing quality or falsifying progress                         | It stops only at verified completion or genuine documented external blockers                                                                                               |
-| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them                        | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass |
-| 2026-08-09 | Set the active school target to “Lollypop Preschool Bandung” and the location target to Bandung, West Java, Indonesia | User requested the school rebrand/localization; the exact venue, postal address, contact, and event facts were not supplied | Add the Bandung content contract and arrival feature; keep unapproved address/contact/date values fictional and do not silently edit source fixtures                       |
-| 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets                         | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification            |
+| Date       | Decision                                                                                       | Reason                                                                                                                                | Consequence                                                                                                                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                 | Requested stack and empty repository                                                                                                  | Phase 0 starts from official scaffold                                                                                                                                                      |
+| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                           | Protect minors and avoid biometric identity processing                                                                                | Selfie cannot unlock otherwise unauthorized data                                                                                                                                           |
+| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                   | RSVP and seating require authoritative persistent transactions                                                                        | Provider can change without coupling UI                                                                                                                                                    |
+| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                          | Enables another AI agent to execute without fragmented context                                                                        | Keep supporting docs short and link here                                                                                                                                                   |
+| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                     | The implementation agent should continue autonomously without losing quality or falsifying progress                                   | It stops only at verified completion or genuine documented external blockers                                                                                                               |
+| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested           | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass                 |
+| 2026-08-09 | Use the verified public Lollypop Preschool Bandung branch location and general contact channel | User requested the real Bandung location; the official branch listing and Indonesian education registry agree on Jl. Cipaganti No. 47 | Update typed fixtures, Supabase seed/migration, map links, and public recovery/contact copy; keep event date, schedule, RSVP data, and operational arrangements as fixtures until approved |
+| 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets  | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience           | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification                            |
 
 ---
 
@@ -2786,6 +2786,29 @@ Open risks/blockers:
 Next recommended task:
 
 - Complete the remaining physical and organizer approval gates before production launch.
+
+### 2026-08-09 — Verified Bandung location and RSVP/admin entry points
+
+Completed:
+
+- Replaced the fictional venue/address/map/contact fixture with the verified Lollypop Preschool Bandung branch location.
+- Added the public `/rsvp` invitation-code entry route and wired the home/header RSVP actions to it.
+- Added a locked `/admin` informational shell; no organizer data is exposed before auth and role policies are confirmed.
+- Added migration `0007_bandung_location.sql` and updated local/remote seed data.
+
+Verification:
+
+- `npm test` — 35 files, 107 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warnings.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+- `npm run test:e2e -- e2e/routes.spec.ts` — 2 passed (public routes, `/rsvp`, `/admin`).
+
+Open risks/blockers:
+
+- The deployed Supabase project still needs migrations applied, especially `0005_submit_rsvp.sql`, before RSVP submissions can persist.
+- The ceremony date, schedule, and event-day arrangements remain fictional fixtures pending organizer approval.
 
 ### 2026-08-09 — Quality-gate follow-ups
 

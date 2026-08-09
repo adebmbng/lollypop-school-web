@@ -1,4 +1,4 @@
-import { BrowserRouter } from 'react-router-dom';
+import { BrowserRouter, Link } from 'react-router-dom';
 import { JourneyHeader } from '@/components/layout/JourneyHeader';
 import { Providers } from './providers';
 import { RouteFocusManager } from './route-focus';
@@ -26,7 +26,10 @@ function App() {
         </main>
         <footer className="site-footer">
           <div className="container">
-            <p>© {CURRENT_YEAR} Lollypop Preschool Bandung · Fictional fixture content</p>
+            <p>
+              © {CURRENT_YEAR} Lollypop Preschool Bandung · Development fixture ·{' '}
+              <Link to="/admin">Organizer access</Link>
+            </p>
           </div>
         </footer>
       </BrowserRouter>

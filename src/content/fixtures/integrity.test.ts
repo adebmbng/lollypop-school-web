@@ -24,6 +24,8 @@ describe('Bandung content integrity', () => {
     expect(eventFixture.schoolDisplayName).toBe(SCHOOL);
     expect(eventFixture.timezone).toBe('Asia/Jakarta');
     expect(eventFixture.locale).toBe('id-ID');
+    expect(eventFixture.venueAddress).toContain('Jl. Cipaganti No. 47');
+    expect(eventFixture.mapUrl).toContain('google.com/maps/search');
   });
 
   it('no stale school/city/venue/contact values in the event fixture', () => {

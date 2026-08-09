@@ -5,10 +5,12 @@ invented and never shipped until the organizer supplies and approves it.
 
 ## Rules
 
-1. **Obvious fiction.** Names, dates, venues, and contact details must read as
-   fictional (`Meadow Hill Kindergarten`, `2026-06-12`). No real child names,
-   birthdays, photos, aspirations, parent details, invitation tokens, or
-   attendance data.
+1. **Obvious fiction where needed.** Event dates, guest data, seat inventory,
+   and operational details remain clearly fictional (`2026-06-12`). Verified
+   public school facts such as the branch address and general contact channel
+   may be used, but they do not make the event production-approved. No real
+   child names, birthdays, photos, aspirations, parent details, invitation
+   tokens, or attendance data.
 2. **Typed boundaries.** Fixtures live behind the same Zod schemas as real
    data. The UI cannot tell a fixture from production input, so a schema change
    catches both.

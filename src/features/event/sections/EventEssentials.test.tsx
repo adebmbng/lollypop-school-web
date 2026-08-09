@@ -8,7 +8,7 @@ describe('EventEssentials', () => {
     renderWithProviders(<EventEssentials event={eventFixture} />);
     expect(screen.getByText('Jumat, 12 Juni 2026')).toBeInTheDocument();
     expect(screen.getByText(/9.00 – 11.00/)).toBeInTheDocument();
-    expect(screen.getByText('Rumah Tumbuh Aula (fictional)')).toBeInTheDocument();
-    expect(screen.getByText('Ibu Ratna, Kepala TK (fictional)')).toBeInTheDocument();
+    expect(screen.getAllByText('Lollypop Preschool Bandung')).toHaveLength(2);
+    expect(screen.getByText(/0811 8818 188/)).toBeInTheDocument();
   });
 });

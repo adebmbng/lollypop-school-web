@@ -27,5 +27,8 @@ describe('RouteFocusManager robots meta', () => {
 
     renderAt('/i/invitation-token');
     expect(robotsMeta()?.getAttribute('content')).toBe('noindex, nofollow');
+
+    renderAt('/admin');
+    expect(robotsMeta()?.getAttribute('content')).toBe('noindex, nofollow');
   });
 });

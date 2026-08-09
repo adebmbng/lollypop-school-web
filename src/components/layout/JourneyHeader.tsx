@@ -119,7 +119,7 @@ export function JourneyHeader() {
               ))}
               <li>
                 <Link
-                  to="/#rsvp"
+                  to="/rsvp"
                   data-menu-link="true"
                   onClick={() => setMenuOpen(false)}
                   className={`${styles.link} ${styles.rsvp}`}

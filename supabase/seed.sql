@@ -13,13 +13,13 @@ insert into public.event (
   'kg-graduation-2026',
   'The Journey to Tomorrow',
   'The Journey to Tomorrow',
-  'An evening celebrating our kindergarten graduates.',
-  '2026-06-12 14:00:00-04',
-  '2026-06-12 16:00:00-04',
-  'America/New_York',
-  'Meadow Hill Community Hall',
-  '12 Orchard Lane, Maplewood',
-  'https://maps.google.com/?q=Meadow+Hill+Community+Hall'
+  'Join us for a joyful morning as our kindergarten graduates take their first big step toward tomorrow.',
+  '2026-06-12 09:00:00+07',
+  '2026-06-12 11:00:00+07',
+  'Asia/Jakarta',
+  'Lollypop Preschool Bandung',
+  'Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia',
+  'https://www.google.com/maps/search/?api=1&query=Lollypop+Preschool+Bandung%2C+Jl.+Cipaganti+No.+47%2C+Bandung%2C+Jawa+Barat'
 ) on conflict (slug) do nothing;
 
 -- Household invitation.
@@ -30,7 +30,7 @@ insert into public.invitation (
 select
   e.id, '374c220623021ff8e4cf90b4b30ed432aba9823c6eaa6d00603fb46477f27d9d',
   'The Nguyen family', array['Maya','Leo'],
-  '2026-06-01 23:59:59-04', 4, 'pending'
+  '2026-06-05 23:59:00+07', 4, 'pending'
 from public.event e
 where e.slug = 'kg-graduation-2026'
 on conflict (invitation_token) do nothing;
@@ -79,7 +79,7 @@ on conflict do nothing;
 
 -- Venue layout and seats (mirrors the seating fixture).
 insert into public.venue_layout (event_id, name, stage_orientation, rows, seats_per_row)
-select e.id, 'Meadow Hill Community Hall', 'front', array['A','B','C','D','E'], 8
+select e.id, 'Lollypop Preschool Bandung', 'front', array['A','B','C','D','E'], 8
 from public.event e
 where e.slug = 'kg-graduation-2026'
 on conflict do nothing;
@@ -93,5 +93,5 @@ cross join lateral (values
   ('B1','B',0,false,'available'),  ('C4','C',3,false,'reserved'),
   ('E8','E',7,false,'occupied')
 ) as s(label, row, position, accessible, state)
-where l.name = 'Meadow Hill Community Hall'
+where l.name = 'Lollypop Preschool Bandung'
 on conflict (layout_id, label) do nothing;

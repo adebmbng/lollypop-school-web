@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const ROUTE_TITLES: Array<[string, string]> = [
+  ['/admin', 'Organizer access — Lollypop Preschool Bandung Graduation'],
+  ['/rsvp', 'RSVP — Lollypop Preschool Bandung Graduation'],
   ['/privacy', 'Privacy — Lollypop Preschool Bandung Graduation'],
   ['/accessibility', 'Accessibility — Lollypop Preschool Bandung Graduation'],
   ['/venue', 'Venue — Lollypop Preschool Bandung Graduation'],

@@ -1,7 +1,8 @@
 # Organizer admin: roles, authentication, and audit — proposal
 
 Groundwork for Phase 8 ("organizer operations, optional P1"). This is a
-**proposal for the organizer to confirm**; nothing here is built or deployed
+**proposal for the organizer to confirm**; `/admin` currently exposes only a
+locked informational shell. No admin data operations are built or deployed,
 and no auth provider is chosen yet.
 
 ## Proposed roles
