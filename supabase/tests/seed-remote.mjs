@@ -160,23 +160,27 @@ await step('seed profile timeline', async () => {
   if (error) throw error;
 });
 
-await step('seed venue_layout', async () => {
-  const { error } = await db.from('venue_layout').upsert(
-    {
+let layoutId;
+
+await step('seed venue_layout (reset)', async () => {
+  // Reset idempotently: remove any existing layouts for this event, then
+  // insert a fresh one so repeated runs never create duplicates.
+  const { error: delError } = await db.from('venue_layout').delete().eq('event_id', eventId);
+  if (delError) throw delError;
+  const { data, error } = await db
+    .from('venue_layout')
+    .insert({
       event_id: eventId,
       name: 'Meadow Hill Community Hall',
       stage_orientation: 'front',
       rows: ['A', 'B', 'C', 'D', 'E'],
       seats_per_row: 8,
-    },
-    { onConflict: 'id', ignoreDuplicates: true },
-  );
+    })
+    .select('id')
+    .single();
   if (error) throw error;
+  layoutId = data.id;
 });
-
-const layoutId = (
-  await db.from('venue_layout').select('id').eq('name', 'Meadow Hill Community Hall').single()
-).data.id;
 
 const seats = [
   { label: 'A1', row: 'A', position: 0, accessible: false, state: 'occupied' },
@@ -188,11 +192,12 @@ const seats = [
   { label: 'E8', row: 'E', position: 7, accessible: false, state: 'occupied' },
 ];
 
-await step('seed seats', async () => {
-  const { error } = await db.from('seat').upsert(
-    seats.map((s) => ({ layout_id: layoutId, ...s })),
-    { onConflict: 'id', ignoreDuplicates: true },
-  );
+await step('seed seats (reset to fixture states)', async () => {
+  // Delete this layout's seats and re-insert so repeated runs are idempotent
+  // and consumed holds are reset to the fixture states.
+  const { error: delError } = await db.from('seat').delete().eq('layout_id', layoutId);
+  if (delError) throw delError;
+  const { error } = await db.from('seat').insert(seats.map((s) => ({ layout_id: layoutId, ...s })));
   if (error) throw error;
 });
 
