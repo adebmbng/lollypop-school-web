@@ -1,6 +1,7 @@
 import { ErrorState } from '@/components/primitives/ErrorState';
 import { Skeleton } from '@/components/primitives/Skeleton';
 import { Hero } from '../sections/Hero';
+import { JourneyChapters } from '../sections/JourneyChapters';
 import { useEvent } from '../useEvent';
 
 export default function HomePage() {
@@ -27,6 +28,7 @@ export default function HomePage() {
   return (
     <>
       <Hero event={event} />
+      <JourneyChapters />
       <section id="rsvp" className="container" style={{ paddingBlock: 'var(--space-8)' }}>
         <h2>Reserve your place</h2>
         <p className="text-muted">The RSVP journey opens in a later phase of the build.</p>

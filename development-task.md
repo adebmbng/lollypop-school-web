@@ -1172,7 +1172,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 ### Phase 2 — public event journey
 
 - [x] Build above-the-fold hero with fast essential details.
-- [ ] Build five journey chapters with responsive art slots and progressive motion.
+- [x] Build five journey chapters with responsive art slots and progressive motion.
 - [ ] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
 - [ ] Add ICS/calendar action and external directions.
 - [ ] Add structured Event data for approved public facts.
@@ -2040,3 +2040,41 @@ Open risks/blockers:
 Next recommended task:
 
 - Build five journey chapters with responsive art slots and progressive motion.
+
+### 2026-08-09 — Phase 2: five journey chapters
+
+Completed:
+
+- Added a typed `journeyChapters` fixture (Section 2's five emotional chapters) with per-chapter art (webp/avif/fallback, explicit dimensions, alt text; a mobile composition for the panorama chapter).
+- Built `JourneyChapters` section: alternating art/copy rows, alternating layout on desktop, stacked on mobile; lazy-loaded, width/height-set art with `decoding="async"`.
+- Added progressive motion: a `Reveal` component (IntersectionObserver, JS-gated via a `.js` document class, reduced-motion safe, content never depends on scroll) and a `useParallax` hook for subtle art drift (disabled under reduced motion).
+
+Files/areas changed:
+
+- `src/content/fixtures/journey.ts`
+- `src/features/event/sections/JourneyChapters.tsx`, `JourneyChapters.module.css`, `JourneyChapters.test.tsx`
+- `src/components/primitives/Reveal.tsx`, `Reveal.module.css`
+- `src/lib/hooks/useParallax.ts`
+- `src/main.tsx` (`.js` class), `src/features/event/pages/HomePage.tsx`
+- `src/app/App.test.tsx` (longer async waits for the parallel runner)
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 12 files, 32 tests passed (chapters render all five; App integration).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed, including strict axe (0 serious/critical) on the full journey page.
+
+Decisions/assumptions:
+
+- Reveal hides content only under `.js` + not-yet-in-view, and reduced-motion CSS forces visibility; this satisfies "content does not depend on scroll position."
+- Chapter artwork is used as approved-pending; the formal asset pass is a later checkbox.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
