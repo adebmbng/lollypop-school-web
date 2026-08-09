@@ -17,11 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'qr-test-cards');
 const baseUrl = process.argv[2] ?? 'https://lollypop.example/g';
 
-const codes = [
-  'Ab12_cdefGhij_klmn',
-  'Revoked_Profile_Token_0001',
-  'ClaSSRooM2026_Prf_0007',
-];
+const codes = ['Ab12_cdefGhij_klmn', 'Revoked_Profile_Token_0001', 'ClaSSRooM2026_Prf_0007'];
 
 mkdirSync(outDir, { recursive: true });
 

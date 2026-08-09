@@ -14,7 +14,9 @@ test('graduate profile renders story with placeholder and timeline', async ({ pa
 
 test('invalid profile shows a kind recovery state', async ({ page }) => {
   await page.goto('/g/short');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('We could not find this profile');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'We could not find this profile',
+  );
 });
 
 test('scanner page offers manual code entry', async ({ page }) => {

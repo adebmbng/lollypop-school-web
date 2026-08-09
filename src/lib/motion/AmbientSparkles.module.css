@@ -1,0 +1,50 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Pause all sparkle twinkles when the tab is hidden (via data-paused). */
+.wrap[data-paused='true'] .sparkle {
+  animation-play-state: paused;
+}
+
+.sparkle {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-star-gold), transparent 70%);
+  opacity: 0;
+  animation: twinkle var(--duration-slower) var(--ease-in-out) infinite;
+}
+
+.small {
+  width: 0.35rem;
+  height: 0.35rem;
+}
+
+.large {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap {
+    display: none;
+  }
+}

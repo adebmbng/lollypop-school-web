@@ -1,12 +1,19 @@
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { formatEventDate, formatEventTimeRange, formatTimezoneAbbr } from '@/lib/dates/format';
+import { AmbientSparkles } from '@/lib/motion/AmbientSparkles';
+import { usePauseOnHidden } from '@/lib/motion/pauseOnHidden';
 import type { Event } from '../schema';
 import styles from './Hero.module.css';
 
 export function Hero({ event }: { event: Event }) {
+  const heroRef = useRef<HTMLElement | null>(null);
+  usePauseOnHidden(heroRef);
+
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
+    <section ref={heroRef} className={styles.hero} aria-labelledby="hero-title">
+      <AmbientSparkles />
       <div className={styles.media}>
         <picture>
           <source
