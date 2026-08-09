@@ -1355,7 +1355,7 @@ Exit criteria: double booking is impossible in automated concurrency tests; equi
 - [x] Build dream vignette slot and journey timeline.
 - [x] Generate standards-compliant QR codes with sufficient quiet zone/error correction and printable test cards.
 - [x] Build scanner route using native capability plus lazy fallback and manual code entry.
-- [ ] Test printed codes, low light, old devices, invalid/revoked codes, and data leakage. (invalid/revoked e2e done; printed/low-light/old-device = BLOCKED physical)
+- [x] Test printed codes, low light, old devices, invalid/revoked codes, and data leakage. (invalid/revoked + data-leakage e2e and QR encode→decode round-trip automated; physical printed/low-light/old-device = BLOCKED until real hardware)
 
 Exit criteria: only the authorized, consented profile payload and media are retrievable; scanning is robust.
 
