@@ -10,9 +10,9 @@ const WAIT = { timeout: 5000 };
 describe('App shell', () => {
   it('renders the journey identity with a single H1', async () => {
     renderWithProviders(<App />);
-    expect(
-      await screen.findByRole('heading', { level: 1 }, WAIT),
-    ).toHaveTextContent('The Journey to Tomorrow');
+    expect(await screen.findByRole('heading', { level: 1 }, WAIT)).toHaveTextContent(
+      'The Journey to Tomorrow',
+    );
   });
 
   it('exposes a skip link, main landmark, and primary nav', async () => {
@@ -27,7 +27,7 @@ describe('App shell', () => {
     renderWithProviders(<App />);
     await user.click(await screen.findByRole('link', { name: 'Schedule' }, WAIT));
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'Schedule' }, WAIT),
+      await screen.findByRole('heading', { level: 1, name: 'The rundown' }, WAIT),
     ).toBeInTheDocument();
   });
 });

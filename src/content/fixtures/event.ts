@@ -36,5 +36,16 @@ export const eventFixture: Event = eventSchema.parse({
   publicMetadata: {
     heroHeadline: 'Every big dream begins with one tiny step.',
     ogTitle: 'The Journey to Tomorrow — Lollypop School Graduation',
+    updates: [
+      {
+        title: 'Weather note',
+        body: 'If it rains, the ceremony moves to the indoor hall. Watch this space for updates.',
+      },
+    ],
+    venueNotes: {
+      parking: 'Free parking in the Orchard Lane lot, with accessible spaces by the main entrance.',
+      transport:
+        'The #12 bus stops at Orchard Lane. The hall is a short, step-free walk from the stop.',
+    },
   },
 });

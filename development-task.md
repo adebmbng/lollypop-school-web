@@ -1173,7 +1173,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 
 - [x] Build above-the-fold hero with fast essential details.
 - [x] Build five journey chapters with responsive art slots and progressive motion.
-- [ ] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
+- [x] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
 - [ ] Add ICS/calendar action and external directions.
 - [ ] Add structured Event data for approved public facts.
 - [ ] Add offline cache for essential public content.
@@ -2078,3 +2078,39 @@ Open risks/blockers:
 Next recommended task:
 
 - Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
+
+### 2026-08-09 — Phase 2: Event Essentials, schedule/venue/privacy/accessibility
+
+Completed:
+
+- Added a typed rundown schema + fictional fixture and deterministic now/next status logic (`classifyRundownItem`, `currentItem`, `nextItem`, `sortedRundown`) with boundary unit tests.
+- Built `EventEssentials` (editorial logistics card: date, time+timezone, venue, contact, dress/arrival/accessibility guidance), `SchedulePreview` (first three rundown items), `LiveRundown` (full timeline with a live "Now" badge and 60s refresh), and `VenueSection`.
+- Extended `publicMetadata` in the event schema with `updates` (prominent update banner on the home page) and `venueNotes` (parking/transport).
+- Wired the home page to compose hero → chapters → essentials → schedule preview → venue → RSVP, and gave the Schedule, Venue, Privacy, and Accessibility routes real content (including the plain-language camera/privacy explanation).
+
+Files/areas changed:
+
+- `src/features/schedule/schema.ts`, `rundownStatus.ts`, `pages/SchedulePage.tsx`, `components/LiveRundown*`
+- `src/content/fixtures/rundown.ts`, `event.ts`
+- `src/features/event/sections/EventEssentials*`, `SchedulePreview*`, `VenueSection*`, `pages/HomePage.tsx`, `pages/VenuePage.tsx`, `pages/PrivacyPage.tsx`, `pages/AccessibilityPage.tsx`, `schema.ts`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 15 files, 39 tests passed (rundown boundaries, essentials, live rundown, App navigation).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed, strict axe (0 serious/critical) on the full journey page.
+
+Decisions/assumptions:
+
+- Now/next uses the client clock refreshed every minute; server-adjusted time is a later production concern.
+- Update banner renders when `publicMetadata.updates` exists; the fixture carries one fictional weather note.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add ICS/calendar action and external directions.

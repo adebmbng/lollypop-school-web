@@ -45,6 +45,20 @@ export const eventSchema = z
       .object({
         heroHeadline: z.string().optional(),
         ogTitle: z.string().optional(),
+        updates: z
+          .array(
+            z.object({
+              title: z.string().min(1),
+              body: z.string().min(1),
+            }),
+          )
+          .optional(),
+        venueNotes: z
+          .object({
+            parking: z.string().optional(),
+            transport: z.string().optional(),
+          })
+          .optional(),
       })
       .optional(),
   })
