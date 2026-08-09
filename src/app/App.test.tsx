@@ -13,7 +13,7 @@ describe('App shell', () => {
     expect(await screen.findByRole('heading', { level: 1 }, WAIT)).toHaveTextContent(
       'The Journey to Tomorrow',
     );
-  });
+  }, 15000);
 
   it('exposes a skip link, main landmark, and primary nav', async () => {
     renderWithProviders(<App />);

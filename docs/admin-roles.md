@@ -6,11 +6,11 @@ and no auth provider is chosen yet.
 
 ## Proposed roles
 
-| Role | Scope | Least-privilege notes |
-|---|---|---|
-| `viewer` | Read-only dashboards (RSVP counts, seat map, published graduate list) | No export; no write; no tokens. |
+| Role        | Scope                                                                                                                   | Least-privilege notes                                                                                                         |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `viewer`    | Read-only dashboards (RSVP counts, seat map, published graduate list)                                                   | No export; no write; no tokens.                                                                                               |
 | `organizer` | Manage event/schedule, invitations (issue/revoke), RSVP exceptions, seating exceptions, graduate consent/publish/revoke | Can export non-sensitive operational lists; never sees raw tokens or allergy/accessibility free text beyond operational need. |
-| `admin` | Role management + destructive actions | Two-person confirmation for destructive ops; full audit trail. |
+| `admin`     | Role management + destructive actions                                                                                   | Two-person confirmation for destructive ops; full audit trail.                                                                |
 
 ## Authentication
 

@@ -2733,3 +2733,41 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 2A: create the Bandung content contract and arrival feature from approved school/event data; integrate the atmosphere artwork only after local visual approval.
+
+### 2026-08-09 — Asset validation fixes
+
+Completed:
+
+- Regenerated the six transparent AVIF derivatives with an alpha-capable encoder; all retain four channels and transparent corner pixels.
+- Corrected journey chapter `<picture>` source order to AVIF → WebP → PNG for desktop and mobile art direction.
+- Added a component regression test for the chapter source priority and mobile fallback.
+- Resized the social-preview PNG, WebP, and AVIF derivatives to the exact requested 1200 × 630 dimensions.
+
+Files/areas changed:
+
+- `public/generated/{ambient-sparkle-overlay,ambient-sparkle-overlay-mobile,celebration-confetti,celebration-confetti-mobile,motion-foreground-pack,sticker-sheet,og-event}.{png,webp,avif}` (only the six transparent AVIF files and three social-preview derivatives were regenerated)
+- `src/features/event/sections/JourneyChapters.tsx`
+- `src/features/event/sections/JourneyChapters.test.tsx`
+- `development-task.md`
+
+Verification:
+
+- Alpha-capable decoder metadata: six transparent AVIF files report `hasAlpha=true`, four channels, and `[0, 0, 0, 0]` corner alpha values.
+- `ffmpeg -xerror` decode: regenerated derivatives pass.
+- `npm test -- src/features/event/sections/JourneyChapters.test.tsx` — 2 passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warnings only.
+- Social-preview derivatives — all 1200 × 630 and decodable.
+
+Decisions/assumptions:
+
+- The temporary `sharp` encoder was used only for regeneration and removed without changing `package.json` or `package-lock.json`.
+- Other generated masters retain the image tool's returned dimensions per the existing Decision Log; they are not artificially upscaled.
+
+Open risks/blockers:
+
+- Organizer/design approval, real-device/low-light QR testing, and visual regression across breakpoints remain external/manual review items.
+
+Next recommended task:
+
+- Complete the remaining physical and organizer approval gates before production launch.
