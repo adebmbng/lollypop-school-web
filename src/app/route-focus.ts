@@ -11,9 +11,26 @@ const ROUTE_TITLES: Array<[string, string]> = [
 ];
 
 /**
+ * Personalized/token-gated routes must never be indexed. This mirrors the
+ * hosting noindex header that production will enforce.
+ */
+const NOINDEX_ROUTE_PREFIXES = ['/i/', '/g/', '/admin', '/scan'];
+
+function setRobotsMeta(noindex: boolean) {
+  let meta = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('name', 'robots');
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
+}
+
+/**
  * Route-change focus management: restores scroll, sets a per-route document
- * title, and moves focus to the main landmark so keyboard and screen-reader
- * users know navigation succeeded.
+ * title, applies the noindex rule for gated routes, and moves focus to the
+ * main landmark so keyboard and screen-reader users know navigation
+ * succeeded.
  */
 export function RouteFocusManager() {
   const { pathname } = useLocation();
@@ -31,6 +48,8 @@ export function RouteFocusManager() {
     if (match) {
       document.title = match[1];
     }
+
+    setRobotsMeta(NOINDEX_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix)));
 
     const main = document.getElementById('main');
     if (main) {

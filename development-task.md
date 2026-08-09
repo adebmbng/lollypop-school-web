@@ -1164,7 +1164,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 - [x] Implement reduced-motion hooks and motion tokens.
 - [x] Create typed event content schema and fictional fixtures.
 - [x] Implement journey header/compass and mobile navigation.
-- [ ] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
+- [x] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
 - [ ] Add a component playground/story route in development only.
 
 Exit criteria: representative components pass responsive, keyboard, contrast, and reduced-motion review.
@@ -1908,3 +1908,39 @@ Open risks/blockers:
 Next recommended task:
 
 - Add metadata, favicon/app icons, manifest, and noindex rules for gated routes.
+
+### 2026-08-09 — Phase 1: metadata, favicon/app icons, manifest, noindex for gated routes
+
+Completed:
+
+- Rewrote `index.html`: real title, description, theme-color, `robots` meta, favicon, manifest, apple-touch-icon, and Open Graph / Twitter cards using the generated `og-event.png`.
+- Replaced the Vite favicon with a brand compass mark; added `public/app-icon.svg` and `public/manifest.webmanifest` (name, theme/background colors, SVG icons).
+- `RouteFocusManager` now applies a per-route `robots` meta: `noindex, nofollow` for `/i/`, `/g/`, `/admin`, and `/scan`, `index, follow` elsewhere, mirroring the production header policy.
+
+Files/areas changed:
+
+- `index.html`
+- `public/favicon.svg`, `public/app-icon.svg`, `public/manifest.webmanifest`
+- `src/app/route-focus.ts`, `src/app/route-focus.test.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 9 files, 27 tests passed (including noindex assertions for gated vs public routes).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed (title regex still matches).
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- Manifest icons are SVG because no rasterizer is available in this environment; PNG 192/512 icons are a Phase 9 hardening item.
+- Structured Event JSON-LD is deferred to the Phase 2 "structured Event data" checkbox.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add a component playground/story route in development only.

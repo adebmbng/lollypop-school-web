@@ -1,0 +1,24 @@
+{
+  "name": "The Journey to Tomorrow — Lollypop School Graduation",
+  "short_name": "Journey to Tomorrow",
+  "description": "A premium kindergarten graduation experience: event details, invitation, RSVP, and graduate profiles.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EC",
+  "theme_color": "#17152F",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
