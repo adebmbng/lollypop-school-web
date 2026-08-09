@@ -1175,7 +1175,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 - [x] Build five journey chapters with responsive art slots and progressive motion.
 - [x] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
 - [x] Add ICS/calendar action and external directions.
-- [ ] Add structured Event data for approved public facts.
+- [x] Add structured Event data for approved public facts.
 - [ ] Add offline cache for essential public content.
 - [ ] Integrate optimized generated assets after approval; maintain attractive placeholders first.
 - [ ] Test without images, without motion, at slow network, and with long translations.
@@ -2149,3 +2149,35 @@ Open risks/blockers:
 Next recommended task:
 
 - Add structured Event data for approved public facts.
+
+### 2026-08-09 — Phase 2: structured Event data
+
+Completed:
+
+- Added `buildEventJsonLd` (schema.org Event) built from approved public facts only, plus a `StructuredEvent` component that injects `application/ld+json` into the document head on the home page and cleans up on change.
+- Verified the structured data never contains contact, token, or personal/medical fields.
+
+Files/areas changed:
+
+- `src/features/event/structured.ts`, `structured.test.ts`, `components/StructuredEvent.tsx`
+- `src/features/event/pages/HomePage.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 18 files, 47 tests passed (JSON-LD shape + no-leak assertions).
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- In a client-rendered SPA the JSON-LD lives in the live DOM; host-side head injection for crawlers is a Phase 9 production concern.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add offline cache for essential public content.

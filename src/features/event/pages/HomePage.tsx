@@ -1,6 +1,7 @@
 import { ErrorState } from '@/components/primitives/ErrorState';
 import { Skeleton } from '@/components/primitives/Skeleton';
 import { UpdateBanner } from '@/components/feedback/UpdateBanner';
+import { StructuredEvent } from '../components/StructuredEvent';
 import { EventEssentials } from '../sections/EventEssentials';
 import { Hero } from '../sections/Hero';
 import { JourneyChapters } from '../sections/JourneyChapters';
@@ -33,6 +34,7 @@ export default function HomePage() {
 
   return (
     <>
+      <StructuredEvent event={event} />
       {updates.length > 0 ? (
         <UpdateBanner title={updates[0].title}>{updates[0].body}</UpdateBanner>
       ) : null}
