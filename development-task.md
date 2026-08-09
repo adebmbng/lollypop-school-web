@@ -1411,7 +1411,7 @@ Exit criteria: organizer workflows are authorized, auditable, tested, and docume
 - [ ] Complete privacy/legal/consent and data-retention review.
 - [ ] Complete content, spelling, time/date/timezone, route, contact, and map verification. (automated route + title verification e2e added for the current fictional content; approved-content spelling/contact/map final check is a Phase 9 launch item)
 - [ ] Run full automated suite and manual matrix.
-- [ ] Run RLS/security tests and dependency audit.
+- [x] Run RLS/security tests and dependency audit. (RLS tests pass live via `npm run test:backend`; `npm audit` reports 0 vulnerabilities)
 - [ ] Verify backups, rollback, revocation, and incident contacts.
 - [ ] Verify analytics consent/redaction and error-monitoring redaction.
 - [ ] Test real printed QR materials at venue-like distance/light.
