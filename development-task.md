@@ -1,4 +1,4 @@
-# Lollypop School KG Graduation Website — Master Development Task
+# Lollypop Preschool Bandung Graduation Website — Master Development Task
 
 > Status: implementation-ready product and engineering specification  
 > Working title: The Journey to Tomorrow  
@@ -14,7 +14,7 @@ This is the single source of truth for planning and executing the website. It is
 
 Act as a senior product designer, creative technologist, frontend engineer, backend integrator, accessibility specialist, privacy-conscious engineer, and meticulous QA owner.
 
-Build a production-quality kindergarten graduation website whose emotional idea is a child's journey: from a tiny beginning, through first steps and discovery, to graduation and a wide-open dream for adult life. The experience should feel cinematic, warm, imaginative, and unusually polished while remaining fast, calm, accessible, and easy for grandparents and busy parents to use on a phone.
+Build a production-quality kindergarten graduation website for Lollypop Preschool Bandung whose emotional idea is a child's journey: from a tiny beginning, through first steps and discovery, to graduation and a wide-open dream for adult life. The experience should feel cinematic, warm, imaginative, and unusually polished while remaining fast, calm, accessible, and easy for grandparents and busy parents to use on a phone.
 
 Deliver these connected experiences:
 
@@ -133,25 +133,52 @@ These targets must be validated with the organizer:
 
 Implementation can begin using the defaults below. Replace fixtures only after the organizer supplies approved production data.
 
-| Topic             | Default used by this plan                                                                 | Confirmation needed before production                                                 |
-| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Official identity | “Lollypop School KG Graduation” / “The Journey to Tomorrow”                               | Official event title, school logo, class/year, and brand rules                        |
-| Language          | English-first copy stored in locale-ready content objects                                 | Primary language, translations, name/date formats                                     |
-| Date and venue    | Obvious fictional fixture data                                                            | Date, start/end time, IANA timezone, address, map link, arrival instructions          |
-| Hosting           | Static React host plus Supabase for data/functions                                        | Preferred hosting/provider ownership                                                  |
-| Invitation access | Revocable opaque token in personalized URL                                                | Invitation issuance and recovery policy                                               |
-| Graduate access   | QR token is the actual authorization                                                      | Which profile fields may be public or invite-only                                     |
-| Selfie access     | Two-face presence check on-device after a valid access link; no identity match or storage | Whether the school wants this delight feature and has camera/privacy wording approved |
-| RSVP              | One response per invitation household, editable until deadline                            | Guest limits, plus-one policy, meal/accessibility fields                              |
-| Seats             | Assigned individual seats, five-minute hold, atomic confirmation                          | Venue layout, reserved zones, party-splitting policy, accessibility rules             |
-| Student content   | First/display name, approved photo, short memories, favorite things, dream                | Guardian consent, exact fields, pronunciation, photo rights                           |
-| Admin             | Protected operational view is a later P1 phase                                            | Organizer roles and authentication provider                                           |
-| Analytics         | Privacy-preserving aggregate events only                                                  | Approved vendor, consent banner requirements, retention                               |
-| Audio             | Off by default; no audio required for use                                                 | Whether licensed optional ambience is desired                                         |
+| Topic             | Default used by this plan                                                                      | Confirmation needed before production                                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Official identity | “Lollypop Preschool Bandung” / “The Journey to Tomorrow”                                       | Official event title, school logo, class/year, and brand rules                        |
+| Language          | Locale-ready copy; proposed Bandung default is Indonesian ("id-ID") with English fallback      | Primary language, translations, name/date formats                                     |
+| Date and venue    | Bandung, West Java, Indonesia target; exact date, venue, and address remain fictional fixtures | Date, start/end time, IANA timezone, address, map link, arrival instructions          |
+| Hosting           | Static React host plus Supabase for data/functions                                             | Preferred hosting/provider ownership                                                  |
+| Invitation access | Revocable opaque token in personalized URL                                                     | Invitation issuance and recovery policy                                               |
+| Graduate access   | QR token is the actual authorization                                                           | Which profile fields may be public or invite-only                                     |
+| Selfie access     | Two-face presence check on-device after a valid access link; no identity match or storage      | Whether the school wants this delight feature and has camera/privacy wording approved |
+| RSVP              | One response per invitation household, editable until deadline                                 | Guest limits, plus-one policy, meal/accessibility fields                              |
+| Seats             | Assigned individual seats, five-minute hold, atomic confirmation                               | Venue layout, reserved zones, party-splitting policy, accessibility rules             |
+| Student content   | First/display name, approved photo, short memories, favorite things, dream                     | Guardian consent, exact fields, pronunciation, photo rights                           |
+| Admin             | Protected operational view is a later P1 phase                                                 | Organizer roles and authentication provider                                           |
+| Analytics         | Privacy-preserving aggregate events only                                                       | Approved vendor, consent banner requirements, retention                               |
+| Audio             | Off by default; no audio required for use                                                      | Whether licensed optional ambience is desired                                         |
 
 ### A crucial privacy distinction
 
 The selfie interaction is theatrical, not security. It may verify only that two faces appear in a live camera frame while the guest is already holding a valid invitation/profile token. It must not determine which child is present. If the organizer requires face identity matching, stop implementation and obtain explicit legal review, written guardian consent requirements, retention rules, a data-protection impact assessment, and a separate architecture decision. QR access remains the safe default.
+
+### Bandung school and event-content update
+
+The active school identity for this product is **Lollypop Preschool Bandung**. Bandung, West Java, Indonesia is the target location, with "Asia/Jakarta" as the proposed IANA timezone. This documentation update must not invent a real street address, venue, contact person, phone number, map link, event date, or attendance data. Keep the existing development fixture clearly fictional until the organizer supplies approved production content and code changes are explicitly authorized.
+
+Use this replacement matrix when the content/configuration task is implemented:
+
+| Field               | Required Bandung target or source                                                                       | Surfaces that must be checked                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| "schoolDisplayName" | Exact approved spelling: "Lollypop Preschool Bandung"                                                   | Header, hero, invitation, profile, metadata, manifest, social preview |
+| Event identity      | Approved event title, theme title, class/year, and school logo rules                                    | Page title, H1/deck, JSON-LD, ICS, invitation, QR keepsake            |
+| Date/time           | Organizer-approved date, doors-open time, RSVP deadline, and "Asia/Jakarta" formatting                  | Hero, essentials, schedule, RSVP, confirmation, calendar, admin       |
+| Venue/address       | Official venue name and complete postal address in Bandung                                              | Essentials, venue page, written fallback, print view, confirmation    |
+| Directions          | Approved map URL, coordinates if used, parking, public transit, drop-off, and step-free route           | Venue page, invitation, confirmation, offline view                    |
+| Contact             | Approved school contact channel; WhatsApp may be offered only if explicitly approved                    | Help, privacy/recovery states, RSVP errors, invitation                |
+| Local copy          | Approved Indonesian ("id-ID"), English fallback, translations, pronunciation, and date/name conventions | All user-facing content and validation messages                       |
+| Contingency updates | Organizer-managed ceremony/weather/venue updates; no live weather dependency for P0                     | Update banner, schedule, venue, notification copy                     |
+
+Acceptance criteria for this update:
+
+- No active public surface presents the old school name, New York timezone, Maplewood venue, Orchard Lane directions, or fictional contact once the Bandung content slice is enabled.
+- Date and time are consistently rendered for Bandung using the approved locale and "Asia/Jakarta" timezone.
+- The address is shown as readable text as well as an external map action; map failure never removes the written directions.
+- Missing organizer data produces an honest fixture/development state, never a guessed production value.
+- The exact school display name is covered by a content-integrity test across metadata and primary public routes.
+
+No application source is changed by this documentation pass; the matrix becomes the implementation contract for the next authorized content task.
 
 ---
 
@@ -250,7 +277,8 @@ On public pages, use a compact floating “journey compass” with Event, Schedu
 4. **Meet the graduating class** — Consent-aware teaser; do not expose a public directory by default.
 5. **Rundown preview** — A visual itinerary with the next key milestones.
 6. **Venue and arrival** — Map link, transport, parking, accessibility, and contact.
-7. **Final invitation moment** — Clear RSVP call-to-action, deadline, and privacy reassurance.
+7. **Bandung arrival helper** — A locally useful, mobile-first card combining the approved address, written directions, map action, transport/parking guidance, accessibility route, and organizer-managed contingency update.
+8. **Final invitation moment** — Clear RSVP call-to-action, deadline, and privacy reassurance.
 
 ### Invitation
 
@@ -772,6 +800,53 @@ Every component needs visible focus, disabled, loading, success/error where rele
 - Reduced-motion mode removes parallax, path drawing, confetti, and large transitions.
 - No essential information may be hidden until animation completes.
 - Verify on mid-range mobile hardware, not only a desktop simulator.
+
+### Animation implementation prompt for the coding agent
+
+Use the following focused prompt when executing the Phase 7 motion work. It is additive to the existing architecture and must not weaken the privacy, accessibility, performance, or content rules in this document.
+
+```text
+Implement a premium, progressive-enhancement motion system for Lollypop Preschool Bandung's “The Journey to Tomorrow” graduation experience.
+
+Start by auditing the existing motion tokens, reduced-motion hooks, Reveal behavior, parallax helper, route-focus behavior, and asset loading. Keep the first route lightweight. Prefer CSS transitions/keyframes, SVG stroke drawing, and small DOM transforms; add a motion library only after checking current official documentation, bundle cost, and the measured need.
+
+Build these connected moments:
+
+1. Hero path: draw the journey path after essential content is visible, reveal the headline and logistics as small grouped units, and provide a visible skip path. Use transform, opacity, or SVG stroke-dashoffset only.
+2. Chapter reveals: reveal each chapter once as it enters the viewport; use a restrained art-layer drift on capable devices; never make copy or navigation depend on scroll progress.
+3. Ambient world: add at most two low-amplitude decorative motions per viewport, such as a slow cloud drift or star twinkle. Load decorative assets lazily, pause them when off-screen or the document is hidden, and avoid constant bouncing.
+4. Bandung arrival helper: let the card enter with a short directional settle and let the organizer-managed update banner use a calm status transition. The address, map action, and written directions must be visible before or without motion.
+5. Invitation opening: animate the envelope flap and card translation in under 1200 ms, keep the action keyboard-operable, expose an always-available “Open now” or skip control, and move focus to the opened content.
+6. RSVP success: complete the path to a star and show a short, non-blocking confetti burst. Keep the confirmation readable immediately and never require the animation to finish before continuing.
+7. Graduate reveal: make two path strands meet, open the dream portal, and settle the authorized profile content. Do not imply that the camera identified a child; the valid token remains the only authorization.
+8. Shared transitions: use a 180–300 ms route/content transition only where focus and reduced-motion behavior remain deterministic. Skeleton, error, offline, permission-denied, and empty states must have useful static equivalents.
+
+Guardrails:
+
+- Honor prefers-reduced-motion in CSS and JavaScript. Reduced motion removes parallax, path drawing, confetti, long transitions, and ambient loops while preserving a polished static composition.
+- Do not hijack scrolling, autoplay audio, animate layout geometry, or put essential copy inside generated raster art.
+- Keep focus order, screen-reader announcements, keyboard controls, and 44 px touch targets intact.
+- Use IntersectionObserver and Page Visibility where appropriate; clean up observers, timers, and animation handles on unmount.
+- Pause off-screen and hidden-tab animation. Do not run a requestAnimationFrame loop when CSS or a one-shot transition is enough.
+- Keep generated decorative layers optional; render the journey path, markers, focus rings, and interactive affordances as HTML, CSS, or SVG.
+- Verify that a slow 4G user can read and use the page before the motion assets arrive.
+
+Evidence required:
+
+- Component tests cover the default, reduced-motion, keyboard, skip/cancel, and unmounted states.
+- E2E tests cover the public journey, invitation opening, RSVP success, profile reveal, and reduced-motion mode without blocking transitions.
+- Manual review covers 320 px width, 200% zoom, touch, keyboard, VoiceOver/NVDA smoke, a mid-range mobile device, low-power behavior, and a hidden/offline tab.
+- Record which animation runs where, its trigger, duration, fallback, and cleanup behavior in the motion inventory.
+```
+
+### Motion acceptance checklist
+
+- [ ] Every animated moment has a static, readable fallback and an explicit reduced-motion behavior.
+- [ ] Every entrance animation has a skip, cancel, or immediate-access path where a user action is involved.
+- [ ] Motion is triggered by intent or viewport entry, not by an unbounded scroll hijack.
+- [ ] Off-screen and hidden-tab animation is paused; timers and observers are cleaned up.
+- [ ] Motion uses transform, opacity, SVG stroke, or compositor-friendly properties unless profiling proves otherwise.
+- [ ] The animation inventory records trigger, duration, easing, device impact, fallback, and test evidence.
 
 ---
 
@@ -2290,3 +2365,40 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 2 exit: run the full quality gate and verify the performance budget (LCP asset eager, total JS weight).
+
+### 2026-08-09 — Phase 2 complete (exit criteria met)
+
+Completed:
+
+- All eight Phase 2 checkboxes are checked with per-task evidence.
+- Performance budget verified: main JS `index-*.js` 77.27 kB gzip (well under target); LCP hero image is AVIF, `fetchpriority="high"`, `decoding="async"`, explicit dimensions; below-the-fold art is lazy.
+- Ran the full quality gate as the phase-exit check.
+
+Verification:
+
+- `npm run lint` — passed (oxlint warnings only, no errors).
+- `npm run typecheck` — passed.
+- `npm test` — 19 files, 48 tests passed.
+- `npm run build` — passed.
+- `npm run test:e2e` — 6 passed (smoke×2 + strict axe, offline, resilience×3), zero serious/critical axe violations.
+- `npm run format:check` — passed.
+
+Delivered in this phase:
+
+- Above-the-fold hero with fast essential details (repository-backed event data, IANA-timezone logistics, animated journey path, art-directed LCP hero).
+- Five journey chapters with responsive art slots and progressive, reduced-motion-safe motion.
+- Event Essentials, update banner, live rundown timeline, schedule preview, venue, contact, privacy, and accessibility sections/routes.
+- RFC 5545 ICS + Google Calendar action and external directions.
+- schema.org Event JSON-LD built from approved public facts only.
+- Offline cache for essential public content (service worker + offline reload e2e).
+- Optimized generated assets (AVIF/WebP/PNG, explicit dims, lazy below the fold) with a complete asset register and paper-grain depth overlay.
+- Resilience tests: no images, reduced motion, slow network, long translations.
+
+Open risks/blockers:
+
+- Self-hosted Fraunces/Manrope font files pending (fallbacks in use).
+- Structured JSON-LD is client-injected; host-side head injection for crawlers is a Phase 9 item.
+
+Next recommended task:
+
+- Phase 3: Add event API and content feeds (public read models).
