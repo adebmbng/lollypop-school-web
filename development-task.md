@@ -2658,15 +2658,17 @@ The achievable portion of the repository is complete, committed, and audited. Ev
 
 ## Consolidated remaining work and blockers (updated after real remote Supabase)
 
-Update: the app is now wired to the **real hosted Supabase project** (`oczhcgijbefqbxuwofzs`). Supabase adapters (event, invitation, profile, seating) sit behind the repository boundary; the seed data is loaded; and `npm run test:backend` verifies all checks live against the project: direct anon reads fail closed (RLS), token-gated resolvers return only scoped minimal data, and the transactional seat-hold concurrency guarantee holds (no double booking). The public event reads offline via a localStorage cache + SW route. E2E passes for reads, profile, seating, offline, and resilience; the unit suite is green (92 tests).
+Update: the app is wired to the **real hosted Supabase project** (`oczhcgijbefqbxuwofzs`). Supabase adapters sit behind the repository boundary; the seed data is loaded; and `npm run test:backend` verifies all checks live: direct anon reads fail closed (RLS), token-gated resolvers return scoped data, **RSVP submission works (accept/reject/idempotent)**, and the transactional seat-hold concurrency guarantee holds (no double booking). The public event reads offline via a localStorage cache + SW route.
 
-The remaining open items are:
+**The RSVP write path was unblocked** using the supplied access token: migration `0005_submit_rsvp.sql` was applied to the remote via the Management API, the `submit_rsvp` status mapping bug was fixed (yes/no → accepted/declined), and the Supabase seating adapter now carries the server-side hold id so `confirm_seat_hold` works. **All 19 e2e pass** (including the RSVP + seats journeys) and the unit suite is green (105 tests).
 
-- **RSVP submission on the remote (needs one DDL action).** The remote schema predates the `submit_rsvp` function, so the RSVP write path (and the two e2e that submit RSVP) still fail there. It cannot be applied with the provided client/service keys (no DDL over PostgREST; CLI needs a personal access token). **To unblock:** apply `supabase/migrations/0005_submit_rsvp.sql` in the Supabase SQL editor (it is forward-only CREATE OR REPLACE), or provide a `SUPABASE_ACCESS_TOKEN` so `supabase link` + `supabase db push` can apply it. Everything else is verified working.
-- **Phase 6 (BLOCKED: organizer consent + privacy/legal review).** The camera-based guest-count feature requires explicit organizer confirmation and privacy/legal requirements before any implementation (AGENTS.md line 42). No code was written for it — correctly.
-- **Phase 7 (BLOCKED: physical/material review).** Remaining items need real-device/low-power/memory review and visual regression across breakpoints.
-- **Phase 8 (BLOCKED: real auth, roles, live data, exports).** Organizer ops require the live backend and real content.
-- **Phase 9 (BLOCKED: launch approval + production content import + live/fixture hardening checks).** Requires legal/privacy sign-off, production content, and production hosting/headers.
+The remaining open items are all genuine external blockers:
+
+- **Phase 2A (1 item).** Replace Bandung-flavored fictional fixtures with **organizer-approved** date/venue/address/contact/schedule.
+- **Phase 6 (8 items, BLOCKED: organizer consent + privacy/legal review).** The camera-based guest-count feature requires explicit organizer confirmation and privacy/legal requirements before any implementation (AGENTS.md line 42). No code was written for it — correctly.
+- **Phase 7 (3 items, BLOCKED: physical/material review).** Style-anchor approval, real-device/low-power/memory review, and visual regression across breakpoints.
+- **Phase 8 (7 items, BLOCKED: real auth, roles, live data, exports).** Organizer ops require a server-side auth/admin layer (proposal in `docs/admin-roles.md`).
+- **Phase 9 (24 items, BLOCKED: launch approval + production content import + live/fixture hardening checks).** Requires legal/privacy sign-off, production content, and production hosting/headers.
 
 No fabricated or skipped-as-unimportant work was marked complete; every remaining unchecked box is a genuine external blocker.
 
