@@ -1150,7 +1150,7 @@ Only check an item after its acceptance criteria and relevant tests pass.
 - [x] Configure formatting, linting, Vitest, Testing Library, Playwright, and axe.
 - [x] Add .env.example with public placeholders only.
 - [x] Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
-- [ ] Establish source folders, absolute import alias, test utilities, and fixture policy.
+- [x] Establish source folders, absolute import alias, test utilities, and fixture policy.
 - [x] Add a lightweight decision/development log at the end of this file.
 
 Exit criteria: a clean clone installs deterministically and all empty-baseline quality commands pass.
@@ -1591,3 +1591,43 @@ Open risks/blockers:
 Next recommended task:
 
 - Establish source folders, absolute import alias, test utilities, and fixture policy.
+
+### 2026-08-09 — Phase 0: establish source structure, alias, test utilities, fixture policy
+
+Completed:
+
+- Created the Section 11 source folder skeleton (app, assets, components, content, features, lib, styles, test) with `.gitkeep` placeholders.
+- Moved `App.tsx` into `src/app/` and switched its imports to the `@/` alias.
+- Wired the `@` → `src` alias in `vite.config.ts` and `tsconfig.app.json` paths (no `baseUrl`; TS 6 deprecates it).
+- Added `src/test/render.tsx` (`renderWithProviders` + re-exports) and moved the App smoke test to `src/app/App.test.tsx` to use it.
+- Added `src/content/fixtures/README.md` fixture policy.
+
+Files/areas changed:
+
+- `src/app/App.tsx`, `src/app/App.test.tsx`, `src/main.tsx`
+- `src/test/render.tsx`, `src/content/fixtures/README.md`
+- `vite.config.ts`, `tsconfig.app.json`
+- ~25 `.gitkeep` placeholders across the new folder tree
+
+Verification:
+
+- `npm run typecheck` — passed.
+- `npm run build` — passed (alias resolves in production build).
+- `npm test` — 2 passed (alias resolves in Vitest).
+- `npm run test:e2e` — 2 passed.
+- `npm run lint` — passed.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- Removed `baseUrl` after TypeScript 6 deprecated it; `paths` alone resolves under `moduleResolution: bundler`.
+- `App.css`/`index.css` remain in place; CSS migration to `src/styles/` happens with the Phase 1 design-system work.
+- Empty dirs are tracked with `.gitkeep`; feature folders populate during their phases.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Phase 1: Replace the Vite demo with the app shell and landing experience.

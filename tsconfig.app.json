@@ -6,6 +6,9 @@
     "module": "esnext",
     "types": ["vite/client", "vitest/globals"],
     "strict": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 
