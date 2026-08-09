@@ -1977,3 +1977,30 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 1 exit: run the full quality gate and verify responsive/keyboard/contrast/reduced-motion review.
+
+### 2026-08-09 — Phase 1 complete (exit criteria met)
+
+Completed:
+
+- All nine Phase 1 checkboxes are checked with per-task evidence.
+- Accessibility pass: fixed the remaining axe violation (coral/sunrise-orange accent text on cream failed AA) by adding `--color-accent-text: #c23a5e` (4.9:1 on cream) and applying it to the header eyebrow, accent links, and RSVP link. Axe now reports 0 violations on the landing page, and the e2e axe test now fails on any serious/critical violation.
+- Ran the full quality gate as the phase-exit check.
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 10 files, 29 tests passed.
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed, including the strict axe assertion (0 serious/critical).
+- `npm run format:check` — passed.
+- Responsive review — header nav is exercised in desktop and mobile states via unit tests; keyboard (Dialog focus trap, header disclosure), contrast (AA token audit), and reduced-motion (token override + hook tests) are covered.
+
+Open risks/blockers:
+
+- Self-hosted Fraunces/Manrope font files still pending; site uses fallbacks.
+- Playwright/manual matrix on real devices is a Phase 9 manual item.
+
+Next recommended task:
+
+- Phase 2: Build above-the-fold hero with fast essential details.

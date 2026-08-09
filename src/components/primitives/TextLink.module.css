@@ -22,10 +22,10 @@
 }
 
 .accent {
-  color: var(--color-accent-strong);
+  color: var(--color-accent-text);
   text-decoration-color: currentColor;
 }
 
 .accent:hover {
-  color: var(--color-journey-coral);
+  color: color-mix(in srgb, var(--color-accent-text) 82%, var(--color-ink-night));
 }

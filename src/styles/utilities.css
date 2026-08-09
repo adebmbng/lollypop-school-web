@@ -33,3 +33,13 @@
 .text-muted {
   color: var(--color-text-muted);
 }
+
+/* Small overline label used above headlines. */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}

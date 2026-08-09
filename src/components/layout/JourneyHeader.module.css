@@ -48,7 +48,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -123,12 +123,12 @@
 }
 
 .rsvp {
-  border: 2px solid var(--color-accent);
-  color: var(--color-accent-strong);
+  border: 2px solid var(--color-accent-text);
+  color: var(--color-accent-text);
 }
 
 .rsvp:hover {
-  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  background: color-mix(in srgb, var(--color-accent-text) 12%, transparent);
 }
 
 /* Mobile open state: the nav becomes a dropdown under the header. */

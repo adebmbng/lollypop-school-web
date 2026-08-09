@@ -55,6 +55,8 @@
   --color-border-strong: color-mix(in srgb, var(--color-ink-night) 34%, transparent);
   --color-accent: var(--color-journey-coral);
   --color-accent-warm: var(--color-sunrise-orange);
+  /* Darker coral that passes WCAG AA as small text on cream/white. */
+  --color-accent-text: #c23a5e;
   --color-focus: var(--color-ink-night);
 
   /* Typography */
