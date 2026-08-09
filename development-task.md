@@ -1147,7 +1147,7 @@ Only check an item after its acceptance criteria and relevant tests pass.
 - [x] Replace generic README with project setup, architecture summary, privacy warning, and links to this document.
 - [x] Install dependencies after validating current compatibility.
 - [x] Add scripts: typecheck, test, test:watch, test:e2e, format or format:check as selected.
-- [ ] Configure formatting, linting, Vitest, Testing Library, Playwright, and axe.
+- [x] Configure formatting, linting, Vitest, Testing Library, Playwright, and axe.
 - [ ] Add .env.example with public placeholders only.
 - [ ] Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
 - [ ] Establish source folders, absolute import alias, test utilities, and fixture policy.
@@ -1493,3 +1493,41 @@ Open risks/blockers:
 Next recommended task:
 
 - Configure formatting, linting, Vitest, Testing Library, Playwright, and axe (adds configs, setup file, and first tests).
+
+### 2026-08-09 — Phase 0: configure tooling (Vitest, Testing Library, Playwright, axe, Prettier, lint)
+
+Completed:
+
+- Added `vitest.config.ts` (jsdom, globals, setup file, `@` alias, v8 coverage, `src`-scoped include) and `src/test/setup.ts` (jest-dom matchers).
+- Added `playwright.config.ts` (chromium project, `e2e` test dir, build+preview web server bound to 127.0.0.1) and `e2e/axe-helper.ts` + `e2e/smoke.spec.ts`.
+- Added `src/App.test.tsx` smoke tests using Testing Library and user-event.
+- Added `.prettierrc.json` (printWidth 100, single quotes) and expanded oxlint rules (`no-console`, `no-debugger`).
+- Turned on TypeScript `strict` for app/node/e2e projects, added `vitest/globals` types, and added a `tsconfig.e2e.json` project so Playwright tests are typechecked.
+
+Files/areas changed:
+
+- `vitest.config.ts`, `playwright.config.ts`, `.prettierrc.json`, `.oxlintrc.json`
+- `src/test/setup.ts`, `src/App.test.tsx`, `e2e/axe-helper.ts`, `e2e/smoke.spec.ts`
+- `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `tsconfig.e2e.json`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 1 file, 2 tests passed.
+- `npm run test:e2e` — 2 tests passed (page load + axe analysis).
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- Vitest scoped to `src/**` so Playwright `.spec.ts` files under `e2e/` are not double-run by both runners.
+- The temporary Vite scaffold still reports 3 axe violations; strict no-critical/no-serious axe assertions are deferred until real accessible components land in Phase 1.
+
+Open risks/blockers:
+
+- None for this checkbox.
+
+Next recommended task:
+
+- Add `.env.example` with public placeholders per Section 21.
