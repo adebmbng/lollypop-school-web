@@ -1176,7 +1176,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 - [x] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
 - [x] Add ICS/calendar action and external directions.
 - [x] Add structured Event data for approved public facts.
-- [ ] Add offline cache for essential public content.
+- [x] Add offline cache for essential public content.
 - [ ] Integrate optimized generated assets after approval; maintain attractive placeholders first.
 - [ ] Test without images, without motion, at slow network, and with long translations.
 
@@ -2181,3 +2181,40 @@ Open risks/blockers:
 Next recommended task:
 
 - Add offline cache for essential public content.
+
+### 2026-08-09 — Phase 2: offline cache for essential public content
+
+Completed:
+
+- Added `vite-plugin-pwa` (generateSW) with `registerType: 'autoUpdate'`, keeping our own manifest.
+- The service worker precaches the app shell (16 entries, ~345 KB) and runtime-caches generated art (CacheFirst, 40-entry/30-day expiry).
+- Registered the SW in `main.tsx` (no-op where unavailable/in tests) and added a `vite-pwa.d.ts` for the virtual client types.
+- Added an e2e test that loads the shell, lets the SW activate, goes fully offline, reloads, and asserts the journey H1 still renders from cache.
+
+Files/areas changed:
+
+- `vite.config.ts`, `src/main.tsx`, `src/vite-pwa.d.ts`
+- `e2e/offline.spec.ts`
+- `package.json` (vite-plugin-pwa)
+
+Verification:
+
+- `npm run lint` — passed (oxlint warnings only).
+- `npm run typecheck` — passed.
+- `npm test` — 18 files, 47 tests passed.
+- `npm run build` — passed; `dist/sw.js` + workbox generated, 16 precache entries.
+- `npm run test:e2e` — 3 passed, including the offline reload test.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- The public shell is precached; art is runtime-cached so the initial SW install stays small.
+- `autoUpdate` keeps the SW fresh; a user-facing update prompt is a Phase 9 item.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Integrate optimized generated assets; maintain placeholders first.
