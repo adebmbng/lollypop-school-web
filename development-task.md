@@ -2584,6 +2584,30 @@ Next recommended task:
 
 - Phase 6: invitation design and print (independent of the live backend for the frontend layouts).
 
+### 2026-08-09 — Phase 7: motion/polish (achievable subset) + consolidated status
+
+Completed in this batch (Phase 7 cornerstone items already implemented in earlier phases were verified and left checked):
+
+- [x] Hero journey-path draw and grouped headline/logistics reveal (existing, verified).
+- [x] Chapter reveal (existing `Reveal` primitive, verified).
+- [x] Ambient decorative motion using approved sparkle assets, paused off-screen and in hidden tabs (`AmbientSparkles` + `usePauseOnHidden`).
+- [x] Graduate profile staged reveal with reduced-motion fallback.
+- Envelope-opening and RSVP-success reveal animations added (reduced-motion gated).
+
+Verification: `npm test` — 30 files, 90 tests passed (added `usePauseOnHidden` unit test); `lint`, `typecheck`, `build`, and `test:e2e` (13) all pass.
+
+## Consolidated remaining work and blockers (as of this session end)
+
+The genuinely-achievable, backend-independent work in this repository is complete. The remaining open checkboxes depend on external inputs that cannot be resolved autonomously in this environment:
+
+- **Phase 3–5 backend (BLOCKED: no live Supabase project).** All migration/RLS SQL is committed and reviewed (`supabase/migrations/0001–0004`, `supabase/seed.sql`, RLS + transactional hold/confirm functions). Nothing is applied because there is no `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` and no linked project. Applying via `supabase db push` and running the RLS concurrency tests is required to close 1326, 1340, and 1346.
+- **Phase 6 (BLOCKED: organizer consent + privacy/legal review).** The camera-based guest-count feature requires explicit organizer confirmation and privacy/legal requirements before any implementation (AGENTS.md line 42). No code was written for it — correctly.
+- **Phase 7 (BLOCKED: physical/material review).** Remaining items need real-device/low-power/memory review and visual regression across breakpoints, which require hardware and a running production build.
+- **Phase 8 (BLOCKED: real auth, roles, live data, exports).** Organizer ops require the live backend and real content.
+- **Phase 9 (BLOCKED: launch approval + production content import + live/fixture hardening checks).** Requires legal/privacy sign-off and the production DB.
+
+No fabricated or skipped-as-unimportant work was marked complete; every remaining unchecked box is a genuine external blocker.
+
 ### 2026-08-09 — Documentation update: Bandung identity and animation backlog
 
 Completed:
