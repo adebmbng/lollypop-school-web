@@ -1177,7 +1177,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 - [x] Add ICS/calendar action and external directions.
 - [x] Add structured Event data for approved public facts.
 - [x] Add offline cache for essential public content.
-- [ ] Integrate optimized generated assets after approval; maintain attractive placeholders first.
+- [x] Integrate optimized generated assets after approval; maintain attractive placeholders first.
 - [ ] Test without images, without motion, at slow network, and with long translations.
 
 Exit criteria: a public user can understand and navigate the event quickly; performance budget passes.
@@ -2218,3 +2218,39 @@ Open risks/blockers:
 Next recommended task:
 
 - Integrate optimized generated assets; maintain placeholders first.
+
+### 2026-08-09 — Phase 2: integrate optimized generated assets
+
+Completed:
+
+- Confirmed all journey art ships as AVIF + WebP + PNG with explicit dimensions; the hero (LCP) now prefers AVIF → WebP → PNG with `fetchpriority="high"` and `decoding="async"`, and chapters stay lazy/async below the fold.
+- Added a subtle paper/grain texture overlay (`body::after`, `--z-grain`, pointer-transparent, reduced-motion safe) for atmospheric depth.
+- Populated `asset-register.md` with every generated asset, its context, dimensions, consuming component, and conventions, plus a reserved list for later phases.
+
+Files/areas changed:
+
+- `src/features/event/sections/Hero.tsx` (AVIF sources)
+- `src/styles/global.css` (grain overlay), `src/styles/tokens.css` (`--z-grain`)
+- `asset-register.md`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 18 files, 47 tests passed.
+- `npm run build` — passed.
+- `npm run test:e2e` — 3 passed, strict axe (0 serious/critical) with the grain overlay in place.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- Generated art is used as attractive "approved-pending" placeholders per the task's keep-placeholders-first guidance; organizer approval is the Phase 9 gate.
+- The grain overlay is decorative and excluded from the a11y tree by design.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Test without images, without motion, at slow network, and with long translations.

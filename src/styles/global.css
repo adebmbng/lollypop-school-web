@@ -124,6 +124,19 @@ textarea {
   transform: translateY(0);
 }
 
+/* Paper grain overlay for atmospheric depth; decorative, pointer-transparent. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url('/generated/paper-texture.webp');
+  background-size: 420px;
+  mix-blend-mode: multiply;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 1ms;

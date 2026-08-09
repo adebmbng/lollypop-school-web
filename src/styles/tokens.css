@@ -115,6 +115,7 @@
   --content-max: 76rem;
   --safe-area: env(safe-area-inset-bottom, 0px);
   --z-base: 0;
+  --z-grain: 1;
   --z-sticky: 100;
   --z-overlay: 200;
   --z-toast: 300;

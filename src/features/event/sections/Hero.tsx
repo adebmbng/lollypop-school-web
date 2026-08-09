@@ -11,9 +11,15 @@ export function Hero({ event }: { event: Event }) {
         <picture>
           <source
             media="(min-width: 720px)"
+            srcSet="/generated/hero-journey-desktop.avif"
+            type="image/avif"
+          />
+          <source
+            media="(min-width: 720px)"
             srcSet="/generated/hero-journey-desktop.webp"
             type="image/webp"
           />
+          <source srcSet="/generated/hero-journey-mobile.avif" type="image/avif" />
           <source srcSet="/generated/hero-journey-mobile.webp" type="image/webp" />
           <img
             src="/generated/hero-journey-mobile.png"
@@ -21,6 +27,7 @@ export function Hero({ event }: { event: Event }) {
             width="1122"
             height="1402"
             fetchPriority="high"
+            decoding="async"
           />
         </picture>
       </div>
