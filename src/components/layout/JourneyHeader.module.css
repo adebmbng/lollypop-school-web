@@ -1,0 +1,156 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  border-block-end: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-block: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  min-inline-size: 0;
+}
+
+.compass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-ink-night);
+  color: var(--color-star-gold);
+  box-shadow: var(--shadow-sm);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+/* The toggle is present in mobile layouts; desktop hides it via `hidden`. */
+.menuToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.menuToggle[hidden] {
+  display: none;
+}
+
+.nav {
+  display: block;
+}
+
+/* Collapsed mobile menu leaves the a11y tree via the hidden attribute. */
+.nav[hidden] {
+  display: none;
+}
+
+.navList {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.link:hover {
+  background: color-mix(in srgb, var(--color-ink-night) 7%, transparent);
+}
+
+.linkActive {
+  background: var(--color-ink-night);
+  color: var(--color-text-inverse);
+}
+
+.linkActive:hover {
+  background: var(--color-ink-night);
+}
+
+.rsvp {
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent-strong);
+}
+
+.rsvp:hover {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+/* Mobile open state: the nav becomes a dropdown under the header. */
+.navOpen {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--space-2));
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.navOpen .navList {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+  padding-block-end: var(--safe-area);
+}
+
+.navOpen .link {
+  justify-content: center;
+  min-height: 2.75rem;
+}

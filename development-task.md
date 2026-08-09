@@ -1163,7 +1163,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 - [x] Add router, providers, root error boundary, not-found route, skip link, and focus management.
 - [x] Implement reduced-motion hooks and motion tokens.
 - [x] Create typed event content schema and fictional fixtures.
-- [ ] Implement journey header/compass and mobile navigation.
+- [x] Implement journey header/compass and mobile navigation.
 - [ ] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
 - [ ] Add a component playground/story route in development only.
 
@@ -1871,3 +1871,40 @@ Open risks/blockers:
 Next recommended task:
 
 - Implement journey header/compass and mobile navigation.
+
+### 2026-08-09 — Phase 1: journey header/compass and mobile navigation
+
+Completed:
+
+- Added `JourneyHeader` with a compass brand mark (inline SVG star/path), brand identity, and primary nav (Event, Schedule, Venue, RSVP).
+- Mobile behavior: nav collapses behind an accessible disclosure toggle (`aria-expanded`/`aria-controls`); opens into a safe-area-aware dropdown, closes on route change, Escape (with focus return), and link activation, and moves focus to the first link on open.
+- Visibility for both the toggle and the nav is driven by the `hidden` attribute from `useMediaQuery('(min-width: 640px)')` so collapsed content leaves the a11y tree correctly.
+- Replaced the temporary header in `App.tsx` and trimmed `App.css`.
+
+Files/areas changed:
+
+- `src/components/layout/JourneyHeader.tsx`, `JourneyHeader.module.css`, `JourneyHeader.test.tsx`
+- `src/app/App.tsx`, `src/app/App.css`
+- `src/test/setup.ts` (default desktop matchMedia for component tests)
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 8 files, 25 tests passed (header brand/nav on desktop; mobile collapse/toggle/Escape).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- jsdom cannot match `min-width` media queries, so responsive visibility uses JS `matchMedia` + the `hidden` attribute instead of CSS media queries, which is also more explicit for accessibility.
+- The RSVP nav item points to `/#rsvp`, the landing CTA anchor built in Phase 2.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add metadata, favicon/app icons, manifest, and noindex rules for gated routes.

@@ -1,73 +1,4 @@
-/* Application shell — header, navigation, main, footer. */
-
-.site-header,
-.site-footer {
-  padding-block: var(--space-5);
-}
-
-.site-header {
-  border-block-end: 1px solid var(--color-border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  text-decoration: none;
-}
-
-.brand:hover .brand-title {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.brand-title {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 700;
-  line-height: var(--leading-tight);
-}
-
-.nav-list {
-  display: flex;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  flex-wrap: wrap;
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.nav-link:hover {
-  background: color-mix(in srgb, var(--color-ink-night) 7%, transparent);
-}
-
-.nav-link--active {
-  background: var(--color-ink-night);
-  color: var(--color-text-inverse);
-}
-
-.nav-link--active:hover {
-  background: var(--color-ink-night);
-}
+/* Application shell — main and footer. The header lives in JourneyHeader. */
 
 .app-main {
   flex: 1;
@@ -76,6 +7,7 @@
 
 .site-footer {
   border-block-start: 1px solid var(--color-border);
+  padding-block: var(--space-5);
 }
 
 .site-footer p {
