@@ -1631,3 +1631,28 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 1: Replace the Vite demo with the app shell and landing experience.
+
+### 2026-08-09 — Phase 0 complete (exit criteria met)
+
+Completed:
+
+- All nine Phase 0 checkboxes are checked with per-task evidence.
+- Ran the full quality gate as the phase-exit check.
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 2 passed.
+- `npm run test:e2e` — 2 passed.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Open risks/blockers:
+
+- CI workflow not yet run against a real GitHub remote.
+- Vite demo still shows until Phase 1 replaces it.
+
+Next recommended task:
+
+- Phase 1: Replace the Vite demo.
