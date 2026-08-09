@@ -1,10 +1,36 @@
+import { ErrorState } from '@/components/primitives/ErrorState';
+import { Skeleton } from '@/components/primitives/Skeleton';
+import { Hero } from '../sections/Hero';
+import { useEvent } from '../useEvent';
+
 export default function HomePage() {
+  const { event, error } = useEvent();
+
+  if (error) {
+    return (
+      <ErrorState
+        title="Could not load event details"
+        description="Please try again in a moment."
+      />
+    );
+  }
+
+  if (!event) {
+    return (
+      <div role="status" aria-label="Loading event">
+        <Skeleton height="3rem" width="60%" />
+        <Skeleton height="1.25rem" width="80%" style={{ marginBlockStart: 'var(--space-5)' }} />
+      </div>
+    );
+  }
+
   return (
     <>
-      <p className="eyebrow">Welcome</p>
-      <h1>The Journey to Tomorrow</h1>
-      <p className="app-lead">Every big dream begins with one tiny step.</p>
-      <p className="app-muted">The event experience is being prepared.</p>
+      <Hero event={event} />
+      <section id="rsvp" className="container" style={{ paddingBlock: 'var(--space-8)' }}>
+        <h2>Reserve your place</h2>
+        <p className="text-muted">The RSVP journey opens in a later phase of the build.</p>
+      </section>
     </>
   );
 }

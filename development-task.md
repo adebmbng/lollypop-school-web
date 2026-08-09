@@ -1171,7 +1171,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 
 ### Phase 2 — public event journey
 
-- [ ] Build above-the-fold hero with fast essential details.
+- [x] Build above-the-fold hero with fast essential details.
 - [ ] Build five journey chapters with responsive art slots and progressive motion.
 - [ ] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
 - [ ] Add ICS/calendar action and external directions.
@@ -2004,3 +2004,39 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 2: Build above-the-fold hero with fast essential details.
+
+### 2026-08-09 — Phase 2: above-the-fold hero
+
+Completed:
+
+- Added `useEvent` hook loading the current event through the repository boundary.
+- Built `Hero` section: event identity eyebrow, H1 theme title, emotional deck line, animated journey path motif (stroke-draw, reduced-motion safe), logistics (`dl` of date/time/venue formatted in the IANA timezone), and RSVP + schedule actions.
+- Art direction with `<picture>` (desktop 1672×941 / mobile 1122×1402 WebP, PNG fallback), explicit width/height, `fetchpriority="high"`; mobile banner cropped with cover, desktop full-bleed with a legibility scrim.
+- Home page now renders the hero plus an `#rsvp` anchor section.
+
+Files/areas changed:
+
+- `src/features/event/useEvent.ts`, `sections/Hero.tsx`, `sections/Hero.module.css`, `sections/Hero.test.tsx`
+- `src/features/event/pages/HomePage.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 11 files, 31 tests passed (Hero identity/logistics/actions).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed (title + strict axe).
+
+Decisions/assumptions:
+
+- H1 is the event theme title; the emotional headline is the deck line, keeping the page's single-H1 structure.
+- Generated hero art is used as approved-pending; the formal asset pass is a later Phase 2 checkbox.
+- Server state stays on a lightweight repository hook for now; TanStack Query adoption is deferred to Phase 3 when real backend flows arrive.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Build five journey chapters with responsive art slots and progressive motion.
