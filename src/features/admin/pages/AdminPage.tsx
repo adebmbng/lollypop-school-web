@@ -8,12 +8,12 @@ export default function AdminPage() {
       <p className="eyebrow">Organizer access</p>
       <h1 id="admin-title">Admin workspace</h1>
       <p className={styles.intro}>
-        The operational dashboard is not connected yet. This route is intentionally locked while
-        organizer roles, authentication, and audit rules are confirmed.
+        This is the organizer page: <code>/admin</code>. Invitation-code issuance is not connected
+        yet because organizer authentication and roles are still awaiting confirmation.
       </p>
       <p className={styles.notice} role="status">
-        No invitations, RSVP responses, seating data, or graduate records are shown here. A real
-        server-side role check must be enabled before those tools are exposed.
+        Codes will be issued from a protected server-side invitation workspace once that access is
+        enabled. No invitation, RSVP, seating, or graduate data is exposed here today.
       </p>
       <div className={styles.actions}>
         <Button asChild>

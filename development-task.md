@@ -155,20 +155,20 @@ The selfie interaction is theatrical, not security. It may verify only that two 
 
 ### Bandung school and event-content update
 
-The active school identity for this product is **Lollypop Preschool Bandung**. The public branch location is verified as **Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia** from the [official branch listing](https://www.lollypoppreschool.com/branches.html) and the [Indonesian education registry](https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70053692). The public branch phone is `0811 8818 188`; the general school email is `info@lollypoppreschool.com`. Exact event date, venue use, schedule, arrival arrangements, and attendance data still require organizer approval.
+The active school identity for this product is **Lollypop Preschool Bandung**. The public branch location is verified as **Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia** from the [official branch listing](https://www.lollypoppreschool.com/branches.html) and the [Indonesian education registry](https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70053692). The ceremony venue is on the school campus at that address. The public branch phone is `0811 8818 188`; the general school email is `info@lollypoppreschool.com`. Exact event date, schedule, arrival arrangements, and attendance data still require organizer approval.
 
 Use this replacement matrix when the content/configuration task is implemented:
 
-| Field               | Required Bandung target or source                                                                                                | Surfaces that must be checked                                         |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| "schoolDisplayName" | Exact approved spelling: "Lollypop Preschool Bandung"                                                                            | Header, hero, invitation, profile, metadata, manifest, social preview |
-| Event identity      | Approved event title, theme title, class/year, and school logo rules                                                             | Page title, H1/deck, JSON-LD, ICS, invitation, QR keepsake            |
-| Date/time           | Organizer-approved date, doors-open time, RSVP deadline, and "Asia/Jakarta" formatting                                           | Hero, essentials, schedule, RSVP, confirmation, calendar, admin       |
-| Venue/address       | Verified public branch: Lollypop Preschool Bandung, Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia | Essentials, venue page, written fallback, print view, confirmation    |
-| Directions          | Address-search map link is wired; parking, public transit, drop-off, and step-free route remain organizer-controlled             | Venue page, invitation, confirmation, offline view                    |
-| Contact             | Public branch phone and general school email are wired; event contact approval remains required                                  | Help, privacy/recovery states, RSVP errors, invitation                |
-| Local copy          | Approved Indonesian ("id-ID"), English fallback, translations, pronunciation, and date/name conventions                          | All user-facing content and validation messages                       |
-| Contingency updates | Organizer-managed ceremony/weather/venue updates; no live weather dependency for P0                                              | Update banner, schedule, venue, notification copy                     |
+| Field               | Required Bandung target or source                                                                                                                                                       | Surfaces that must be checked                                         |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| "schoolDisplayName" | Exact approved spelling: "Lollypop Preschool Bandung"                                                                                                                                   | Header, hero, invitation, profile, metadata, manifest, social preview |
+| Event identity      | Approved event title, theme title, class/year, and school logo rules                                                                                                                    | Page title, H1/deck, JSON-LD, ICS, invitation, QR keepsake            |
+| Date/time           | Organizer-approved date, doors-open time, RSVP deadline, and "Asia/Jakarta" formatting                                                                                                  | Hero, essentials, schedule, RSVP, confirmation, calendar, admin       |
+| Venue/address       | Verified public branch: Lollypop Preschool Bandung, Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia                                                        | Essentials, venue page, written fallback, print view, confirmation    |
+| Directions          | Ceremony venue is on the Lollypop Preschool Bandung school campus; address-search map link is wired; parking, public transit, drop-off, and step-free route remain organizer-controlled | Venue page, invitation, confirmation, offline view                    |
+| Contact             | Public branch phone and general school email are wired; event contact approval remains required                                                                                         | Help, privacy/recovery states, RSVP errors, invitation                |
+| Local copy          | Approved Indonesian ("id-ID"), English fallback, translations, pronunciation, and date/name conventions                                                                                 | All user-facing content and validation messages                       |
+| Contingency updates | Organizer-managed ceremony/weather/venue updates; no live weather dependency for P0                                                                                                     | Update banner, schedule, venue, notification copy                     |
 
 Acceptance criteria for this update:
 
@@ -1502,6 +1502,7 @@ Append decisions; do not rewrite history. Use date, decision, reason, owner, and
 | 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                     | The implementation agent should continue autonomously without losing quality or falsifying progress                                   | It stops only at verified completion or genuine documented external blockers                                                                                                               |
 | 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested           | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass                 |
 | 2026-08-09 | Use the verified public Lollypop Preschool Bandung branch location and general contact channel | User requested the real Bandung location; the official branch listing and Indonesian education registry agree on Jl. Cipaganti No. 47 | Update typed fixtures, Supabase seed/migration, map links, and public recovery/contact copy; keep event date, schedule, RSVP data, and operational arrangements as fixtures until approved |
+| 2026-08-09 | Treat the school campus as the ceremony venue                                                  | User clarified that the venue is inside Lollypop Preschool Bandung                                                                    | State the school-campus venue in written directions and keep the verified Cipaganti address across all public and backend surfaces                                                         |
 | 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets  | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience           | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification                            |
 
 ---
@@ -2830,3 +2831,24 @@ Verification:
 Open risks/blockers:
 
 - Invitation and seating submit E2E remain blocked by the remote project's missing `submit_rsvp` function; applying `supabase/migrations/0005_submit_rsvp.sql` requires the documented SQL-editor action or `SUPABASE_ACCESS_TOKEN`.
+
+### 2026-08-09 — School-campus venue and admin status clarification
+
+Completed:
+
+- Updated written directions and all address-related test inputs to identify the Lollypop Preschool Bandung school campus at Jl. Cipaganti No. 47.
+- Clarified `/admin` as the organizer entry point; invitation-code issuance remains disabled until server-side authentication and roles are confirmed.
+
+Verification:
+
+- `npm test` — 35 files, 107 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warnings.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+- `npm run test:e2e -- e2e/routes.spec.ts e2e/arrival.spec.ts` — 8 passed.
+
+Open risks/blockers:
+
+- The deployed site still needs the frontend deployment and Supabase migration `0007_bandung_location.sql` applied before these changes appear live.
+- A real `/admin/invitations` workflow still requires organizer authentication, role confirmation, and server-side token issuance.

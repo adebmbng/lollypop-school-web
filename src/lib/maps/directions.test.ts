@@ -3,8 +3,9 @@ import { mapsDirectionsUrl } from './directions';
 
 describe('mapsDirectionsUrl', () => {
   it('encodes the destination into a maps directions link', () => {
-    const url = mapsDirectionsUrl('12 Orchard Lane, Maplewood');
+    const address = 'Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia';
+    const url = mapsDirectionsUrl(address);
     expect(url).toContain('google.com/maps/dir');
-    expect(url).toContain(encodeURIComponent('12 Orchard Lane, Maplewood'));
+    expect(url).toContain(encodeURIComponent(address));
   });
 });

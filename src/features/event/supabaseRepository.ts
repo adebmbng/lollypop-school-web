@@ -85,7 +85,7 @@ function mapRow(row: EventRow): Event {
         transport:
           'Use the map link for current directions and allow extra time for traffic on Jalan Cipaganti.',
         directionsNote:
-          'The school is at Jl. Cipaganti No. 47, Bandung. Keep this address available if the map service is unavailable.',
+          'The ceremony venue is on the Lollypop Preschool Bandung school campus at Jl. Cipaganti No. 47, Bandung. Keep this address available if the map service is unavailable.',
       },
     },
   });

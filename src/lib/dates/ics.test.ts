@@ -5,7 +5,7 @@ const sample = {
   uid: 'kg-graduation-2026@lollypop.example',
   summary: 'Kindergarten Graduation',
   description: 'The Journey to Tomorrow — with family and friends.',
-  location: 'Meadow Hill Community Hall, 12 Orchard Lane',
+  location: 'Lollypop Preschool Bandung, Jl. Cipaganti No. 47, Bandung',
   startAt: '2026-06-12T14:00:00-04:00',
   endAt: '2026-06-12T16:00:00-04:00',
 };

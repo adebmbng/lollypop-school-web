@@ -9,8 +9,8 @@ const SCHOOL = 'Lollypop Preschool Bandung';
 // Stale values that must never appear once the Bandung content slice is enabled.
 const STALE_MARKERS = [
   'Lollypop School',
-  'Maplewood',
-  'Orchard Lane',
+  'Old Demo School',
+  'Old Demo Address',
   'America/New_York',
   'Ms. Rivera',
 ];
@@ -43,7 +43,7 @@ describe('Bandung content integrity', () => {
   });
 
   it('no stale school name in primary public surfaces', () => {
-    for (const stale of ['Lollypop School', 'Maplewood', 'Orchard Lane']) {
+    for (const stale of ['Lollypop School', 'Old Demo School', 'Old Demo Address']) {
       expect(read('index.html')).not.toContain(stale);
       expect(read('public/manifest.webmanifest')).not.toContain(stale);
     }

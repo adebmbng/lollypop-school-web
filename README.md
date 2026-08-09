@@ -1,8 +1,8 @@
-# Lollypop School KG Graduation
+# Lollypop Preschool Bandung Kindergarten Graduation
 
 A Vite + React + TypeScript website for a story-led kindergarten graduation experience themed **“The Journey to Tomorrow.”**
 
-The repository is initialized; product implementation has not started. The default Vite screen is temporary.
+The public event experience and its backend integration are implemented in phases; organizer operations remain protected until authentication and roles are confirmed.
 
 ## Start here
 

@@ -12,9 +12,10 @@ const ROW = {
   start_at: '2026-06-12T18:00:00+00:00',
   end_at: '2026-06-12T20:00:00+00:00',
   timezone: 'America/New_York',
-  venue_name: 'Meadow Hill Community Hall',
-  venue_address: '12 Orchard Lane, Maplewood',
-  map_url: 'https://maps.google.com/?q=Meadow+Hill',
+  venue_name: 'Lollypop Preschool Bandung',
+  venue_address: 'Jl. Cipaganti No. 47, Pasteur, Sukajadi, Kota Bandung, Jawa Barat, Indonesia',
+  map_url:
+    'https://www.google.com/maps/search/?api=1&query=Lollypop+Preschool+Bandung%2C+Jl.+Cipaganti+No.+47%2C+Bandung%2C+Jawa+Barat',
 };
 
 describe('event offline cache', () => {
@@ -39,7 +40,7 @@ describe('event offline cache', () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
     const offlineEvent = await repo.getCurrentEvent();
     expect(offlineEvent.slug).toBe('kg-graduation-2026');
-    expect(offlineEvent.venueName).toBe('Meadow Hill Community Hall');
+    expect(offlineEvent.venueName).toBe('Lollypop Preschool Bandung');
   });
 
   it('throws when offline and no cache exists', async () => {
