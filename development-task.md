@@ -2852,3 +2852,28 @@ Open risks/blockers:
 
 - The deployed site still needs the frontend deployment and Supabase migration `0007_bandung_location.sql` applied before these changes appear live.
 - A real `/admin/invitations` workflow still requires organizer authentication, role confirmation, and server-side token issuance.
+
+### 2026-08-09 — Restore missing animation duration token
+
+Completed:
+
+- Defined the missing `--duration-slower` motion token and its reduced-motion override.
+- Added an invitation E2E regression check that verifies the opening animation has a resolved duration.
+
+Verification:
+
+- `npm run lint` — passed with existing warnings.
+- `npm run typecheck` — passed.
+- `npm run test` — 35 files, 107 tests passed.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+- `npm run test:e2e -- e2e/invitation.spec.ts` — 3 passed.
+- Full `npm run test:e2e` — 17 passed, 5 existing arrival-test failures caused by a strict locator matching the address twice; no failures in the changed invitation flow.
+
+Open risks/blockers:
+
+- Physical iPhone Safari/Chrome verification remains to be performed after the updated build is deployed and any stale service-worker cache is cleared.
+
+Next recommended task:
+
+- Verify the invitation, profile, and confirmation animations on a physical iPhone with Reduce Motion both off and on.

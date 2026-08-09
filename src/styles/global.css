@@ -142,6 +142,7 @@ body::after {
     --duration-fast: 1ms;
     --duration-base: 1ms;
     --duration-slow: 1ms;
+    --duration-slower: 1ms;
     --duration-hero: 1ms;
   }
 

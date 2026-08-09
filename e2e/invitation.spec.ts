@@ -31,6 +31,19 @@ test('invitation opens, RSVP steps complete, and confirms', async ({ page }) => 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('See you there!');
 });
 
+test('invitation opening animation has a resolved duration', async ({ page }) => {
+  await page.goto(`/i/${TOKEN}`);
+  await page.getByRole('button', { name: 'Open invitation' }).click();
+
+  const animation = await page.locator('article').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { name: style.animationName, duration: Number.parseFloat(style.animationDuration) };
+  });
+
+  expect(animation.name).toContain('cardRise');
+  expect(animation.duration).toBeGreaterThan(0.5);
+});
+
 test('invalid invitation shows a kind recovery state', async ({ page }) => {
   await page.goto('/i/short');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
