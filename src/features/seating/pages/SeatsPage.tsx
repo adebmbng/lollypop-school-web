@@ -4,7 +4,7 @@ import { Button } from '@/components/primitives/Button';
 import { Skeleton } from '@/components/primitives/Skeleton';
 import { useInvitation } from '@/features/invitation/useInvitation';
 import { InvitationRecovery } from '@/features/invitation/components/InvitationRecovery';
-import { fixtureSeatRepository } from '../repository';
+import { seatRepository } from '@/lib/api/repositories';
 import { recommendAdjacentSeats, sortSeats } from '../seatingLogic';
 import type { Seat, SeatHold } from '../schema';
 import { useSeats } from '../useSeats';
@@ -27,7 +27,7 @@ export default function SeatsPage() {
   // Poll the seat inventory (realtime-ish visual refresh through the boundary).
   useEffect(() => {
     const timer = setInterval(async () => {
-      const fresh = await fixtureSeatRepository.getSeats();
+      const fresh = await seatRepository.getSeats();
       // Re-apply local selection against the fresh inventory.
       setSeatsHeld(fresh);
     }, 5000);
@@ -91,7 +91,7 @@ export default function SeatsPage() {
 
   async function handleHold() {
     if (selectedIds.length === 0) return;
-    const res = await fixtureSeatRepository.holdSeats(selectedIds, invitation!.householdLabel);
+    const res = await seatRepository.holdSeats(selectedIds, invitation!.householdLabel);
     if (res.status === 'ok') {
       setHold(res.hold);
       setSelectedIds([]);
@@ -103,7 +103,7 @@ export default function SeatsPage() {
   async function handleConfirm() {
     if (!hold) return;
     setConflicts([]);
-    const res = await fixtureSeatRepository.confirmSeats(hold);
+    const res = await seatRepository.confirmSeats(hold);
     if (res.status === 'ok') {
       navigate(`/i/${invitationToken}/confirmation`);
     } else if (res.status === 'conflict') {
@@ -115,7 +115,7 @@ export default function SeatsPage() {
   async function handleOrganizerPick() {
     const picked = recommendations.slice(0, 2).map((s) => s.id);
     if (picked.length) {
-      const res = await fixtureSeatRepository.holdSeats(picked, invitation!.householdLabel);
+      const res = await seatRepository.holdSeats(picked, invitation!.householdLabel);
       if (res.status === 'ok') setHold(res.hold);
     }
   }

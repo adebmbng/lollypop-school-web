@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fixtureInvitationRepository } from './repository';
+import { invitationRepository } from '@/lib/api/repositories';
 import type { InvitationResolution } from './repository';
 
 export type InvitationState =
@@ -24,7 +24,7 @@ export function useInvitation(token: string): InvitationState {
   useEffect(() => {
     let cancelled = false;
     setState({ status: 'validating', token });
-    fixtureInvitationRepository
+    invitationRepository
       .resolveInvitation(token)
       .then((resolution) => {
         if (cancelled) return;

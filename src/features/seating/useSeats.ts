@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fixtureSeatRepository } from './repository';
+import { seatRepository } from '@/lib/api/repositories';
 import type { Seat, VenueLayout } from './schema';
 
 interface SeatsState {
@@ -17,7 +17,7 @@ export function useSeats(): SeatsState {
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([fixtureSeatRepository.getLayout(), fixtureSeatRepository.getSeats()])
+    Promise.all([seatRepository.getLayout(), seatRepository.getSeats()])
       .then(([l, s]) => {
         if (cancelled) return;
         setLayout(l);

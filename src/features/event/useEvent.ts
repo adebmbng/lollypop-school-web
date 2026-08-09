@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { fixtureEventRepository } from './repository';
+import { eventRepository } from '@/lib/api/repositories';
 import type { Event } from './schema';
 
 interface UseEventResult {
@@ -14,7 +14,7 @@ export function useEvent(): UseEventResult {
 
   useEffect(() => {
     let cancelled = false;
-    fixtureEventRepository
+    eventRepository
       .getCurrentEvent()
       .then((data) => {
         if (!cancelled) setEvent(data);

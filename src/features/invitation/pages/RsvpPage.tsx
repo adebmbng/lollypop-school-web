@@ -5,7 +5,7 @@ import { Skeleton } from '@/components/primitives/Skeleton';
 import { clearDraft, loadDraft, saveDraft } from '../rsvpDraft';
 import type { RsvpDetails, RsvpAnswer } from '../schema';
 import { buildSubmission, validateRsvp } from '../rsvpValidation';
-import { fixtureInvitationRepository } from '../repository';
+import { invitationRepository } from '@/lib/api/repositories';
 import { useInvitation } from '../useInvitation';
 import { InvitationRecovery } from '../components/InvitationRecovery';
 import { tokenScopeLabel } from '../tokens';
@@ -107,7 +107,7 @@ export default function RsvpPage() {
         invitation.maxGuests,
         scope,
       );
-      await fixtureInvitationRepository.submitRsvp(invitationToken, submission);
+      await invitationRepository.submitRsvp(invitationToken, submission);
       await clearDraft(invitationToken);
       navigate(`/i/${invitationToken}/confirmation`);
     } catch {

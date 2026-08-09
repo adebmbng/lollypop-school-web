@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { Skeleton } from '@/components/primitives/Skeleton';
 import { toDataUrl } from '@/lib/qr/qr';
-import { fixtureProfileRepository } from '../repository';
+import { profileRepository } from '@/lib/api/repositories';
 import type { GraduateProfile, ProfileTimeline } from '../schema';
 import styles from './GraduateProfilePage.module.css';
 
@@ -20,7 +20,7 @@ export default function GraduateProfilePage() {
 
   useEffect(() => {
     let cancelled = false;
-    fixtureProfileRepository.resolveProfile(profileToken).then((res) => {
+    profileRepository.resolveProfile(profileToken).then((res) => {
       if (cancelled) return;
       if (res.status === 'ok')
         setState({ status: 'loaded', profile: res.profile, timeline: res.timeline });

@@ -31,7 +31,8 @@ try {
 }
 
 const URL = process.env.SUPABASE_URL ?? 'http://127.0.0.1:54321';
-const ANON = process.env.SUPABASE_ANON_KEY;
+// Accept either the legacy anon key env name or the newer publishable-key name.
+const ANON = process.env.SUPABASE_ANON_KEY ?? process.env.SUPABASE_PUBLISHABLE_KEY;
 const TOKEN = 'Ab12_cdefGhij_klmn';
 const SLUG = 'kg-graduation-2026';
 
@@ -52,12 +53,15 @@ function check(name, ok, detail = '') {
   }
 }
 
-// 1. Direct anon reads fail closed.
+// 1. Direct anon reads must never return rows. This is true whether RLS
+//    returns a hard permission error (grants revoked) or an empty result
+//    (grants present + row-filtering policy blocks all rows).
 async function testDirectReadsFailClosed() {
   console.log('Direct anon reads fail closed:');
   for (const table of ['invitation', 'guest', 'rsvp', 'graduate_profile', 'seat', 'seat_hold']) {
     const { data, error } = await db.from(table).select('*').limit(1);
-    check(`no direct read of ${table}`, error !== null && data === null, JSON.stringify(error));
+    const noRows = error !== null || data === null || (Array.isArray(data) && data.length === 0);
+    check(`no direct read of ${table}`, noRows, JSON.stringify({ error, data }));
   }
 }
 
@@ -67,7 +71,9 @@ async function testResolvers() {
   const inv = await db.rpc('resolve_invitation', { p_token: TOKEN });
   check(
     'resolve_invitation returns the household (no raw token)',
-    inv.data?.status === 'ok' && inv.data?.household_label === 'The Nguyen family' && !('invitation_token' in (inv.data ?? {})),
+    inv.data?.status === 'ok' &&
+      inv.data?.household_label === 'The Nguyen family' &&
+      !('invitation_token' in (inv.data ?? {})),
   );
   const bad = await db.rpc('resolve_invitation', { p_token: 'short' });
   check('resolve_invitation rejects a short token', bad.data?.status === 'invalid');
@@ -75,7 +81,9 @@ async function testResolvers() {
   const prof = await db.rpc('resolve_profile', { p_token: TOKEN });
   check(
     'resolve_profile returns the consented profile + timeline',
-    prof.data?.status === 'ok' && prof.data?.profile?.display_name === 'Maya' && Array.isArray(prof.data?.timeline),
+    prof.data?.status === 'ok' &&
+      prof.data?.profile?.display_name === 'Maya' &&
+      Array.isArray(prof.data?.timeline),
   );
 
   const seats = await db.rpc('get_seats', { p_event_slug: SLUG });
@@ -97,7 +105,11 @@ async function testConcurrency() {
     p_seat_ids: [target.id],
     p_party_label: 'Family A',
   });
-  check(`first hold on ${target.label} succeeds`, first.data?.status === 'ok', JSON.stringify(first.data));
+  check(
+    `first hold on ${target.label} succeeds`,
+    first.data?.status === 'ok',
+    JSON.stringify(first.data),
+  );
 
   const second = await db.rpc('acquire_seat_hold', {
     p_invitation_token: TOKEN,
@@ -114,7 +126,11 @@ async function testConcurrency() {
     p_hold_id: first.data?.hold_id,
     p_invitation_token: TOKEN,
   });
-  check('confirming the first hold succeeds', confirm.data?.status === 'ok', JSON.stringify(confirm.data));
+  check(
+    'confirming the first hold succeeds',
+    confirm.data?.status === 'ok',
+    JSON.stringify(confirm.data),
+  );
 }
 
 await testDirectReadsFailClosed();

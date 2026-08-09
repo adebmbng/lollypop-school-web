@@ -26,6 +26,18 @@ export default defineConfig({
               expiration: { maxEntries: 40, maxAgeSeconds: 60 * 60 * 24 * 30 },
             },
           },
+          // Cache the public event details so previously loaded logistics read
+          // offline. Public facts only — never caches personalized responses.
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('/rpc/get_event'),
+            handler: 'NetworkFirst',
+            method: 'GET',
+            options: {
+              cacheName: 'public-event',
+              expiration: { maxEntries: 1, maxAgeSeconds: 60 * 60 * 24 },
+              networkTimeoutSeconds: 4,
+            },
+          },
         ],
       },
     }),
