@@ -1174,7 +1174,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 - [x] Build above-the-fold hero with fast essential details.
 - [x] Build five journey chapters with responsive art slots and progressive motion.
 - [x] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
-- [ ] Add ICS/calendar action and external directions.
+- [x] Add ICS/calendar action and external directions.
 - [ ] Add structured Event data for approved public facts.
 - [ ] Add offline cache for essential public content.
 - [ ] Integrate optimized generated assets after approval; maintain attractive placeholders first.
@@ -2114,3 +2114,38 @@ Open risks/blockers:
 Next recommended task:
 
 - Add ICS/calendar action and external directions.
+
+### 2026-08-09 — Phase 2: ICS calendar action and external directions
+
+Completed:
+
+- Added `src/lib/dates/ics.ts`: RFC 5545 text escaping, ISO→UTC conversion, 75-octet line folding, `buildIcs` (deterministic `DTSTAMP` via injectable `now`), a `downloadIcs` browser helper, and a Google Calendar add URL builder.
+- Added `src/lib/maps/directions.ts` `mapsDirectionsUrl` for external directions.
+- Schedule page now offers "Download .ics" and a "Google Calendar" link; the venue page offers "Open in maps" and "Get directions".
+
+Files/areas changed:
+
+- `src/lib/dates/ics.ts`, `src/lib/dates/ics.test.ts`
+- `src/lib/maps/directions.ts`, `src/lib/maps/directions.test.ts`
+- `src/features/schedule/pages/SchedulePage.tsx`, `src/features/event/pages/VenuePage.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 17 files, 45 tests passed (escaping, UTC conversion, folding, calendar build, Google URL, directions URL).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed.
+
+Decisions/assumptions:
+
+- ICS emits UTC timestamps (universally accepted) rather than TZID local times.
+- Both a downloadable .ics and a Google Calendar link cover Apple/Google-friendly behavior.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add structured Event data for approved public facts.

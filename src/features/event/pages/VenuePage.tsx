@@ -1,6 +1,7 @@
 import { ErrorState } from '@/components/primitives/ErrorState';
 import { Button } from '@/components/primitives/Button';
 import { Skeleton } from '@/components/primitives/Skeleton';
+import { mapsDirectionsUrl } from '@/lib/maps/directions';
 import { useEvent } from '../useEvent';
 
 export default function VenuePage() {
@@ -42,6 +43,11 @@ export default function VenuePage() {
         <Button asChild>
           <a href={event.mapUrl} target="_blank" rel="noreferrer noopener">
             Open in maps
+          </a>
+        </Button>
+        <Button asChild variant="secondary">
+          <a href={mapsDirectionsUrl(event.venueAddress)} target="_blank" rel="noreferrer noopener">
+            Get directions
           </a>
         </Button>
       </div>
