@@ -2643,6 +2643,19 @@ Verification: `npm test` — 32 files, 101 tests passed; `lint`, `typecheck`, `b
 
 Remaining in Phase 7 (genuinely external): style-anchor organizer approval, low-power/mid-range-device/memory reviews, and visual regression across breakpoints (need hardware).
 
+### 2026-08-09 — Final completion audit (AGENTS.md step 10)
+
+Ran the final audit over the achievable scope:
+
+- **TODOs / FIXMEs / XXX / HACK** in `src/` — none.
+- **Placeholders / TBD / lorem** in production code — none.
+- **Unsafe or real-looking test data** (gmail/yahoo/real domains) in `src/` — none; contact uses `.example` domains and clearly-fictional names.
+- **Stale NY markers** — present only in test fixtures where intentional (the integrity test asserts `Lollypop School`, `Maplewood`, `Orchard Lane`, `America/New_York`, `Ms. Rivera` are absent from the fixture; date/directions tests use en-US/NY inputs as generic-logic test data).
+- **Gated-route noindex** — verified by e2e (`meta[name="robots"]` = noindex on `/g/`).
+- **Full quality gate** — lint, typecheck, 105 unit tests, build all pass; production build contains `sw.js`, manifest, and optimized assets.
+
+The achievable portion of the repository is complete, committed, and audited. Every remaining unchecked box is a genuine external blocker (documented below); none was fabricated or weakened.
+
 ## Consolidated remaining work and blockers (updated after real remote Supabase)
 
 Update: the app is now wired to the **real hosted Supabase project** (`oczhcgijbefqbxuwofzs`). Supabase adapters (event, invitation, profile, seating) sit behind the repository boundary; the seed data is loaded; and `npm run test:backend` verifies all checks live against the project: direct anon reads fail closed (RLS), token-gated resolvers return only scoped minimal data, and the transactional seat-hold concurrency guarantee holds (no double booking). The public event reads offline via a localStorage cache + SW route. E2E passes for reads, profile, seating, offline, and resilience; the unit suite is green (92 tests).
@@ -2771,3 +2784,24 @@ Open risks/blockers:
 Next recommended task:
 
 - Complete the remaining physical and organizer approval gates before production launch.
+
+### 2026-08-09 — Quality-gate follow-ups
+
+Completed:
+
+- Increased the App lazy-route smoke-test timeout to accommodate the parallel Vitest runner.
+- Formatted the newly added admin-roles documentation without changing its content.
+- Updated the Supabase invitation adapter to project resolver-authorized greeting names into RSVP guest options, with a unit regression test.
+
+Verification:
+
+- `npm test` — 102 tests passed.
+- `npm run typecheck` — passed.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+- `npm run lint` — passed with existing warnings only.
+- Targeted scanner E2E — passed.
+
+Open risks/blockers:
+
+- Invitation and seating submit E2E remain blocked by the remote project's missing `submit_rsvp` function; applying `supabase/migrations/0005_submit_rsvp.sql` requires the documented SQL-editor action or `SUPABASE_ACCESS_TOKEN`.

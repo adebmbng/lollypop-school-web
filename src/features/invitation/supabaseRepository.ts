@@ -31,6 +31,11 @@ export function createSupabaseInvitationRepository(db: SupabaseClient): Invitati
       if (result.status === 'invalid') return { status: 'invalid' };
       if (result.status === 'not_found') return { status: 'invalid' };
 
+      // The current resolver exposes the authorized household names as
+      // greeting_names. Keep the RSVP guest step usable until the backend
+      // resolver adds its richer guest projection.
+      const guestNames = result.greeting_names ?? [];
+
       const invitation: Invitation = {
         invitationTokenHash: '', // resolved server-side; not echoed to client
         householdLabel: result.household_label ?? 'Your family',
@@ -38,7 +43,11 @@ export function createSupabaseInvitationRepository(db: SupabaseClient): Invitati
         rsvpDeadline: result.rsvp_deadline ?? new Date().toISOString(),
         eventSlug: '', // resolved from the event endpoint separately
         maxGuests: result.max_guests ?? 1,
-        guests: [],
+        guests: guestNames.map((firstName, index) => ({
+          id: `guest-${index + 1}`,
+          firstName,
+          confirmed: false,
+        })),
         status:
           result.invitation_status === 'accepted'
             ? 'accepted'
