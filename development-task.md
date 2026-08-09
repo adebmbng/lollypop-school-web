@@ -1162,7 +1162,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 - [x] Build accessible primitives and layout components.
 - [x] Add router, providers, root error boundary, not-found route, skip link, and focus management.
 - [x] Implement reduced-motion hooks and motion tokens.
-- [ ] Create typed event content schema and fictional fixtures.
+- [x] Create typed event content schema and fictional fixtures.
 - [ ] Implement journey header/compass and mobile navigation.
 - [ ] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
 - [ ] Add a component playground/story route in development only.
@@ -1834,3 +1834,40 @@ Open risks/blockers:
 Next recommended task:
 
 - Create typed event content schema and fictional fixtures.
+
+### 2026-08-09 — Phase 1: typed event schema, fictional fixtures, IANA date helpers
+
+Completed:
+
+- Added `eventSchema` (Zod 4) covering the Section 9 Event model: identity, datetimes with UTC offset, valid IANA timezone, venue, contact, guidance, status, feature flags, and optional public metadata; `endAt` must follow `startAt`.
+- Added the fictional event fixture (`src/content/fixtures/event.ts`) parsed at module load so invalid config fails loudly, plus a `fixtureEventRepository` adapter so components never import fixtures directly.
+- Added `src/lib/dates/format.ts` IANA-timezone formatting via Intl (`formatInTimezone`, `formatEventDate`, `formatEventTimeRange`, `formatTimezoneAbbr`).
+
+Files/areas changed:
+
+- `src/features/event/schema.ts`, `src/features/event/repository.ts`
+- `src/content/fixtures/event.ts`
+- `src/lib/dates/format.ts`
+- `src/features/event/schema.test.ts`, `src/lib/dates/format.test.ts`
+- `package.json` (zod)
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 7 files, 23 tests passed (schema accepts fixture, rejects bad timezone/ordering/offset/URL; date formatting exact in NY and converted in LA).
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- All fixture values are fictional (`.example` domain, invented venue/person) and marked for replacement by organizer-approved data.
+- Feature flags `seatingEnabled` and `selfieRevealEnabled` are false until those phases land.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Implement journey header/compass and mobile navigation.
