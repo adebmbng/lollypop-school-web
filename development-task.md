@@ -1157,7 +1157,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 
 ### Phase 1 — design system and application shell
 
-- [ ] Replace the Vite demo.
+- [x] Replace the Vite demo.
 - [ ] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
 - [ ] Build accessible primitives and layout components.
 - [ ] Add router, providers, root error boundary, not-found route, skip link, and focus management.
@@ -1656,3 +1656,38 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 1: Replace the Vite demo.
+
+### 2026-08-09 — Phase 1: replace the Vite demo
+
+Completed:
+
+- Removed the Vite/React demo markup, counter, and demo CSS/assets.
+- Added a minimal, accessible app shell: skip link, header with the event identity ("Lollypop School · Kindergarten Graduation" / "The Journey to Tomorrow"), main landmark, footer, focus-visible ring, and a global reduced-motion override.
+- Moved base styles to `src/styles/global.css` with interim tokens; the full Section 12 token set lands in the next checkbox.
+
+Files/areas changed:
+
+- `src/app/App.tsx`, `src/app/App.test.tsx`, `src/main.tsx`
+- `src/styles/global.css` (new)
+- Removed `src/App.css`, `src/index.css`, `src/assets/{react.svg,vite.svg,hero.png}`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 2 passed.
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed; axe violations fell from 3 to 1 on the shell.
+
+Decisions/assumptions:
+
+- The shell keeps interim inline tokens until the design-token system lands next.
+- Remaining axe finding is resolved as Phase 1 components/composition land.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.

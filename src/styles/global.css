@@ -1,0 +1,125 @@
+/* Global base styles for the Journey to Tomorrow app shell.
+ * The full design-token system lands in Phase 1's tokens/global work; this
+ * file keeps the shell usable, semantic, and accessible in the meantime. */
+
+:root {
+  color-scheme: light;
+
+  /* Interim tokens — replaced by the Section 12 token set shortly. */
+  --ink: #17152f;
+  --cream: #fff8ec;
+  --coral: #f7688e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Temporary app-shell layout — replaced by the Section 12 design system. */
+.site-header,
+.site-footer {
+  padding: 1.5rem clamp(1rem, 5vw, 3rem);
+}
+
+.site-header {
+  border-block-end: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+main {
+  flex: 1;
+  padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 5vw, 3rem);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+  line-height: 1.4;
+}
+
+.muted {
+  margin: 0;
+  opacity: 0.72;
+}
+
+.site-footer {
+  border-block-start: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.site-footer p {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.85rem;
+  opacity: 0.72;
+}

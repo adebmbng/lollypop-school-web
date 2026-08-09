@@ -1,17 +1,16 @@
-import { renderWithProviders, screen, userEvent } from '@/test/render';
+import { renderWithProviders, screen } from '@/test/render';
 import { describe, expect, it } from 'vitest';
 import App from './App';
 
-describe('App scaffold', () => {
-  it('renders the heading', () => {
+describe('App shell', () => {
+  it('renders the journey identity with a single H1', () => {
     renderWithProviders(<App />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Get started');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('The Journey to Tomorrow');
   });
 
-  it('increments the counter', async () => {
-    const user = userEvent.setup();
+  it('exposes a skip link and main landmark', () => {
     renderWithProviders(<App />);
-    await user.click(screen.getByRole('button', { name: /count is 0/i }));
-    expect(screen.getByRole('button', { name: /count is 1/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /skip to main content/i })).toBeInTheDocument();
+    expect(screen.getByRole('main')).toBeInTheDocument();
   });
 });
