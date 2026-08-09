@@ -6,18 +6,29 @@ use, dimensions, and the component that consumes it.
 
 ## Public journey art
 
-| Asset prefix               | Context                                 | Dimensions (W×H) | Consumed by           |
-| -------------------------- | --------------------------------------- | ---------------- | --------------------- |
-| `hero-journey-desktop`     | Landing hero (desktop art direction)    | 1672×941         | `Hero.tsx`            |
-| `hero-journey-mobile`      | Landing hero (mobile art direction)     | 1122×1402        | `Hero.tsx`            |
-| `chapter-01-beginning`     | Journey chapter — Wonder                | 1122×1402        | `JourneyChapters.tsx` |
-| `chapter-02-first-steps`   | Journey chapter — Courage               | 1122×1402        | `JourneyChapters.tsx` |
-| `chapter-03-discovery`     | Journey chapter — Curiosity             | 1536×1024        | `JourneyChapters.tsx` |
-| `chapter-04-graduation`    | Journey chapter — Celebration           | 1672×941         | `JourneyChapters.tsx` |
-| `chapter-05-dreams`        | Journey chapter — Possibility (desktop) | 1915×821         | `JourneyChapters.tsx` |
-| `chapter-05-dreams-mobile` | Journey chapter — Possibility (mobile)  | 1122×1402        | `JourneyChapters.tsx` |
-| `paper-texture`            | Whole-page grain/paper overlay          | 1254×1254        | global.css (texture)  |
-| `style-anchor`             | Design reference anchor                 | 1254×1254        | design only           |
+| Asset prefix               | Context                                 | Dimensions (W×H) | Prompt | Consumed by           |
+| -------------------------- | --------------------------------------- | ---------------- | ------ | --------------------- |
+| `hero-journey-desktop`     | Landing hero (desktop art direction)    | 1672×941         | B      | `Hero.tsx`            |
+| `hero-journey-mobile`      | Landing hero (mobile art direction)     | 1122×1402        | C      | `Hero.tsx`            |
+| `chapter-01-beginning`     | Journey chapter — Wonder                | 1122×1402        | D      | `JourneyChapters.tsx` |
+| `chapter-02-first-steps`   | Journey chapter — Courage               | 1122×1402        | E      | `JourneyChapters.tsx` |
+| `chapter-03-discovery`     | Journey chapter — Curiosity             | 1536×1024        | F      | `JourneyChapters.tsx` |
+| `chapter-04-graduation`    | Journey chapter — Celebration           | 1672×941         | G      | `JourneyChapters.tsx` |
+| `chapter-05-dreams`        | Journey chapter — Possibility (desktop) | 1915×821         | H      | `JourneyChapters.tsx` |
+| `chapter-05-dreams-mobile` | Journey chapter — Possibility (mobile)  | 1122×1402        | H      | `JourneyChapters.tsx` |
+| `paper-texture`            | Whole-page grain/paper overlay          | 1254×1254        | M      | global.css (texture)  |
+| `style-anchor`             | Design reference anchor                 | 1254×1254        | A      | design only           |
+
+## Rights and consent policy
+
+All generated artwork is **fictional and approved-pending**: no real child is
+depicted, no school logo/trademark is reproduced, and no readable event copy,
+QR code, or UI is baked into raster art. Rights owner is the producing studio
+until the organizer confirms the licensing model; consent reference is "n/a
+(fictional scene art)" for every generated asset. **Consented portraits**
+(real children) are the only assets requiring documented guardian consent and
+school approval before generation or external processing — see
+"Intentionally not generated".
 
 ## Motion and arrival art
 
