@@ -1148,7 +1148,7 @@ Only check an item after its acceptance criteria and relevant tests pass.
 - [x] Install dependencies after validating current compatibility.
 - [x] Add scripts: typecheck, test, test:watch, test:e2e, format or format:check as selected.
 - [x] Configure formatting, linting, Vitest, Testing Library, Playwright, and axe.
-- [ ] Add .env.example with public placeholders only.
+- [x] Add .env.example with public placeholders only.
 - [ ] Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
 - [ ] Establish source folders, absolute import alias, test utilities, and fixture policy.
 - [x] Add a lightweight decision/development log at the end of this file.
@@ -1531,3 +1531,33 @@ Open risks/blockers:
 Next recommended task:
 
 - Add `.env.example` with public placeholders per Section 21.
+
+### 2026-08-09 — Phase 0: add .env.example with public placeholders
+
+Completed:
+
+- Added `.env.example` with documented public-only client variables per Section 21 (`VITE_APP_ORIGIN`, `VITE_DEFAULT_EVENT_SLUG`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_ERROR_REPORTING_DSN`, `VITE_ANALYTICS_MODE`).
+- Extended `.gitignore` so real `.env` files are never committed while the example stays tracked.
+
+Files/areas changed:
+
+- `.env.example`
+- `.gitignore`
+
+Verification:
+
+- `npm run format:check` — passed.
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+
+Decisions/assumptions:
+
+- Startup validation of required client variables is deferred to the app config module in Phase 1 when there is a shell to consume it.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.

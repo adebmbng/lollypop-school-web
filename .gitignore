@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Environment files (commit only the example)
+.env
+.env.*
+!.env.example
 test-results
 playwright-report
 coverage
