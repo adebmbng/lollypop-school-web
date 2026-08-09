@@ -55,6 +55,7 @@ export const fixtureSeatRepository: SeatRepository = {
       seatIds.includes(s.id) ? { ...s, state: 'held' as const } : s,
     );
     currentHold = {
+      holdId: `hold-${Date.now()}`,
       seatId: seatIds.join(','),
       expiresAt: new Date(Date.now() + HOLD_MS).toISOString(),
       partyLabel,

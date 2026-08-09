@@ -27,6 +27,9 @@ export const venueLayoutSchema = z.object({
 });
 
 export const seatHoldSchema = z.object({
+  /** Server-side hold identifier used to confirm the hold (backend). */
+  holdId: z.string().min(1),
+  /** Comma-joined seat ids claimed by the hold. */
   seatId: z.string().min(1),
   expiresAt: z.string().datetime(),
   partyLabel: z.string().min(1).optional(),

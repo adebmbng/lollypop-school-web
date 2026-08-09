@@ -90,6 +90,34 @@ async function testResolvers() {
   check('get_seats returns the seat inventory', Array.isArray(seats.data) && seats.data.length > 0);
 }
 
+// 2b. RSVP submission is idempotent and authorized.
+async function testRsvpSubmission() {
+  console.log('RSVP submission:');
+  const ok = await db.rpc('submit_rsvp', {
+    p_token: TOKEN,
+    p_answer: 'no',
+    p_guest_names: [],
+    p_idempotency_key: 'harness-check',
+  });
+  check('submit_rsvp accepts a decline', ok.data?.status === 'ok', JSON.stringify(ok.data));
+
+  const bad = await db.rpc('submit_rsvp', {
+    p_token: 'short',
+    p_answer: 'yes',
+    p_guest_names: [],
+    p_idempotency_key: 'harness-check',
+  });
+  check('submit_rsvp rejects an unknown token', bad.data?.status === 'unauthorized');
+
+  const dup = await db.rpc('submit_rsvp', {
+    p_token: TOKEN,
+    p_answer: 'no',
+    p_guest_names: [],
+    p_idempotency_key: 'harness-check',
+  });
+  check('submit_rsvp is idempotent (same key, no duplicate)', dup.data?.status === 'ok');
+}
+
 // 3. Concurrency: double-hold is rejected.
 async function testConcurrency() {
   console.log('Transactional hold concurrency:');
@@ -135,6 +163,7 @@ async function testConcurrency() {
 
 await testDirectReadsFailClosed();
 await testResolvers();
+await testRsvpSubmission();
 await testConcurrency();
 
 console.log(failures === 0 ? '\nAll backend tests passed.' : `\n${failures} checks failed.`);

@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
+import { resetFixtureState } from './helpers';
 
 const TOKEN = 'Ab12_cdefGhij_klmn';
+
+test.beforeEach(async () => {
+  await resetFixtureState();
+});
 
 test('seat map renders with legend and accessible list', async ({ page }) => {
   await page.goto(`/i/${TOKEN}/seats`);

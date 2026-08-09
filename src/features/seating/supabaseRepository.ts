@@ -63,6 +63,7 @@ export function createSupabaseSeatRepository(db: SupabaseClient): SeatRepository
         return { status: 'expired' };
       }
       const hold: SeatHold = {
+        holdId: result.hold_id,
         seatId: seatIds.join(','),
         expiresAt: result.expires_at,
         partyLabel,
@@ -71,9 +72,8 @@ export function createSupabaseSeatRepository(db: SupabaseClient): SeatRepository
     },
 
     async confirmSeats(hold) {
-      const firstSeatId = hold.seatId.split(',')[0];
       const { data, error } = await db.rpc('confirm_seat_hold', {
-        p_hold_id: firstSeatId, // simplified for fixture compat
+        p_hold_id: hold.holdId,
         p_invitation_token: 'Ab12_cdefGhij_klmn',
       });
       const result = data as unknown as { status: string } | null;

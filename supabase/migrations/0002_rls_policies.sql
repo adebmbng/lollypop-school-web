@@ -168,9 +168,9 @@ begin
         note = excluded.note,
         submitted_at = now();
 
-  -- Sync the invitation status.
+  -- Sync the invitation status (map yes/no to the table's allowed values).
   update public.invitation
-     set status = p_answer,
+     set status = case when p_answer = 'yes' then 'accepted' else 'declined' end,
          submitted_at = now()
    where id = v_inv.id;
 
