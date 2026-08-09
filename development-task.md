@@ -1161,7 +1161,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 - [x] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
 - [x] Build accessible primitives and layout components.
 - [x] Add router, providers, root error boundary, not-found route, skip link, and focus management.
-- [ ] Implement reduced-motion hooks and motion tokens.
+- [x] Implement reduced-motion hooks and motion tokens.
 - [ ] Create typed event content schema and fictional fixtures.
 - [ ] Implement journey header/compass and mobile navigation.
 - [ ] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
@@ -1801,3 +1801,36 @@ Open risks/blockers:
 Next recommended task:
 
 - Implement reduced-motion hooks and motion tokens.
+
+### 2026-08-09 — Phase 1: reduced-motion hooks and motion tokens
+
+Completed:
+
+- Added SSR-safe `useMediaQuery` and `usePrefersReducedMotion` hooks under `src/lib/hooks/`.
+- Added a non-hook `prefersReducedMotion()` helper under `src/lib/motion/` for non-React code.
+- Motion tokens (`--duration-*`, `--ease-*`) and the reduced-motion token override were already present from the design-system checkbox; hooks now expose the preference to JavaScript.
+
+Files/areas changed:
+
+- `src/lib/hooks/useMediaQuery.ts`, `src/lib/hooks/usePrefersReducedMotion.ts`, `src/lib/motion/prefersReducedMotion.ts`
+- `src/lib/hooks/mediaQuery.test.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 5 files, 13 tests passed (including media-query change events and reduced-motion delegation).
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- jsdom lacks `window.matchMedia`, so the test stubs it globally and unstubs after each test.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Create typed event content schema and fictional fixtures.
