@@ -1,0 +1,148 @@
+.page {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}
+
+.page h1 {
+  font-size: var(--text-3xl);
+  margin-block: var(--space-2);
+}
+
+.error {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.hold {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-accent-text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.stage {
+  text-align: center;
+  padding: var(--space-4);
+  margin-block-end: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-display);
+}
+
+.map {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rowLabel {
+  min-width: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.seats {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.seat {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-open-sky);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seat:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.selected {
+  background: var(--color-star-gold);
+  border-color: var(--color-star-gold);
+  color: var(--color-ink-night);
+}
+
+.held {
+  background: var(--color-story-cream);
+  border-color: var(--color-accent-text);
+}
+
+.occupied {
+  background: var(--color-muted);
+  color: var(--color-text-muted);
+}
+
+.reserved {
+  background: var(--color-ink-night);
+  color: var(--color-text-inverse);
+}
+
+.accessible {
+  outline: 2px dashed var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+.listSection {
+  margin-block-end: var(--space-6);
+}
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-end: var(--space-2);
+}
+
+.recommend {
+  color: var(--color-accent-text);
+  font-weight: 700;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.listButton {
+  text-align: start;
+  background: none;
+  border: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font: inherit;
+}
+
+.listButton:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

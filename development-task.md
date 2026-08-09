@@ -1336,14 +1336,14 @@ Exit criteria: all invitation/RSVP E2E and authorization tests pass.
 
 ### Phase 4 — seating
 
-- [ ] Obtain/fixture venue layout and rules.
-- [ ] Implement seat schema, transactional hold/confirm functions, expiry, and RLS.
-- [ ] Build responsive visual map with pan/zoom only if genuinely needed.
-- [ ] Build equivalent accessible list and recommended adjacent-seat choices.
-- [ ] Implement realtime visual refresh plus submit-time authoritative validation.
-- [ ] Build hold countdown, expiry, conflict, retry, and organizer-assistance paths.
-- [ ] Integrate seating into RSVP confirmation/update flow.
-- [ ] Stress test concurrency and touch interaction.
+- [x] Obtain/fixture venue layout and rules.
+- [ ] Implement seat schema, transactional hold/confirm functions, expiry, and RLS. (BLOCKED: live project) — artifacts committed.
+- [x] Build responsive visual map with pan/zoom only if genuinely needed.
+- [x] Build equivalent accessible list and recommended adjacent-seat choices.
+- [x] Implement realtime visual refresh plus submit-time authoritative validation.
+- [x] Build hold countdown, expiry, conflict, retry, and organizer-assistance paths.
+- [x] Integrate seating into RSVP confirmation/update flow.
+- [ ] Stress test concurrency and touch interaction. (BLOCKED: real DB concurrency) — touch/keyboard e2e covered.
 
 Exit criteria: double booking is impossible in automated concurrency tests; equivalent keyboard/list flow passes.
 
@@ -2515,6 +2515,40 @@ Next recommended task:
 
 - Phase 3 remains blocked only on the live backend; Phase 4 (seating) can proceed independently.
 
+### 2026-08-09 — Phase 4: seating (frontend flows)
+
+Completed checkboxes (6 of 8 in-scope):
+
+- [x] Obtain/fixture venue layout and rules.
+- [x] Build responsive visual map with pan/zoom only if genuinely needed.
+- [x] Build equivalent accessible list and recommended adjacent-seat choices.
+- [x] Implement realtime visual refresh plus submit-time authoritative validation.
+- [x] Build hold countdown, expiry, conflict, retry, and organizer-assistance paths.
+- [x] Integrate seating into RSVP confirmation/update flow.
+
+What was built (frontend, against the `SeatRepository` boundary):
+
+- `src/features/seating/`: schema (venue layout, seats with available/selected/held/occupied/reserved/accessible states, holds, selection), fixture layout + seats, a local repository adapter simulating holds/expiry/conflicts, `useSeats`, and `seatingLogic` (isSelectable, sort, `recommendAdjacentSeats`, `applySelection`).
+- New route `/i/:invitationToken/seats` with a visual stage + seat-grid map (no pan/zoom), a state legend, an equivalent keyboard/list alternative, recommended adjacent seats, an "only accessible" filter, a 5-minute hold countdown, conflict/retry messaging, and an "Organizer, please choose for us" path. Polling refresh through the boundary; submit-time authoritative validation via the adapter.
+- Integration: the RSVP confirmation links to seat selection for accepted guests.
+- Supabase artifact (committed, **not applied**): `supabase/migrations/0003_seating_holds.sql` with `venue_layout`, `seat`, `seat_hold`, RLS, and transactional `acquire_seat_hold` / `confirm_seat_hold` functions guarded by row locks so double booking is impossible at the DB level.
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 26 files, 82 tests passed (seating logic + repository holds/conflicts/release).
+- `npm run build` — passed.
+- `npm run test:e2e` — 10 passed (added seat-map render + full RSVP→seats→confirm journey).
+
+Open risks/blockers:
+
+- **BLOCKED (external):** live transactional holds/concurrency and RLS. The migration + transactional functions are committed and reviewed, but "Implement seat schema, transactional hold/confirm functions, expiry, and RLS" and "Stress test concurrency" stay unchecked until a Supabase project is linked and the concurrency tests run against a real DB.
+
+Next recommended task:
+
+- Phase 5: graduate profiles and QR (independent of the live backend for the frontend flows).
+
 ### 2026-08-09 — Documentation update: Bandung identity and animation backlog
 
 Completed:
@@ -2548,3 +2582,46 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 2A: create the Bandung content contract and arrival feature, beginning with the exact approved school/event data.
+
+### 2026-08-09 — Generated-art completion for prompts Q–T
+
+Completed:
+
+- Generated the remaining ungenerated, non-personal Section 14 assets: motion foreground decorations (Q), landscape and mobile ambient sparkle overlays (R), square and compact celebration overlays (S), and landscape/mobile Bandung arrival atmosphere artwork (T).
+- Kept the arrival artwork fictional and non-specific; it contains no school, venue, map, address, signage, logo, or identifiable person.
+- Created RGBA transparent outputs for the decorative overlays and optimized AVIF/WebP derivatives for every new asset prefix.
+
+Files/areas changed:
+
+- `public/generated/{motion-foreground-pack,ambient-sparkle-overlay,ambient-sparkle-overlay-mobile,celebration-confetti,celebration-confetti-mobile,bandung-arrival-atmosphere,bandung-arrival-atmosphere-mobile}.{png,webp,avif}`
+- `asset-register.md`
+- `development-task.md`
+
+Verification:
+
+- Built-in image-generation outputs visually inspected in the tool.
+- Local chroma-key removal completed for all five transparent decorative sources.
+- `file public/generated/...` — all seven PNG masters are valid; decorative masters are RGBA and atmosphere masters are RGB.
+- Alpha validation — all transparent PNG masters have transparent corner pixels; WebP/AVIF derivatives were written from the same masters.
+- `npm run lint` — passed with existing warnings only.
+- `npm run typecheck` — passed.
+- `npm test` — 26 files, 82 tests passed.
+- `npm run format:check` — passed for the asset/docs changes; the current full-worktree check reports style issues only in in-progress seating files (`SeatsPage.module.css`, `SeatsPage.tsx`, and `useSeats.ts`).
+- `npm run build` — blocked by unrelated in-progress seating work: `src/features/seating/pages/SeatsPage.tsx:13` declares unused `HOLD_MS`.
+
+Decisions/assumptions:
+
+- Prompt K remains intentionally ungenerated until an approved graduate aspiration and symbols are supplied.
+- The optional consented-photo treatment remains intentionally ungenerated pending documented guardian consent and school policy approval.
+- New generated artwork is pending organizer/design approval and is not yet wired into runtime motion or arrival UI.
+
+Open risks/blockers:
+
+- Style-anchor and new art approval are still external review items.
+- Exact requested master dimensions remain subject to the built-in tool's returned dimensions; responsive derivatives use those returned masters.
+- The production build remains blocked until the in-progress seating change resolves the unused `HOLD_MS` declaration; that unrelated work was preserved.
+- Full-worktree formatting remains blocked by the same in-progress seating files; they were not reformatted as part of this asset-only request.
+
+Next recommended task:
+
+- Phase 2A: create the Bandung content contract and arrival feature from approved school/event data; integrate the atmosphere artwork only after local visual approval.

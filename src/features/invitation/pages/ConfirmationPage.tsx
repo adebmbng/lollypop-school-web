@@ -51,6 +51,9 @@ export default function ConfirmationPage() {
 
       {accepted ? (
         <div className={styles.actions}>
+          <Button asChild>
+            <Link to={`/i/${invitationToken}/seats`}>Choose your seats</Link>
+          </Button>
           <Button onClick={() => downloadIcs(buildIcs(icsEvent), `${event.slug}.ics`)}>
             Add to calendar
           </Button>

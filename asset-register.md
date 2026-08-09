@@ -19,10 +19,25 @@ use, dimensions, and the component that consumes it.
 | `paper-texture`            | Whole-page grain/paper overlay          | 1254×1254        | global.css (texture)  |
 | `style-anchor`             | Design reference anchor                 | 1254×1254        | design only           |
 
+## Motion and arrival art
+
+Generated from Section 14 prompts Q–T. These assets are approved-pending and
+remain optional until their consuming motion/arrival features are implemented.
+
+| Asset prefix                        | Context                                       | Dimensions (W×H) | Prompt | Consumed by / status              |
+| ----------------------------------- | --------------------------------------------- | ---------------- | ------ | --------------------------------- |
+| `motion-foreground-pack`            | Transparent foreground decoration sheet       | 1254×1254        | Q      | Phase 7 motion layers — pending   |
+| `ambient-sparkle-overlay`           | Landscape ambient sparkle overlay             | 1672×941         | R      | Phase 7 ambient motion — pending  |
+| `ambient-sparkle-overlay-mobile`    | Portrait ambient sparkle overlay              | 1122×1402        | R      | Phase 7 ambient motion — pending  |
+| `celebration-confetti`              | Transparent celebration accents               | 1254×1254        | S      | RSVP/reveal celebration — pending |
+| `celebration-confetti-mobile`       | Compact mobile celebration accents            | 1254×1254        | S      | RSVP/reveal celebration — pending |
+| `bandung-arrival-atmosphere`        | Fictional Bandung-inspired arrival atmosphere | 1536×1024        | T      | Arrival helper — pending approval |
+| `bandung-arrival-atmosphere-mobile` | Mobile arrival atmosphere                     | 1122×1402        | T      | Arrival helper — pending approval |
+
 ## Later phases / generated pending consuming feature
 
-| Asset prefix          | Planned context                   | Status         |
-| --------------------- | --------------------------------- | -------------- |
+| Asset prefix          | Planned context                   | Status                              |
+| --------------------- | --------------------------------- | ----------------------------------- |
 | `profile-stage`       | Graduate profile stage background | Generated; Phase 5 consumer pending |
 | `profile-placeholder` | Graduate profile art placeholder  | Generated; Phase 5 consumer pending |
 | `invitation-card`     | Invitation visual                 | Generated; Phase 3 consumer pending |
@@ -30,9 +45,18 @@ use, dimensions, and the component that consumes it.
 | `sticker-sheet`       | Sticker sheet visual              | Generated; Phase 5 consumer pending |
 | `og-event`            | Social share image (1200×630)     | Generated; public metadata consumer |
 
+## Intentionally not generated
+
+| Asset                                          | Reason                                                                                                                                                                    |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dream-vignette-{profile}` (Prompt K)          | Requires an organizer-approved graduate aspiration and symbols; do not invent child-specific content.                                                                     |
+| Consented portrait treatment (optional prompt) | Requires documented guardian consent and school approval for sending a real child's photo to an external image provider; local/manual treatment remains the safe default. |
+
 ## Conventions
 
 - **Hero** (LCP): AVIF → WebP → PNG, explicit `width`/`height`, `fetchpriority="high"`, `decoding="async"`.
 - **Chapters** (below the fold): same sources, `loading="lazy"`, `decoding="async"`, explicit `width`/`height` to prevent CLS.
 - **Placeholders**: attractive generated art is used as approved-pending; swap after organizer approval.
 - **PNG hardening**: real 192/512 PNG app icons are a Phase 9 item (SVG icons used in the manifest today).
+- **Transparent layers**: PNG masters are RGBA with transparent corners; WebP and AVIF derivatives preserve alpha.
+- **Local atmosphere**: Bandung artwork is a fictional arrival mood layer, not a depiction of the real school, venue, address, or landmark.
