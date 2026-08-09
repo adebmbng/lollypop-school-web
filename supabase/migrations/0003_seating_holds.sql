@@ -1,5 +1,4 @@
 -- 0003 — Seating: venue layout, seats, transactional holds, and RLS.
--- Live application BLOCKED (no linked project); committed as reviewed artifacts.
 
 create table if not exists public.venue_layout (
   id                 uuid primary key default gen_random_uuid(),
@@ -38,42 +37,53 @@ create table if not exists public.seat_hold (
   created_at    timestamptz not null default now()
 );
 
--- RLS: only an anon client that resolved an invitation may hold/confirm seats
--- for that invitation. Seats are readable by anon (public inventory).
+-- RLS: fail closed for direct anon table access; seating is served through
+-- security-definer RPCs (acquire_seat_hold / confirm_seat_hold / get_seats).
 alter table public.venue_layout enable row level security;
 alter table public.seat enable row level security;
 alter table public.seat_hold enable row level security;
 
-create policy "venue layout is public read"
-  on public.venue_layout for select to anon using (true);
-
-create policy "seats are public read"
-  on public.seat for select to anon using (true);
-
--- Seat holds are scoped to the resolved invitation (token hash).
-create policy "seat_hold insert for resolved invitation"
-  on public.seat_hold for insert to anon
-  with check (
-    invitation_id in (
-      select id from public.invitation
-      where hash_token(current_setting('request.jwt.claims', true)::json ->> 'invitation_token') = invitation_token
-    )
-  );
-
-create policy "no anon read of seat_hold"
+create policy "no direct anon read of venue_layout"
+  on public.venue_layout for select to anon using (false);
+create policy "no direct anon read of seat"
+  on public.seat for select to anon using (false);
+create policy "no direct anon read of seat_hold"
   on public.seat_hold for select to anon using (false);
+create policy "no anon write of seat"
+  on public.seat for all to anon using (false);
+create policy "no anon write of seat_hold"
+  on public.seat_hold for all to anon using (false);
 
-create policy "no anon update of seat_hold"
-  on public.seat_hold for update to anon using (false);
+-- Public seat inventory (labels + states only) via a security-definer RPC.
+create or replace function public.get_seats(p_event_slug text)
+  returns jsonb
+  language sql
+  security definer
+  set search_path = public
+as $$
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'id', s.id, 'label', s.label, 'row', s.row,
+        'position', s.position, 'accessible', s.accessible, 'state', s.state
+      )
+      order by array_position(l.rows, s.row), s.position
+    ),
+    '[]'::jsonb
+  )
+  from public.seat s
+  join public.venue_layout l on l.id = s.layout_id
+  join public.event e on e.id = l.event_id
+  where e.slug = p_event_slug;
+$$;
 
-create policy "no anon delete of seat_hold"
-  on public.seat_hold for delete to anon using (false);
+revoke all on function public.get_seats(text) from public;
+grant execute on function public.get_seats(text) to anon;
 
--- Transactional hold+confirm: acquires an exclusive lock on the seats and
--- verifies they are still available before claiming them, so double booking
--- is impossible even under concurrency.
+-- Transactional hold: acquires an exclusive row lock on the seats and verifies
+-- they are still available before claiming them, so double booking is
+-- impossible even under concurrency. Authorized by the invitation token hash.
 create or replace function public.acquire_seat_hold(
-  p_invitation_id uuid,
   p_invitation_token text,
   p_seat_ids uuid[],
   p_party_label text,
@@ -82,19 +92,19 @@ create or replace function public.acquire_seat_hold(
 returns jsonb
 language plpgsql
 security definer
+set search_path = public
 as $$
 declare
+  v_inv public.invitation;
   v_hold public.seat_hold;
   v_conflicts uuid[] := '{}';
   v_seat uuid;
 begin
-  -- Verify the invitation token resolves server-side.
-  if not exists (
-    select 1 from public.invitation
-    where id = p_invitation_id
-      and hash_token(p_invitation_token) = invitation_token
-  ) then
-    raise exception 'unauthorized';
+  select * into v_inv
+    from public.invitation
+   where invitation_token = public.hash_token(p_invitation_token);
+  if not found then
+    return jsonb_build_object('status', 'unauthorized');
   end if;
 
   -- Lock the candidate seats and check availability.
@@ -112,13 +122,10 @@ begin
     return jsonb_build_object('status', 'conflict', 'conflicts', v_conflicts);
   end if;
 
-  -- Claim the seats.
-  update public.seat
-     set state = 'held'
-   where id = any(p_seat_ids);
+  update public.seat set state = 'held' where id = any(p_seat_ids);
 
   insert into public.seat_hold (invitation_id, seat_ids, party_label, expires_at)
-  values (p_invitation_id, p_seat_ids, p_party_label, now() + make_interval(secs => p_hold_seconds))
+  values (v_inv.id, p_seat_ids, p_party_label, now() + make_interval(secs => p_hold_seconds))
   returning * into v_hold;
 
   return jsonb_build_object('status', 'ok', 'hold_id', v_hold.id, 'expires_at', v_hold.expires_at);
@@ -134,6 +141,7 @@ create or replace function public.confirm_seat_hold(
 returns jsonb
 language plpgsql
 security definer
+set search_path = public
 as $$
 declare
   v_hold public.seat_hold;
@@ -143,7 +151,15 @@ begin
     return jsonb_build_object('status', 'expired');
   end if;
 
-  -- Ensure none were taken by another hold since.
+  -- Authorize: the hold must belong to this invitation token.
+  if not exists (
+    select 1 from public.invitation
+    where id = v_hold.invitation_id
+      and invitation_token = public.hash_token(p_invitation_token)
+  ) then
+    return jsonb_build_object('status', 'unauthorized');
+  end if;
+
   if exists (
     select 1 from unnest(v_hold.seat_ids) sid
     join public.seat s on s.id = sid
@@ -158,3 +174,8 @@ begin
   return jsonb_build_object('status', 'ok', 'seat_ids', v_hold.seat_ids);
 end;
 $$;
+
+revoke all on function public.acquire_seat_hold(text, uuid[], text, int) from public;
+grant execute on function public.acquire_seat_hold(text, uuid[], text, int) to anon;
+revoke all on function public.confirm_seat_hold(uuid, text) from public;
+grant execute on function public.confirm_seat_hold(uuid, text) to anon;

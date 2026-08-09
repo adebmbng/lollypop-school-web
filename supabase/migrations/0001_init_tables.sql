@@ -64,3 +64,13 @@ create table if not exists public.rsvp (
 );
 
 create index if not exists rsvp_invitation_idx on public.rsvp(invitation_id);
+
+-- Base grants. PostgREST requires table-level GRANT in addition to RLS
+-- policies; row filtering is enforced by the policies in 0002.
+grant select on public.event to anon;
+grant select on public.invitation to anon;
+grant select on public.guest to anon;
+grant insert on public.invitation to anon;
+grant insert on public.guest to anon;
+grant insert on public.rsvp to anon;
+grant select on public.rsvp to anon;
