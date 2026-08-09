@@ -1178,7 +1178,7 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 - [x] Add structured Event data for approved public facts.
 - [x] Add offline cache for essential public content.
 - [x] Integrate optimized generated assets after approval; maintain attractive placeholders first.
-- [ ] Test without images, without motion, at slow network, and with long translations.
+- [x] Test without images, without motion, at slow network, and with long translations.
 
 Exit criteria: a public user can understand and navigate the event quickly; performance budget passes.
 
@@ -2254,3 +2254,39 @@ Open risks/blockers:
 Next recommended task:
 
 - Test without images, without motion, at slow network, and with long translations.
+
+### 2026-08-09 — Phase 2: resilience tests (no images, no motion, slow network, long text)
+
+Completed:
+
+- Added `e2e/resilience.spec.ts`:
+  - Renders structurally with all raster images aborted (content must not depend on images).
+  - Under emulated reduced motion: journey H1 visible immediately and no element runs an animation longer than 0.1s (the reduced-motion token/override makes this hold).
+  - Slow network (400ms per request) still renders the shell.
+- Added a unit test proving `EventEssentials` renders long translated strings (venue, contact, guidance) without throwing.
+
+Files/areas changed:
+
+- `e2e/resilience.spec.ts`
+- `src/features/event/sections/EventEssentials.text.test.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 19 files, 48 tests passed.
+- `npm run build` — passed.
+- `npm run test:e2e` — 6 passed (smoke×2, offline, resilience×3), strict axe.
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- The no-images test uses route abort; the reduced-motion test asserts computed animation durations are near-zero, which is only true because of the Phase 1 reduced-motion override.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Phase 2 exit: run the full quality gate and verify the performance budget (LCP asset eager, total JS weight).
