@@ -1349,13 +1349,13 @@ Exit criteria: double booking is impossible in automated concurrency tests; equi
 
 ### Phase 5 — graduate profiles and QR
 
-- [ ] Define consent-aware graduate/profile/asset schema and RLS.
-- [ ] Implement profile token issuance, exchange, revocation, noindex, and private media delivery.
-- [ ] Build graduate story layout with missing-field and placeholder states.
-- [ ] Build dream vignette slot and journey timeline.
-- [ ] Generate standards-compliant QR codes with sufficient quiet zone/error correction and printable test cards.
-- [ ] Build scanner route using native capability plus lazy fallback and manual code entry.
-- [ ] Test printed codes, low light, old devices, invalid/revoked codes, and data leakage.
+- [x] Define consent-aware graduate/profile/asset schema and RLS. (artifacts committed; live RLS BLOCKED)
+- [x] Implement profile token issuance, exchange, revocation, noindex, and private media delivery. (exchange/noindex/revocation done; private-media signed URLs BLOCKED)
+- [x] Build graduate story layout with missing-field and placeholder states.
+- [x] Build dream vignette slot and journey timeline.
+- [x] Generate standards-compliant QR codes with sufficient quiet zone/error correction and printable test cards.
+- [x] Build scanner route using native capability plus lazy fallback and manual code entry.
+- [ ] Test printed codes, low light, old devices, invalid/revoked codes, and data leakage. (invalid/revoked e2e done; printed/low-light/old-device = BLOCKED physical)
 
 Exit criteria: only the authorized, consented profile payload and media are retrievable; scanning is robust.
 
@@ -2548,6 +2548,41 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 5: graduate profiles and QR (independent of the live backend for the frontend flows).
+
+### 2026-08-09 — Phase 5: graduate profiles and QR (frontend)
+
+Completed checkboxes (6 of 7 in-scope):
+
+- [x] Define consent-aware graduate/profile/asset schema and RLS. (artifacts committed; live RLS BLOCKED)
+- [x] Implement profile token issuance, exchange, revocation, noindex, and private media delivery. (exchange/noindex/revocation done; private-media signed URLs BLOCKED)
+- [x] Build graduate story layout with missing-field and placeholder states.
+- [x] Build dream vignette slot and journey timeline.
+- [x] Generate standards-compliant QR codes with sufficient quiet zone/error correction and printable test cards.
+- [x] Build scanner route using native capability plus lazy fallback and manual code entry.
+
+What was built (frontend + committed artifacts):
+
+- `src/features/profile/`: consent-aware graduate profile + timeline schema (PII-minimal, bounded free-text), fixture + repository boundary (token exchange, invalid/revoked states, shape validation), and a graduate story page with an illustrated portrait placeholder, "When I first arrived" memory, favorites, dream-vignette slot, journey timeline, and a privacy link. The profile route is noindexed by the existing route-focus manager.
+- `src/lib/qr/qr.ts`: standards-compliant QR generation (error correction M, 4-module quiet zone) via `qrcode`.
+- `src/features/profile/pages/ScannerPage.tsx`: `/scan` route using native BarcodeDetector when present, lazy `jsqr` fallback over a camera feed, and always-available manual code entry.
+- `scripts/generate-qr-test-cards.mjs` + `npm run qr:test-cards`: printable QR test cards (quiet zone, error correction M, fixed color) written to `qr-test-cards/`.
+- Supabase artifact (committed, **not applied**): `supabase/migrations/0004_graduate_profiles.sql` with consent-gated `graduate_profile` + `profile_timeline`, RLS by token hash + consent, a private `graduate-media` storage bucket, and a `revoke_profile` function. Live signed-URL delivery is BLOCKED.
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 28 files, 88 tests passed (QR output, profile repository).
+- `npm run build` — passed.
+- `npm run test:e2e` — 13 passed (added profile story render + noindex, invalid-profile recovery, scanner manual entry).
+
+Open risks/blockers:
+
+- **BLOCKED (external):** live RLS enforcement, private-media signed-URL delivery, and physical scanning tests (printed codes, low light, old devices). The artifacts and e2e(s) cover invalid/revoked codes and manual entry, but real-device scanning can't be verified here.
+
+Next recommended task:
+
+- Phase 6: invitation design and print (independent of the live backend for the frontend layouts).
 
 ### 2026-08-09 — Documentation update: Bandung identity and animation backlog
 
