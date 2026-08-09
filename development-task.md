@@ -1409,7 +1409,7 @@ Exit criteria: organizer workflows are authorized, auditable, tested, and docume
 
 - [ ] Replace all fixtures with approved production content through a controlled import.
 - [ ] Complete privacy/legal/consent and data-retention review.
-- [ ] Complete content, spelling, time/date/timezone, route, contact, and map verification.
+- [ ] Complete content, spelling, time/date/timezone, route, contact, and map verification. (automated route + title verification e2e added for the current fictional content; approved-content spelling/contact/map final check is a Phase 9 launch item)
 - [ ] Run full automated suite and manual matrix.
 - [ ] Run RLS/security tests and dependency audit.
 - [ ] Verify backups, rollback, revocation, and incident contacts.
