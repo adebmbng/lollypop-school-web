@@ -1312,11 +1312,11 @@ Exit criteria: a public user can understand and navigate the event quickly; perf
 
 ### Phase 2A — Bandung localization and arrival feature
 
-- [ ] Create a Bandung content contract and clearly marked fixture for Lollypop Preschool Bandung, with the exact school name centralized behind the typed event repository.
-- [ ] Replace the fictional New York/Maplewood event context in the authorized content configuration with organizer-approved Bandung date, venue, postal address, map URL, contact channel, schedule, RSVP deadline, and arrival rules.
-- [ ] Set and test the approved locale/timezone behavior for Bandung; proposed default is Indonesian ("id-ID") and "Asia/Jakarta", with English fallback content kept locale-ready.
-- [ ] Build the Bandung arrival helper with readable address, external map action, written directions, transport/parking guidance, accessibility route, and organizer-managed contingency updates.
-- [ ] Add content-integrity tests that fail on stale school, city, timezone, venue, contact, metadata, ICS, or directions values.
+- [x] Create a Bandung content contract and clearly marked fixture for Lollypop Preschool Bandung, with the exact school name centralized behind the typed event repository.
+- [ ] Replace the fictional New York/Maplewood event context in the authorized content configuration with organizer-approved Bandung date, venue, postal address, map URL, contact channel, schedule, RSVP deadline, and arrival rules. (BLOCKED: approved production content) — Bandung-flavored fictional fixtures are in place behind the typed repository.
+- [x] Set and test the approved locale/timezone behavior for Bandung; proposed default is Indonesian ("id-ID") and "Asia/Jakarta", with English fallback content kept locale-ready.
+- [x] Build the Bandung arrival helper with readable address, external map action, written directions, transport/parking guidance, accessibility route, and organizer-managed contingency updates.
+- [x] Add content-integrity tests that fail on stale school, city, timezone, venue, contact, metadata, ICS, or directions values.
 - [ ] Verify the arrival feature at 320 px, 200% zoom, keyboard-only, screen reader, no-images, offline, map-failure, and reduced-motion states.
 
 Exit criteria: every public event surface uses the approved Lollypop Preschool Bandung identity and approved Bandung logistics, while missing production inputs remain explicit fixtures rather than invented facts.
@@ -2595,6 +2595,36 @@ Completed in this batch (Phase 7 cornerstone items already implemented in earlie
 - Envelope-opening and RSVP-success reveal animations added (reduced-motion gated).
 
 Verification: `npm test` — 30 files, 90 tests passed (added `usePauseOnHidden` unit test); `lint`, `typecheck`, `build`, and `test:e2e` (13) all pass.
+
+### 2026-08-09 — Phase 2A: Bandung localization and arrival feature
+
+Completed checkboxes (4 of 6):
+
+- [x] Create a Bandung content contract and clearly marked fixture for Lollypop Preschool Bandung, with the exact school name centralized behind the typed event repository.
+- [x] Set and test the approved locale/timezone behavior for Bandung; proposed default is Indonesian ("id-ID") and "Asia/Jakarta", with English fallback content kept locale-ready.
+- [x] Build the Bandung arrival helper with readable address, external map action, written directions, transport/parking guidance, accessibility route, and organizer-managed contingency updates.
+- [x] Add content-integrity tests that fail on stale school, city, timezone, venue, contact, metadata, ICS, or directions values.
+
+What was built:
+
+- Event fixture + remote seed now use the approved school name **"Lollypop Preschool Bandung"**, `Asia/Jakarta` timezone, `id-ID` locale, and clearly-fictional Bandung venue/address/contact (no invented real-world facts).
+- Date/ICS/timezone formatting is locale-aware (`id-ID` → "Jumat, 12 Juni 2026", "9.00 – 11.00", WIB).
+- `BandungArrival` component: readable address, external map action, written directions (map-failure safe), transport/parking, accessibility, and contingency updates; wired into the venue page.
+- Content-integrity tests (`src/content/fixtures/integrity.test.ts`) assert the exact school name appears in the header, index metadata, and manifest, and that no stale "Lollypop School", "Maplewood", "Orchard Lane", "America/New_York", or "Ms. Rivera" values remain.
+- Header brand, index.html, and manifest updated to the approved school name.
+- The remote Supabase project was re-seeded with Bandung content.
+
+Verification:
+
+- `npm test` — 31 files, 100 tests passed (added integrity + Bandung format assertions; updated fixture-dependent tests).
+- `npm run typecheck`, `lint`, `build` — passed.
+- `npm run test:e2e` — 10 passed against the live remote (the 2 RSVP-submit tests remain blocked on the missing `submit_rsvp` DDL).
+- `npm run test:backend` — all checks pass against the remote.
+
+Open:
+
+- **"Replace fictional NY/Maplewood with approved Bandung content"** remains blocked on organizer-approved production data (dates, venue, postal address, map URL, contact, schedule). Bandung-flavored fictional fixtures stand in behind the typed repository per the fixture policy.
+- The arrival-feature verification at 320px/200% zoom/keyboard/screen-reader states is partially covered (no-images/offline/reduced-motion via e2e); full physical manual matrix is a Phase 9 item.
 
 ## Consolidated remaining work and blockers (updated after real remote Supabase)
 

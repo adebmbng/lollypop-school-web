@@ -6,9 +6,9 @@ import { EventEssentials } from './EventEssentials';
 describe('EventEssentials', () => {
   it('shows the key logistics from the fixture', () => {
     renderWithProviders(<EventEssentials event={eventFixture} />);
-    expect(screen.getByText('Friday, June 12, 2026')).toBeInTheDocument();
-    expect(screen.getByText(/2:00 PM – 4:00 PM/)).toBeInTheDocument();
-    expect(screen.getByText('Meadow Hill Community Hall')).toBeInTheDocument();
-    expect(screen.getByText('Ms. Rivera, Head of Kindergarten')).toBeInTheDocument();
+    expect(screen.getByText('Jumat, 12 Juni 2026')).toBeInTheDocument();
+    expect(screen.getByText(/9.00 – 11.00/)).toBeInTheDocument();
+    expect(screen.getByText('Rumah Tumbuh Aula (fictional)')).toBeInTheDocument();
+    expect(screen.getByText('Ibu Ratna, Kepala TK (fictional)')).toBeInTheDocument();
   });
 });

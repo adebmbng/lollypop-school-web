@@ -8,8 +8,8 @@ import type { RundownItem } from '@/features/schedule/schema';
 export const rundownFixture: RundownItem[] = rundownSchema.parse([
   {
     id: 'doors',
-    startsAt: '2026-06-12T13:30:00-04:00',
-    endsAt: '2026-06-12T14:00:00-04:00',
+    startsAt: '2026-06-12T08:30:00+07:00',
+    endsAt: '2026-06-12T09:00:00+07:00',
     title: 'Doors open',
     description: 'Arrive, find your seat, and settle in. A warm welcome awaits.',
     locationLabel: 'Main hall entrance',
@@ -18,8 +18,8 @@ export const rundownFixture: RundownItem[] = rundownSchema.parse([
   },
   {
     id: 'ceremony',
-    startsAt: '2026-06-12T14:00:00-04:00',
-    endsAt: '2026-06-12T14:45:00-04:00',
+    startsAt: '2026-06-12T09:00:00+07:00',
+    endsAt: '2026-06-12T09:45:00+07:00',
     title: 'Graduation ceremony',
     description: 'Songs, a few small speeches, and the walk across the stage.',
     locationLabel: 'Main hall',
@@ -28,8 +28,8 @@ export const rundownFixture: RundownItem[] = rundownSchema.parse([
   },
   {
     id: 'class-photos',
-    startsAt: '2026-06-12T14:45:00-04:00',
-    endsAt: '2026-06-12T15:15:00-04:00',
+    startsAt: '2026-06-12T09:45:00+07:00',
+    endsAt: '2026-06-12T10:15:00+07:00',
     title: 'Class photos',
     description: 'The graduating class gathers for group photos on the lawn.',
     locationLabel: 'Garden steps',
@@ -38,8 +38,8 @@ export const rundownFixture: RundownItem[] = rundownSchema.parse([
   },
   {
     id: 'garden-party',
-    startsAt: '2026-06-12T15:15:00-04:00',
-    endsAt: '2026-06-12T15:45:00-04:00',
+    startsAt: '2026-06-12T10:15:00+07:00',
+    endsAt: '2026-06-12T10:45:00+07:00',
     title: 'Garden party',
     description: 'Cake, lemonade, and time to celebrate with family and friends.',
     locationLabel: 'Garden',
@@ -48,8 +48,8 @@ export const rundownFixture: RundownItem[] = rundownSchema.parse([
   },
   {
     id: 'farewell',
-    startsAt: '2026-06-12T15:45:00-04:00',
-    endsAt: '2026-06-12T16:00:00-04:00',
+    startsAt: '2026-06-12T10:45:00+07:00',
+    endsAt: '2026-06-12T11:00:00+07:00',
     title: 'Farewell and pick-up',
     description: 'A gentle goodbye and dismissal for the day.',
     locationLabel: 'Garden',

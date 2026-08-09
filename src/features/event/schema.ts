@@ -57,6 +57,7 @@ export const eventSchema = z
           .object({
             parking: z.string().optional(),
             transport: z.string().optional(),
+            directionsNote: z.string().optional(),
           })
           .optional(),
       })

@@ -13,9 +13,10 @@ describe('eventSchema', () => {
   });
 
   it('rejects endAt not after startAt', () => {
+    // startAt is 09:00+07:00; an earlier Jakarta time is invalid.
     const result = eventSchema.safeParse({
       ...eventFixture,
-      endAt: '2026-06-12T13:00:00-04:00',
+      endAt: '2026-06-12T08:00:00+07:00',
     });
     expect(result.success).toBe(false);
   });

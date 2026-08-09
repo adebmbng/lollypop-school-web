@@ -7,7 +7,7 @@ import { LiveRundown } from './LiveRundown';
 function renderRundown() {
   return renderWithProviders(
     <MemoryRouter>
-      <LiveRundown items={rundownFixture} timezone="America/New_York" />
+      <LiveRundown items={rundownFixture} timezone="Asia/Jakarta" />
     </MemoryRouter>,
   );
 }
@@ -16,7 +16,7 @@ describe('LiveRundown', () => {
   it('renders each item with its start time', () => {
     renderRundown();
     expect(screen.getByText('Graduation ceremony')).toBeInTheDocument();
-    expect(screen.getByText('2:00 PM')).toBeInTheDocument();
+    expect(screen.getByText('9:00 AM')).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(6); // 5 items + action row
   });
 });

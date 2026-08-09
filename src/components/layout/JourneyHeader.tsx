@@ -70,7 +70,7 @@ export function JourneyHeader() {
               </svg>
             </span>
             <span className={styles.brandText}>
-              <span className={styles.eyebrow}>Lollypop School · Kindergarten Graduation</span>
+              <span className={styles.eyebrow}>Lollypop Preschool Bandung</span>
               <span className={styles.title}>The Journey to Tomorrow</span>
             </span>
           </NavLink>
