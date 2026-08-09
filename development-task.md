@@ -1160,7 +1160,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 - [x] Replace the Vite demo.
 - [x] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
 - [x] Build accessible primitives and layout components.
-- [ ] Add router, providers, root error boundary, not-found route, skip link, and focus management.
+- [x] Add router, providers, root error boundary, not-found route, skip link, and focus management.
 - [ ] Implement reduced-motion hooks and motion tokens.
 - [ ] Create typed event content schema and fictional fixtures.
 - [ ] Implement journey header/compass and mobile navigation.
@@ -1762,3 +1762,42 @@ Open risks/blockers:
 Next recommended task:
 
 - Add router, providers, root error boundary, not-found route, skip link, and focus management.
+
+### 2026-08-09 — Phase 1: router, providers, error boundary, not-found, focus management
+
+Completed:
+
+- Installed React Router 7 and built `src/app/router.tsx` with lazy public routes (`/`, `/schedule`, `/venue`, `/privacy`, `/accessibility`, `/offline`) and a `*` not-found catch-all, all under one `Suspense` with a skeleton fallback.
+- Added `providers.tsx` (ToastProvider), a root `ErrorBoundary` with a reload recovery action, and a `NotFoundPage`.
+- Added `RouteFocusManager`: per-route document titles, scroll reset, and focus-to-main on navigation.
+- Restructured `App.tsx` as the shell: skip link, header brand + primary nav (Event/Schedule/Venue), `main` with routed content, footer.
+- Moved the home content into `src/features/event/pages/HomePage.tsx` and added placeholder pages for the other public routes.
+- Added `asChild` support to `Button` so router `Link`s can be styled as buttons without invalid interactive nesting.
+
+Files/areas changed:
+
+- `src/app/router.tsx`, `providers.tsx`, `error-boundary.tsx`, `not-found.tsx`, `route-focus.ts`, `App.tsx`, `App.css`, `App.test.tsx`
+- `src/features/event/pages/*`, `src/features/schedule/pages/SchedulePage.tsx`
+- `src/main.tsx`, `src/components/primitives/Button.tsx`, `src/test/setup.ts`, `e2e/smoke.spec.ts`
+- `package.json` (react-router-dom)
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 4 files, 10 tests passed (including route navigation to the lazy schedule page).
+- `npm run build` — passed.
+- `npm run test:e2e` — 2 passed; title assertion updated for the new document title.
+
+Decisions/assumptions:
+
+- Public routes exist now with honest placeholders; token-gated and organizer routes join in Phases 3–5 and 8.
+- Focus moves to `#main` on route change; per-route titles live in `route-focus.ts`.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Implement reduced-motion hooks and motion tokens.

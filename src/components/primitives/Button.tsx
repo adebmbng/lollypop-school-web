@@ -1,5 +1,5 @@
-import { forwardRef } from 'react';
-import type { ButtonHTMLAttributes } from 'react';
+import { cloneElement, forwardRef, isValidElement } from 'react';
+import type { ButtonHTMLAttributes, ReactElement } from 'react';
 import styles from './Button.module.css';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
@@ -9,6 +9,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
+  /**
+   * When true, the button styles are applied to the single child element
+   * instead of rendering a <button> — used with router Links.
+   */
+  asChild?: boolean;
 }
 
 /**
@@ -16,12 +21,30 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  * never submits a form accidentally unless the caller opts in.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'primary', size = 'md', loading = false, disabled, className, children, ...rest },
+  {
+    variant = 'primary',
+    size = 'md',
+    loading = false,
+    disabled,
+    className,
+    asChild = false,
+    children,
+    ...rest
+  },
   ref,
 ) {
   const classes = [styles.button, styles[variant], styles[size], className]
     .filter(Boolean)
     .join(' ');
+
+  if (asChild) {
+    if (!isValidElement(children)) return null;
+    const child = children as ReactElement<{ className?: string }>;
+    return cloneElement(child, {
+      className: [classes, child.props.className].filter(Boolean).join(' '),
+      ...rest,
+    });
+  }
 
   return (
     <button

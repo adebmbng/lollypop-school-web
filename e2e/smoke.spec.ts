@@ -3,8 +3,8 @@ import { runAxe } from './axe-helper';
 
 test('public landing page loads', async ({ page }) => {
   await page.goto('/');
-  await expect(page).toHaveTitle(/lollypop-school-web/);
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page).toHaveTitle(/The Journey to Tomorrow/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Journey to Tomorrow/);
 });
 
 test('axe-core can analyze the landing page', async ({ page }) => {

@@ -1,0 +1,37 @@
+import { lazy, Suspense } from 'react';
+import { Route, Routes } from 'react-router-dom';
+import { Skeleton } from '@/components/primitives/Skeleton';
+import { NotFoundPage } from './not-found';
+
+const HomePage = lazy(() => import('@/features/event/pages/HomePage'));
+const SchedulePage = lazy(() => import('@/features/schedule/pages/SchedulePage'));
+const VenuePage = lazy(() => import('@/features/event/pages/VenuePage'));
+const PrivacyPage = lazy(() => import('@/features/event/pages/PrivacyPage'));
+const AccessibilityPage = lazy(() => import('@/features/event/pages/AccessibilityPage'));
+const OfflinePage = lazy(() => import('@/features/event/pages/OfflinePage'));
+
+function PageFallback() {
+  return (
+    <div role="status" aria-label="Loading page">
+      <Skeleton height="2.75rem" width="55%" />
+      <Skeleton height="1rem" width="85%" style={{ marginBlockStart: 'var(--space-5)' }} />
+    </div>
+  );
+}
+
+/** Public routes. Token-gated and organizer routes join in later phases. */
+export function AppRoutes() {
+  return (
+    <Suspense fallback={<PageFallback />}>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/schedule" element={<SchedulePage />} />
+        <Route path="/venue" element={<VenuePage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/accessibility" element={<AccessibilityPage />} />
+        <Route path="/offline" element={<OfflinePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Suspense>
+  );
+}
