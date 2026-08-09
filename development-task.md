@@ -1165,7 +1165,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 - [x] Create typed event content schema and fictional fixtures.
 - [x] Implement journey header/compass and mobile navigation.
 - [x] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
-- [ ] Add a component playground/story route in development only.
+- [x] Add a component playground/story route in development only.
 
 Exit criteria: representative components pass responsive, keyboard, contrast, and reduced-motion review.
 
@@ -1944,3 +1944,36 @@ Open risks/blockers:
 Next recommended task:
 
 - Add a component playground/story route in development only.
+
+### 2026-08-09 — Phase 1: component playground route (development only)
+
+Completed:
+
+- Added `src/app/playground.tsx`, a development-only catalog of the design system (buttons incl. loading/asChild, links, form fields, empty/error states, skeleton, update banner, dialog, toast).
+- Registered `/playground` in the router guarded by `import.meta.env.DEV`; the dead branch is tree-shaken from the production bundle.
+
+Files/areas changed:
+
+- `src/app/playground.tsx`, `playground.module.css`, `playground.test.tsx`
+- `src/app/router.tsx`
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 10 files, 29 tests passed (playground catalog + dialog demo).
+- `npm run build` — passed.
+- Confirmed `grep -r "Component playground" dist/` finds nothing (not in prod bundle).
+- `npm run format:check` — passed.
+
+Decisions/assumptions:
+
+- The playground is reachable only in `vite dev`, matching the "development only" requirement.
+
+Open risks/blockers:
+
+- None.
+
+Next recommended task:
+
+- Phase 1 exit: run the full quality gate and verify responsive/keyboard/contrast/reduced-motion review.

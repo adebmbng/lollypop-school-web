@@ -10,6 +10,10 @@ const PrivacyPage = lazy(() => import('@/features/event/pages/PrivacyPage'));
 const AccessibilityPage = lazy(() => import('@/features/event/pages/AccessibilityPage'));
 const OfflinePage = lazy(() => import('@/features/event/pages/OfflinePage'));
 
+// The playground ships only in development; the dead branch is tree-shaken
+// from the production bundle.
+const PlaygroundPage = import.meta.env.DEV ? lazy(() => import('./playground')) : null;
+
 function PageFallback() {
   return (
     <div role="status" aria-label="Loading page">
@@ -30,6 +34,7 @@ export function AppRoutes() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/accessibility" element={<AccessibilityPage />} />
         <Route path="/offline" element={<OfflinePage />} />
+        {PlaygroundPage ? <Route path="/playground" element={<PlaygroundPage />} /> : null}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
