@@ -1149,7 +1149,7 @@ Only check an item after its acceptance criteria and relevant tests pass.
 - [x] Add scripts: typecheck, test, test:watch, test:e2e, format or format:check as selected.
 - [x] Configure formatting, linting, Vitest, Testing Library, Playwright, and axe.
 - [x] Add .env.example with public placeholders only.
-- [ ] Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
+- [x] Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
 - [ ] Establish source folders, absolute import alias, test utilities, and fixture policy.
 - [x] Add a lightweight decision/development log at the end of this file.
 
@@ -1561,3 +1561,33 @@ Open risks/blockers:
 Next recommended task:
 
 - Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
+
+### 2026-08-09 — Phase 0: add CI workflow
+
+Completed:
+
+- Added `.github/workflows/ci.yml` with a `quality` job (install, lint, typecheck, unit tests, build, format check) and an `e2e` job (Playwright chromium with OS deps, report artifact on failure).
+- Set Node 22, npm cache, branch/pull-request triggers, and concurrency cancellation.
+
+Files/areas changed:
+
+- `.github/workflows/ci.yml`
+
+Verification:
+
+- YAML validated (`yaml.safe_load` — jobs: quality, e2e).
+- `npm run format:check` — passed.
+- Full CI execution requires a GitHub remote; the two jobs mirror the local quality gate which is already green.
+
+Decisions/assumptions:
+
+- E2E runs in its own job with its own dependency install so a Playwright download failure cannot mask the rest of the gate.
+- Vite 8 requires Node 22, so CI pins Node 22.
+
+Open risks/blockers:
+
+- Workflow is not exercised against a real GitHub repo yet.
+
+Next recommended task:
+
+- Establish source folders, absolute import alias, test utilities, and fixture policy.
