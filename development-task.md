@@ -1,0 +1,1495 @@
+# Lollypop School KG Graduation Website — Master Development Task
+
+> Status: implementation-ready product and engineering specification  
+> Working title: The Journey to Tomorrow  
+> Repository: lollypop-school-web  
+> Baseline: Vite + React + TypeScript  
+> Primary audience: invited families, graduates, teachers, and event organizers
+
+This is the single source of truth for planning and executing the website. It is deliberately written as both a product specification and a detailed prompt for an AI coding agent. Read the entire document before implementation. Work through the Execution Plan in order, update verified checkboxes, and record meaningful deviations in the Decision Log.
+
+---
+
+## 1. Agent kickoff prompt
+
+Act as a senior product designer, creative technologist, frontend engineer, backend integrator, accessibility specialist, privacy-conscious engineer, and meticulous QA owner.
+
+Build a production-quality kindergarten graduation website whose emotional idea is a child's journey: from a tiny beginning, through first steps and discovery, to graduation and a wide-open dream for adult life. The experience should feel cinematic, warm, imaginative, and unusually polished while remaining fast, calm, accessible, and easy for grandparents and busy parents to use on a phone.
+
+Deliver these connected experiences:
+
+1. Event profile and story-driven landing page.
+2. Personalized digital invitations.
+3. Attendance RSVP with guest details.
+4. Safe, conflict-resistant seat selection.
+5. Event rundown and “what happens next” guidance.
+6. Consented student profiles celebrating each graduate.
+7. QR access to a student profile.
+8. An optional camera experience where a guest takes a selfie with the graduate to reveal the already-authorized profile. This is face-count detection, not identity recognition.
+9. An organizer-ready content and data workflow.
+10. A complete generated-art workflow using the prompts in this document.
+
+Do not stop at a visually impressive hero. Complete end-to-end flows, error states, accessibility, privacy, responsive behavior, testing, and deployability. When required real-world content is unavailable, use unmistakably fictional fixtures behind typed interfaces and continue. Do not invent production facts.
+
+### Implementation behavior
+
+- Begin with the earliest unblocked item in Section 18.
+- Prefer simple, maintainable architecture over novelty.
+- Make a small design system before composing pages.
+- Build feature-complete vertical slices.
+- Validate any library choice against its current official documentation before installing it.
+- Avoid version numbers in prose; use compatible current stable releases at implementation time.
+- Never weaken the privacy model to make a demo easier.
+- Treat animation as progressive enhancement.
+- Keep development-task.md current as work proceeds.
+
+---
+
+## 2. Product vision
+
+### One-sentence promise
+
+An invitation that becomes a magical journey through childhood, helps every family attend with confidence, and gives each graduate a beautiful doorway into their dream.
+
+### Creative concept: “The Journey to Tomorrow”
+
+The page follows one continuous illustrated path. It begins close to the ground in a soft dawn nursery landscape, winds through first steps and playful discovery, reaches a radiant graduation gateway, and then rises toward an expansive dream horizon. The path is the visual and navigation spine of the experience.
+
+The visual storytelling has five emotional chapters:
+
+1. **A tiny beginning — Wonder**  
+   Dawn light, soft clouds, a cradle-shaped hill, tiny footprints, seeds, and a first star.
+2. **First steps — Courage**  
+   A garden trail, building blocks, small shoes, pinwheels, and a path beginning to curve forward.
+3. **Learning and friendship — Curiosity**  
+   Paper planes, books, crayons, friendly constellations, classroom discoveries, and many paths meeting.
+4. **Graduation day — Celebration**  
+   A glowing arch, stage lights, caps like birds in the sky, ribbons, and joyful confetti.
+5. **The dream ahead — Possibility**  
+   The path becomes a ribbon in the sky connecting many possible futures: science, art, care, nature, engineering, sport, teaching, exploration, and dreams not yet named.
+
+The brand may borrow candy-like color and roundness from the name “Lollypop,” but it must not become a candy-land theme. The result should feel like a premium illustrated storybook crossed with a contemporary editorial event site.
+
+### What “one-billion-dollar website” means here
+
+- Art direction is coherent from the favicon to the final confirmation screen.
+- Motion explains progress and creates delight; it never obstructs the task.
+- Typography and spacing carry as much quality as illustration.
+- Personalization feels thoughtful, not invasive.
+- Every interaction has a loading, success, empty, permission-denied, offline, and error state where relevant.
+- The site is excellent on a mid-range phone over imperfect mobile data.
+- Accessibility and privacy are visible signs of quality.
+- The UI is custom and recognizable, not a generic component-library demo.
+
+### Tone of voice
+
+Warm, hopeful, clear, and lightly poetic. Use short sentences for logistics. Never use baby talk. Speak to families with respect.
+
+Examples:
+
+- Emotional: “Every big dream begins with one tiny step.”
+- Practical: “Please reply by {RSVP_DEADLINE}. You can update your answer later using this invitation.”
+- Confirmation: “Your place on the journey is saved.”
+- Camera permission: “Your camera stays on this device. We only check that two faces are in frame; we do not identify or save anyone.”
+
+---
+
+## 3. Goals, success measures, and non-goals
+
+### Product goals
+
+- Make event information effortless to understand.
+- Raise RSVP completion and reduce organizer follow-up.
+- Prevent accidental double booking during seat selection.
+- Celebrate every consented graduate with dignity and personality.
+- Create an emotionally memorable experience families want to revisit.
+- Give organizers a manageable way to update content without editing components.
+
+### Suggested success measures
+
+These targets must be validated with the organizer:
+
+- At least 85% of invited households complete RSVP before the deadline.
+- At least 95% of submitted seat selections are completed without organizer support.
+- Fewer than 2% of sessions encounter an unrecoverable client error.
+- Core event information is reachable within two taps from every primary page.
+- Public pages achieve strong Core Web Vitals at the 75th percentile: LCP at or below 2.5 seconds, INP at or below 200 ms, CLS at or below 0.1.
+- All P0 flows pass keyboard, screen-reader smoke, reduced-motion, and mobile checks.
+
+### Non-goals for the first production release
+
+- A public social network or comment wall for children.
+- Public search indexing of student profiles.
+- Facial identity recognition, biometric enrollment, or cloud photo matching.
+- Online payment or ticket sales unless separately approved.
+- A full general-purpose school CMS.
+- Native mobile applications.
+- Always-on 3D/WebGL scenes.
+- AI-generated replicas of real children without explicit documented consent.
+
+---
+
+## 4. Assumptions and decisions requiring confirmation
+
+Implementation can begin using the defaults below. Replace fixtures only after the organizer supplies approved production data.
+
+| Topic             | Default used by this plan                                                                 | Confirmation needed before production                                                 |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Official identity | “Lollypop School KG Graduation” / “The Journey to Tomorrow”                               | Official event title, school logo, class/year, and brand rules                        |
+| Language          | English-first copy stored in locale-ready content objects                                 | Primary language, translations, name/date formats                                     |
+| Date and venue    | Obvious fictional fixture data                                                            | Date, start/end time, IANA timezone, address, map link, arrival instructions          |
+| Hosting           | Static React host plus Supabase for data/functions                                        | Preferred hosting/provider ownership                                                  |
+| Invitation access | Revocable opaque token in personalized URL                                                | Invitation issuance and recovery policy                                               |
+| Graduate access   | QR token is the actual authorization                                                      | Which profile fields may be public or invite-only                                     |
+| Selfie access     | Two-face presence check on-device after a valid access link; no identity match or storage | Whether the school wants this delight feature and has camera/privacy wording approved |
+| RSVP              | One response per invitation household, editable until deadline                            | Guest limits, plus-one policy, meal/accessibility fields                              |
+| Seats             | Assigned individual seats, five-minute hold, atomic confirmation                          | Venue layout, reserved zones, party-splitting policy, accessibility rules             |
+| Student content   | First/display name, approved photo, short memories, favorite things, dream                | Guardian consent, exact fields, pronunciation, photo rights                           |
+| Admin             | Protected operational view is a later P1 phase                                            | Organizer roles and authentication provider                                           |
+| Analytics         | Privacy-preserving aggregate events only                                                  | Approved vendor, consent banner requirements, retention                               |
+| Audio             | Off by default; no audio required for use                                                 | Whether licensed optional ambience is desired                                         |
+
+### A crucial privacy distinction
+
+The selfie interaction is theatrical, not security. It may verify only that two faces appear in a live camera frame while the guest is already holding a valid invitation/profile token. It must not determine which child is present. If the organizer requires face identity matching, stop implementation and obtain explicit legal review, written guardian consent requirements, retention rules, a data-protection impact assessment, and a separate architecture decision. QR access remains the safe default.
+
+---
+
+## 5. Audiences and primary journeys
+
+### Invited parent or guardian
+
+1. Opens a personalized invitation link.
+2. Sees the family name, graduate connection, event summary, and RSVP deadline.
+3. Reviews venue, time, dress guidance, accessibility, and rundown.
+4. Confirms attendance and guest details.
+5. Selects valid adjacent seats or requests organizer assistance.
+6. Receives a confirmation with calendar, directions, and update link.
+
+### Grandparent or guest
+
+1. Opens a shared guest-safe invitation.
+2. Reads large, clear event details.
+3. Checks schedule and directions.
+4. Scans the graduate's QR card at the event.
+5. Enjoys a concise student story without exposing private household data.
+
+### Graduate and family
+
+1. Opens the profile QR link.
+2. Optionally chooses “Take a selfie together.”
+3. Grants camera permission and frames two faces.
+4. Sees a short celebratory reveal.
+5. Explores the child's approved memories, strengths, and future dream.
+6. Downloads or shares a privacy-safe keepsake only if enabled by policy.
+
+### Organizer
+
+1. Imports or enters invitation and student data.
+2. Publishes event information and seating layout.
+3. Monitors RSVP and seat status.
+4. Resolves exceptions without exposing unnecessary student data.
+5. Revokes an invitation/profile token if shared incorrectly.
+6. Exports operational attendance and seating lists.
+
+---
+
+## 6. Information architecture and routes
+
+Routes are conceptual and may be adapted to the chosen router, but access boundaries must remain.
+
+### Public event routes
+
+- / — story-led event landing page and event profile.
+- /schedule — full rundown, arrival guidance, and live “now/next” state on event day.
+- /venue — map, transport, parking, accessibility, and contact.
+- /privacy — plain-language privacy and camera explanation.
+- /accessibility — accessibility commitments and assistance contact.
+- /offline — lightweight fallback with cached essential event details.
+
+### Token-gated invitation routes
+
+- /i/:invitationToken — personalized digital invitation.
+- /i/:invitationToken/rsvp — RSVP flow.
+- /i/:invitationToken/seats — seat selection.
+- /i/:invitationToken/confirmation — response summary and actions.
+
+Do not put household names, email addresses, phone numbers, or predictable database IDs in URLs.
+
+### Token-gated graduate routes
+
+- /g/:profileToken — graduate profile accessed by printed QR.
+- /g/:profileToken/selfie — optional on-device two-face reveal.
+- /scan — QR scanner and manual-code fallback.
+
+The token should resolve server-side to an allowed, minimal profile response. A pretty slug may be displayed after resolution, but it is not authorization.
+
+### Organizer routes
+
+- /admin — role-protected overview.
+- /admin/event — event and schedule editor.
+- /admin/invitations — invitations and RSVP status.
+- /admin/seating — venue layout and seat assignments.
+- /admin/graduates — student content, consent, and QR lifecycle.
+
+The organizer area is P1 after the guest-facing production flow unless explicitly promoted.
+
+### Global navigation
+
+On public pages, use a compact floating “journey compass” with Event, Schedule, Venue, and RSVP. On personalized routes, prioritize Back, Event details, Help, and Save/Continue. On mobile, avoid a persistent bar that covers content; respect safe-area insets.
+
+---
+
+## 7. Experience blueprint
+
+### Landing page
+
+1. **Opening scene** — Event identity, emotional headline, date, location, primary RSVP action, and a subtle animated path entering the viewport.
+2. **Journey chapter sequence** — Five story chapters tied together by the path. Use layered art, concise copy, and scroll-triggered reveals.
+3. **Event profile** — Essential logistics in a calm, high-contrast editorial card.
+4. **Meet the graduating class** — Consent-aware teaser; do not expose a public directory by default.
+5. **Rundown preview** — A visual itinerary with the next key milestones.
+6. **Venue and arrival** — Map link, transport, parking, accessibility, and contact.
+7. **Final invitation moment** — Clear RSVP call-to-action, deadline, and privacy reassurance.
+
+### Invitation
+
+The personalized page should feel like opening an envelope:
+
+- A sealed card appears quickly without blocking access.
+- Tap/click or keyboard action opens it; skip animation is visible.
+- Personalized greeting is text, never baked into art.
+- Event essentials are immediately available below.
+- RSVP status and deadline are unmistakable.
+- The URL can be reused to update the response, subject to policy.
+
+### RSVP
+
+Use a short step flow with persistent progress:
+
+1. Attending: yes / no / not sure if allowed.
+2. Confirm invited guests within the household limit.
+3. Collect only approved operational needs: meal choice, allergies, mobility/accessibility assistance, and optional note.
+4. Review and submit.
+5. Continue to seats when applicable.
+
+Autosave non-sensitive draft state locally, scoped to a token hash, and clear it on successful submission or logout. Never store raw invitation tokens in analytics.
+
+### Seat selection
+
+- Display stage/orientation and table/row labels clearly.
+- State legend: available, selected, held by someone else, reserved, accessible, occupied.
+- Offer a list-based accessible alternative with the same inventory.
+- Recommend adjacent options for the party.
+- Hold selected seats for a short visible countdown.
+- Confirm through a server transaction.
+- If a conflict occurs, explain it without blame and offer the next best options.
+- Never rely on client color alone or client-side availability.
+- Allow “Organizer, please choose for us.”
+
+### Rundown
+
+- Show date, timezone, doors-open time, and arrival recommendation.
+- Each item has time, title, short description, location, and optional audience note.
+- On event day, mark completed/current/up-next using server-adjusted time when available.
+- Support Add to Calendar via downloadable ICS, with Google/Apple-friendly behavior.
+- Provide a printer-friendly view.
+
+### Graduate profile
+
+Each profile is a small, respectful story:
+
+- Approved display name and pronunciation, if supplied.
+- Consented portrait or non-identifying illustrated placeholder.
+- “When I first arrived…” short memory.
+- Favorite activity/book/color, if approved.
+- A teacher-approved strength or kind quality.
+- “When I grow up…” dream vignette.
+- Optional approved quote or audio, never autoplay.
+- A journey timeline using age-neutral school milestones rather than exact birth data.
+- Next/previous browsing only within the token's authorized scope.
+- A report/privacy link.
+
+Do not publish full legal name, exact birthdate, home details, parent contact, medical data, or unmoderated text.
+
+### QR and selfie reveal
+
+**QR flow**
+
+1. Scan printed QR with the phone camera or /scan.
+2. Validate/redeem the opaque token.
+3. Show a branded loading transition.
+4. Render the minimal authorized profile.
+5. If invalid/revoked/expired, show a kind recovery screen and event help contact.
+
+**Selfie flow**
+
+1. Explain what happens before permission.
+2. The user actively starts the camera.
+3. Perform on-device face count/presence detection only.
+4. Guide framing with a mirrored preview and two simple face outlines.
+5. When two faces are stably present, animate the path joining and reveal the profile.
+6. Provide “Continue without camera” at all times.
+7. Stop media tracks on success, cancel, navigation, tab hide, and component unmount.
+8. Never capture, upload, log, cache, or persist the video frame.
+
+No camera capability or denied permission may block access for someone with a valid QR/profile token.
+
+---
+
+## 8. Functional requirements and acceptance criteria
+
+Priority: P0 is required for launch, P1 is strongly desired, P2 is optional polish.
+
+### Event profile — P0
+
+- Event content comes from a validated typed model.
+- Date/time renders in the configured IANA timezone.
+- Users can reach RSVP, schedule, venue, contact, privacy, and accessibility.
+- Essential information remains readable when scripts, animation, or images fail.
+- Event changes can display a prominent update banner.
+- Social preview metadata and structured Event data are present only for public event facts.
+
+Acceptance:
+
+- A mobile user can identify what, when, where, and how to RSVP without scrolling through the full story.
+- Incorrect/missing required event configuration fails CI or shows a development-only diagnostic, not broken production UI.
+
+### Digital invitation — P0
+
+- Valid token returns only the minimum personalized data.
+- Invalid, expired, and revoked states are distinct but do not leak whether a household exists.
+- Invitation opening is keyboard operable and skippable.
+- Current RSVP status and edit policy are visible.
+- Sharing behavior is explicit; invitation tokens are treated like private links.
+
+Acceptance:
+
+- No personalized response is cached by a shared CDN.
+- Token values never appear in logs or analytics payloads.
+
+### RSVP — P0
+
+- Enforce party limit and deadline server-side.
+- Validate on both client and server.
+- Make submission idempotent.
+- Permit updates according to event policy.
+- Expose clear success, offline, retry, and validation states.
+- Collect consent checkboxes only when legally required; do not bundle unrelated consent.
+
+Acceptance:
+
+- Repeat submission cannot duplicate guests.
+- Refreshing after success shows the authoritative saved response.
+- A declined invitation does not force seat selection.
+
+### Seat selection — P0 when assigned seating is enabled
+
+- Inventory and holds are authoritative on the backend.
+- Seat hold has an explicit expiration.
+- Final assignment is atomic and respects party size/reserved rules.
+- Realtime updates are helpful but correctness does not depend on them.
+- Accessible list view offers equivalent selection.
+
+Acceptance:
+
+- Two simultaneous clients cannot confirm the same seat.
+- Expired holds return to inventory.
+- Keyboard and touch users can identify and select a seat without relying on hover.
+
+### Rundown — P0
+
+- Schedule is sorted by time and validated.
+- Timezone is always clear.
+- ICS generation uses correct start/end values and escaping.
+- Current/up-next behavior has deterministic tests around boundaries.
+
+Acceptance:
+
+- The essential schedule works offline after first successful load.
+
+### Graduate profile — P0
+
+- Response is token-gated according to approved access policy.
+- Only consented fields are returned.
+- Missing optional fields collapse gracefully.
+- Image alt text is human-approved and not inferred from sensitive attributes.
+- Profile token can be revoked.
+
+Acceptance:
+
+- Search engines are instructed not to index gated profiles.
+- A direct request without a valid token cannot retrieve private profile JSON or media.
+
+### Selfie reveal — P1
+
+- Explicit pre-permission explanation.
+- On-device two-face presence detection only.
+- No image capture, recognition, upload, persistence, or analytics about faces.
+- Continue-without-camera path is equal and immediate.
+- Model/code is lazy-loaded only after intent.
+
+Acceptance:
+
+- Network inspection shows no frame or face representation leaving the browser.
+- All camera tracks stop on every exit path.
+- Reduced motion and screen readers receive a simple status-based experience.
+
+### Organizer operations — P1
+
+- Protected by approved authentication and role checks.
+- RSVP/seat exports exclude unnecessary profile fields.
+- Token creation/revocation is auditable.
+- Consent state prevents accidental publication.
+- Destructive actions require confirmation and are recoverable where practical.
+
+---
+
+## 9. Content model
+
+Keep content separate from presentation. Validate at the boundary with a schema library.
+
+### Event
+
+- id, slug, name, themeTitle, schoolDisplayName, classDisplayName, description
+- startAt, endAt, timezone, doorsOpenAt, rsvpDeadline
+- venueName, venueAddress, mapUrl
+- contactDisplayName, contactChannel
+- dressGuidance, arrivalGuidance, accessibilitySummary
+- locale
+- status: draft | published | changed | completed
+- seatingEnabled, selfieRevealEnabled, publicMetadata
+
+### Invitation
+
+- id, eventId, tokenHash
+- householdDisplayName, greeting, maxGuests
+- relatedGraduateIds, if approved
+- expiresAt, revokedAt, deliveryStatus, responseStatus
+- createdAt, updatedAt
+
+Store only a hash of high-entropy tokens where feasible. The raw token exists only in the issued link.
+
+### Guest and RSVP
+
+- invitationId, guestId, displayName, attendance
+- mealChoice
+- allergyNote and accessibilityRequest, treated as operationally sensitive
+- responseNote, submittedAt, updatedAt
+
+Define field retention and staff access. Do not place allergy/accessibility data in analytics or broad exports.
+
+### Seating
+
+- venueLayout, section, tableOrRow, seat, seatLabel
+- coordinates for visual rendering
+- accessibilityTags, status
+- holdId, holdExpiresAt, invitationId after confirmation
+
+Seat coordinates are display metadata; backend IDs and rules remain authoritative.
+
+### Rundown item
+
+- id, eventId, startsAt, endsAt
+- title, description, locationLabel, audienceLabel
+- iconKey, sortOrder, liveStatusOverride
+
+### Graduate
+
+- id, eventId, tokenHash
+- displayName, pronunciation
+- portraitAssetId, portraitAlt
+- shortIntroduction, firstSchoolMemory, favoriteThings, strengths
+- dreamTitle, dreamDescription, approvedQuote, timelineItems
+- consentStatus, consentScope, consentUpdatedAt
+- publishedAt, revokedAt
+
+Use display name, not legal identity, unless explicitly approved. Do not store birthdate for this experience.
+
+### Asset
+
+- id, eventId, kind, source
+- path, width, height, format, alt, focalPoint
+- rightsOwner, consentReference, promptVersion, approvedAt
+
+---
+
+## 10. Backend and security architecture
+
+### Recommended default
+
+Use Supabase Postgres, Row Level Security, Storage, Realtime where useful, and narrowly scoped server/edge functions. Keep the frontend behind adapters so another provider can replace it without rewriting UI.
+
+Suggested boundaries:
+
+- EventRepository: public event and schedule reads.
+- InvitationRepository: token exchange and minimal invitation reads.
+- RsvpService: validate and idempotently upsert RSVP.
+- SeatingService: hold, release, and confirm seats transactionally.
+- GraduateRepository: token exchange and consent-filtered profile reads.
+- AssetRepository: signed/private media URLs where required.
+
+### Token pattern
+
+1. Generate at least 128 bits of cryptographically secure entropy.
+2. Store a salted/peppered hash or secure digest, not raw token, when architecture permits.
+3. Exchange raw URL token for a short-lived, scoped session.
+4. Remove raw token from the visible URL with route replacement after exchange.
+5. Set personalized responses to private/no-store.
+6. Make tokens revocable and rate-limit validation.
+7. Never use analytics or error-reporting capture on token-bearing URLs without redaction.
+
+QR codes are convenient access links, not proof of identity. Printed cards should remind users not to post the code publicly.
+
+### Seat concurrency
+
+Implement hold and confirmation in database transactions or stored procedures:
+
+- Hold request supplies invitation session, desired seat IDs, party count, and idempotency key.
+- Backend locks/evaluates all requested seats and rules together.
+- On success, create one hold with server expiry.
+- Confirmation verifies unexpired ownership and writes assignments atomically.
+- A scheduled cleanup or query-time rule releases expired holds.
+- Realtime events update other browsers, but every submit revalidates on the server.
+
+### Row-level access principles
+
+- Anonymous public clients can read only published public event/schedule fields.
+- Invitation sessions can read/update only their invitation's approved fields.
+- Profile sessions can read only their token's approved graduate profile.
+- Storage paths for private portraits require short-lived signed URLs.
+- Organizer data requires authenticated roles and least privilege.
+- No browser policy may list token hashes, all invitations, all students, or sensitive guest notes.
+
+### Headers and platform controls
+
+- Strict Content Security Policy adapted to actual asset/font/model origins.
+- Referrer-Policy: no-referrer or strict-origin based on tested needs.
+- Permissions-Policy denies camera globally except the selfie route's intentional usage.
+- X-Content-Type-Options: nosniff.
+- Frame restrictions unless an approved embed case exists.
+- Noindex headers/meta for personalized routes.
+- Sanitized error reporting and analytics.
+
+### Privacy and retention
+
+Before launch, document:
+
+- lawful basis/consent for each student field and photo;
+- who can access profiles and for how long;
+- RSVP and operational-note retention;
+- token revocation and incident process;
+- media deletion workflow;
+- vendor list and data locations;
+- camera wording and confirmation that frames never leave the device.
+
+---
+
+## 11. Frontend architecture
+
+### Recommended stack
+
+Use compatible current stable versions:
+
+- React + TypeScript + Vite.
+- React Router for routing and route-level lazy loading.
+- Motion for React for high-level UI/route/scroll animation.
+- TanStack Query for server state.
+- React Hook Form plus Zod for forms and shared validation.
+- Supabase client behind repositories.
+- A maintained QR encoder for organizer assets.
+- Native BarcodeDetector when supported plus a maintained lazy-loaded scanner fallback.
+- A maintained on-device face detector for face count only, loaded after camera consent. Confirm license, bundle size, supported browsers, and local-only execution before adoption.
+- Vitest + React Testing Library + user-event.
+- Playwright with axe-based accessibility checks.
+- CSS custom properties and either CSS Modules or a utility layer used consistently. If Tailwind is selected, keep semantic design tokens and avoid generic template aesthetics.
+
+Do not install two libraries for the same job. Avoid WebGL unless a measured, graceful enhancement truly needs it.
+
+### Proposed source layout
+
+```text
+src/
+  app/
+    App.tsx
+    router.tsx
+    providers.tsx
+    error-boundary.tsx
+  assets/
+    generated/
+    photography/
+    icons/
+  components/
+    primitives/
+    layout/
+    feedback/
+  content/
+    fixtures/
+    locales/
+  features/
+    event/
+    invitation/
+    rsvp/
+    seating/
+    schedule/
+    graduates/
+    selfie/
+    admin/
+  lib/
+    api/
+    analytics/
+    camera/
+    dates/
+    qr/
+    security/
+    validation/
+  styles/
+    tokens.css
+    global.css
+    utilities.css
+  test/
+    setup.ts
+    fixtures/
+  main.tsx
+```
+
+Feature folders should contain their UI, hooks, schema, tests, and repository calls. Shared components become global only after genuine reuse.
+
+### State rules
+
+- URL: route identity and safe shareable state.
+- Query cache: server state.
+- Form library: transient form state.
+- Component state: local visual state.
+- Local storage: only non-sensitive, expiring draft/preferences.
+- Database: attendance, holds, seats, consent, tokens, and publication state.
+
+Do not create a global state store until a concrete cross-feature need survives this model.
+
+### Error strategy
+
+- Root error boundary with a human recovery action.
+- Route-specific not-found/invalid-token states.
+- Inline validation for correctable inputs.
+- Toasts only for supplementary confirmation, never the sole error message.
+- Retry with idempotency for safe mutations.
+- Offline indicator and preserved RSVP draft.
+- Correlation ID shown for support without leaking request detail.
+
+---
+
+## 12. Visual design system
+
+### Design character
+
+Storybook warmth, editorial restraint, crafted paper depth, gentle dimensional light, and bright childhood color against a sophisticated ink/cream foundation.
+
+Avoid generic gradients on every surface, excessive glassmorphism, cartoon UI controls, tiny handwritten body text, constant bouncing, stock-photo staging, candy overload, and stereotyped gender colors or career imagery.
+
+### Color direction
+
+Use final contrast-tested values; these are starting tokens:
+
+- Ink Night: #17152F — primary text and deep backgrounds.
+- Story Cream: #FFF8EC — primary page background.
+- Paper White: #FFFCF7 — cards.
+- Journey Coral: #F7688E — key emotional accent.
+- Sunrise Orange: #F59A57 — warmth and progress.
+- Star Gold: #F3C84B — celebration; not small text on white.
+- Meadow Mint: #64CDB1 — calm/supporting status.
+- Open Sky: #69B8E8 — journey and information.
+- Dream Violet: #8174D8 — future chapter.
+- Success Forest: choose a contrast-compliant dark green.
+- Error Berry: choose a contrast-compliant dark red.
+
+Pair bright accents with Ink Night for readable text. Validate every semantic state in automated and manual contrast checks.
+
+### Typography
+
+- Display: a distinctive, licensed, self-hosted variable serif or playful grotesk with excellent Latin coverage.
+- Body/UI: a highly legible, licensed, self-hosted humanist sans.
+- Numeric/time labels: tabular numerals.
+- Fluid type scale using clamp, with restrained maximums.
+- Keep body line length around 45–75 characters.
+
+Candidate direction: Fraunces-like warmth for display and Manrope-like clarity for body. Confirm licenses and actual brand fit; do not fetch remote fonts at runtime if self-hosting is possible.
+
+### Shape and material
+
+- Large but varied radii inspired by paper cut-outs.
+- Thin ink outlines in selected playful elements, not every container.
+- Soft layered shadows with a consistent light source.
+- A single winding journey line as a recurring motif.
+- Hand-crafted irregularity should live in illustrations; controls remain predictable.
+
+### Core components
+
+- JourneyHeader / JourneyCompass.
+- HeroScene.
+- JourneyPath and ChapterMarker.
+- StoryCard and EventEssentials.
+- InvitationEnvelope.
+- PrimaryButton, SecondaryButton, TextLink.
+- ProgressStepper, FormField, and FieldError.
+- Timeline / LiveRundown.
+- SeatMap, Seat, SeatLegend, SeatList.
+- GraduatePortrait, MemoryCard, DreamPortal.
+- QRFrame and ScannerViewport.
+- CameraConsent, FaceGuide, SelfieReveal.
+- UpdateBanner, Dialog, Sheet, Toast, Skeleton, EmptyState, ErrorState.
+
+Every component needs visible focus, disabled, loading, success/error where relevant, touch sizing, and reduced-motion behavior.
+
+---
+
+## 13. Motion and interaction direction
+
+### Motion principles
+
+1. Motion follows the journey path and reinforces direction.
+2. A user's action gets immediate feedback.
+3. Major celebration is earned: invitation opening, RSVP completion, and graduate reveal.
+4. Continuous movement is rare and subtle.
+5. Reduced motion receives a complete, elegant alternative.
+
+### Choreography
+
+- Initial hero: path draws in 800–1200 ms after meaningful content is visible; headline reveals in small groups, not per-character chaos.
+- Scroll chapters: art layers move at slightly different rates within a tight range; content does not depend on scroll position.
+- Cards: 4–8 px lift and shadow change on hover/focus-capable devices.
+- Invitation: envelope flap and card translation; under 1200 ms, skippable.
+- RSVP success: path completes to a star with a short, non-blocking confetti burst.
+- Seat hold: selected seats softly pulse once, then remain still; countdown is text plus visual progress.
+- Graduate reveal: two path strands meet, the dream portal opens, and content fades/settles in.
+- Route change: 180–300 ms opacity/vertical transition with preserved focus management.
+
+### Constraints
+
+- Do not hijack scrolling.
+- Do not animate layout properties when transform/opacity works.
+- Pause observers/animation when off-screen.
+- Avoid more than two ambient continuous animations in a viewport.
+- Reduced-motion mode removes parallax, path drawing, confetti, and large transitions.
+- No essential information may be hidden until animation completes.
+- Verify on mid-range mobile hardware, not only a desktop simulator.
+
+---
+
+## 14. Generated image and asset production brief
+
+### Safety and rights
+
+- Generated illustrations may depict fictional, non-identifiable children only.
+- Do not ask a model to reproduce a real student's likeness unless documented guardian consent and school policy specifically allow the external processing.
+- Actual graduate portraits should be consented photography, kept unaltered except for standard crop/color correction, or replaced by non-identifying illustration.
+- Do not generate school logos, trademarks, readable event copy, QR codes, maps, or UI controls into raster art.
+- Maintain an asset register with prompt, date, model, source/reference rights, reviewer, approval, dimensions, and consent reference where applicable.
+
+### Consistency workflow
+
+1. Generate the style anchor sheet first.
+2. Select one approved anchor and attach it as the style reference for every later generation.
+3. Reuse the exact palette, paper texture, light direction, outline weight, and character abstraction.
+4. Generate backgrounds and transparent foreground elements separately when animation needs layers.
+5. Generate desktop and mobile compositions independently; do not rely on destructive cropping.
+6. Keep faces small and stylized in general scene art. No hero scene should resemble a real student.
+7. Export masters losslessly, then create AVIF and WebP derivatives plus fallbacks.
+8. Review anatomy, cultural representation, stereotypes, accidental text, logos, and unsafe details.
+9. Hand-tune focal points and alt text. Decorative layers use empty alt text.
+
+### Global style prefix
+
+Prepend this block to every illustration prompt below:
+
+```text
+Create premium editorial storybook artwork for a kindergarten graduation website titled “The Journey to Tomorrow.” Use sophisticated layered paper-cut illustration with softly painted gouache texture, subtle dimensional shadows from an upper-left light source, refined rounded shapes, and tiny magical details. The mood is warm, hopeful, cinematic, tender, and modern—not childish clip art. Use a controlled palette of story cream, deep ink navy, journey coral, sunrise orange, star gold, meadow mint, open-sky blue, and dream violet. Show an inclusive mix of fictional children only when people are requested, with natural joyful poses and stylized non-photoreal faces. Keep compositions clean enough for premium web typography and motion overlays.
+
+Do not include words, letters, numbers, logos, watermarks, signatures, UI controls, QR codes, graduation-year text, brand marks, photorealistic children, recognizable copyrighted characters, malformed hands, duplicated people, uncanny faces, clutter, neon cyberpunk lighting, plastic 3D toy rendering, or generic stock-vector style.
+```
+
+### Prompt A — style anchor sheet
+
+Purpose: approve the art language before generating production assets.
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create one cohesive art-direction reference board on a neutral story-cream background. Arrange twelve isolated samples with generous space: a winding coral-and-gold journey ribbon, a rounded cloud, a tiny sprouting seed, child-sized footprints, a paper airplane, a stack of books, a graduation cap, a star portal, a leafy tree, a small school arch, three confetti shapes, and a distant dream city silhouette. Add four small material swatches showing cream paper, gouache sky, navy outline, and soft cut-paper shadow. This is an asset style sheet, not a scene. Keep every object separate and visually consistent. No labels or text.
+
+Output: square 2048 × 2048 master, high detail, clean edges, even upper-left lighting.
+```
+
+### Prompt B — desktop hero, beginning of the journey
+
+Target: public/generated/hero-journey-desktop
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a wide cinematic dawn landscape showing the beginning of a child's life journey. A small glowing path begins as two tiny footprints in the lower-left foreground, curves through soft cream paper hills and a garden of new sprouts, then travels toward a radiant graduation arch and an open violet-blue horizon in the far right distance. Include delicate clouds, a single guiding star, a paper airplane, and subtle school motifs hidden in the landscape. Include three to five tiny fictional child silhouettes walking together far from camera; faces must not be identifiable. Reserve the left-center sky and upper-middle area as calm negative space for the main headline and event details. Build clear foreground, middle-ground, and background layers suitable for subtle parallax. The emotional focus is possibility, not spectacle.
+
+Output: 16:9 landscape master at 2560 × 1440. No text. Keep critical imagery outside a 10% edge safe area.
+```
+
+### Prompt C — mobile hero
+
+Target: public/generated/hero-journey-mobile
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a tall mobile composition of the same dawn journey world. Tiny glowing footprints begin near the bottom edge and a coral-and-gold path curves upward through soft garden hills toward a graduation arch in the upper third and an expansive dream sky beyond. Use one guiding star, a paper airplane, rounded clouds, sprouts, and subtle school motifs. Keep the central upper half calm and low-detail for a short headline, with event actions in a clean lower-middle zone. Any fictional children must be distant, small, stylized, and non-identifiable. Preserve distinct depth layers while keeping the page calm.
+
+Output: 4:5 portrait master at 2048 × 2560. No text. Compose intentionally for a phone; do not crop the desktop image.
+```
+
+### Prompt D — chapter 1, tiny beginning
+
+Target: public/generated/chapter-01-beginning
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Illustrate the “tiny beginning” chapter as an intimate sunrise garden. A cradle-like curve in a cream paper hill shelters one glowing star; a line of very small footprints begins beside it. Add a seed opening into its first sprout, a soft cloud, and a tiny warm lantern. No people are needed. Leave the right third quiet for editorial copy. Make the scene emotionally tender and abstract, never literal medical or birth imagery.
+
+Output: 4:5 portrait master at 1600 × 2000 with separable foreground elements. No text.
+```
+
+### Prompt E — chapter 2, first steps
+
+Target: public/generated/chapter-02-first-steps
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Illustrate the “first steps” chapter on a playful garden trail. Show a winding path passing a pair of tiny shoes, balanced wooden blocks, a pinwheel, stepping stones, and flowers leaning toward the light. One small fictional child is seen from behind taking a brave step toward the path; keep the figure stylized, distant enough to be non-identifiable, and culturally neutral. Reserve the left third as calm copy space. Convey courage, wobble, and delight without showing danger.
+
+Output: 4:5 portrait master at 1600 × 2000. No text.
+```
+
+### Prompt F — chapter 3, curiosity and friendship
+
+Target: public/generated/chapter-03-discovery
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Illustrate a joyful learning landscape where several paths meet. A small inclusive group of fictional kindergarten friends explores together around oversized books, crayons that become bridges, paper airplanes, magnifying glasses, abstract musical motifs, leaves, and friendly constellations. Faces are stylized and non-identifiable; poses feel collaborative, not staged. Make the composition energetic but organized, with quiet copy space in the upper-left. Avoid classroom clichés and avoid readable writing on books.
+
+Output: 3:2 landscape master at 2400 × 1600. No text.
+```
+
+### Prompt G — chapter 4, graduation gateway
+
+Target: public/generated/chapter-04-graduation
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a radiant graduation threshold in the journey landscape. The winding path reaches an elegant paper-cut arch framed by warm stage light, ribbons, stars, leaves, and a restrained burst of coral, gold, mint, and violet confetti. Several graduation caps lift into the sky like birds, but show no text, badges, or school logos. Tiny fictional graduates approach together from behind. Keep the center of the arch open so live HTML can hold the ceremony title or button. The scene should feel triumphant, refined, and emotionally sincere.
+
+Output: 16:9 landscape master at 2560 × 1440. No text.
+```
+
+### Prompt H — chapter 5, dream horizon
+
+Target: public/generated/chapter-05-dreams
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create an expansive future horizon where the journey ribbon rises into a starry sunrise sky and branches gently toward many possible dreams. Suggest science with a small observatory, care with a welcoming clinic garden, making with a friendly workshop, art with color and stage light, nature with a thriving greenhouse, teaching with an open book-shaped pavilion, exploration with a balloon and distant planets, and community through paths reconnecting. Do not assign careers to specific genders or cultures. Keep all people tiny, fictional, collaborative, and non-identifiable. Leave a broad calm sky area for the final message.
+
+Output: 21:9 panoramic master at 2940 × 1260 plus a separately composed 4:5 mobile variant. No text.
+```
+
+### Prompt I — digital invitation background
+
+Target: public/generated/invitation-card
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Design a luxurious portrait invitation background made from layered story-cream paper. A thin coral-and-gold journey path enters at the bottom, circles a small star seal, passes delicate leaves, a paper airplane, and tiny confetti, then reaches a subtle graduation arch near the top. Keep the central 65% exceptionally quiet, flat, and high-contrast for real HTML invitation text. Use refined edge decoration and upper-left lighting; the card should feel tactile and collectible. No envelope, no people, no simulated writing.
+
+Output: 4:5 portrait master at 2048 × 2560. No text, numbers, logos, or border elements inside the central safe area.
+```
+
+### Prompt J — graduate profile stage background
+
+Target: public/generated/profile-stage
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a square celebratory profile-stage background with a clean central oval opening where a real, consented portrait will be composited by the website. Surround it with a subtle journey ribbon, rounded clouds, leaves, small stars, paper airplanes, and a soft dream portal behind the portrait. Keep the central opening plain story cream with no generated person. Use a balanced frame that works for any child and does not imply a gender or career. Decorative depth should remain around the outer 25%.
+
+Output: square 2048 × 2048 master. No person, no text, no logos. Keep the portrait area clean.
+```
+
+### Prompt K — personalized dream vignette template
+
+Generate one only after the approved dream content is supplied.
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a small dream-world vignette inspired by a child's approved aspiration: {DREAM_TITLE}. Represent the dream through a welcoming environment and symbolic tools: {APPROVED_SYMBOLS}. Do not depict the real child and do not imitate a real person's likeness. If people help explain the scene, use a small inclusive group of fictional, stylized, non-identifiable characters collaborating. Challenge gender, cultural, and ability stereotypes. Blend the journey ribbon into the scene and place one guiding star near the destination. Reserve the lower quarter as calm space for HTML copy.
+
+Output: 3:2 landscape master at 1800 × 1200. No text, uniforms with logos, trademarks, or unsafe professional activity.
+```
+
+### Prompt L — decorative transparent sticker sheet
+
+Target: source sheet to split into optimized raster stickers
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a transparent-background sheet of twenty isolated decorative objects in the approved style: three rounded clouds, four distinct stars, two paper airplanes, three leaf sprigs, a seedling, tiny footprints, a graduation cap, a ribbon loop, three confetti clusters, a pinwheel, and a small dream portal. Every object must be fully visible, separated by generous transparent space, consistently lit, and readable at small size. Keep edges clean and shadows self-contained.
+
+Output: square 2048 × 2048 transparent PNG master. No text or people.
+```
+
+### Prompt M — subtle paper texture
+
+Target: public/generated/paper-texture
+
+```text
+Create a seamless, extremely subtle warm story-cream paper texture for a premium website background. Fine natural fiber variation, nearly flat lighting, no stains, no creases, no objects, no border, no vignette, no obvious repeated motif, and enough calmness that small dark body text remains perfectly readable over it.
+
+Output: seamless square 1024 × 1024 tile. No text. Keep contrast below 3% across the surface.
+```
+
+### Prompt N — QR keepsake frame background
+
+Target: public/generated/qr-keepsake-frame
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a portrait keepsake-card background with refined journey-themed decoration only around the outer border: a winding path, stars, tiny leaves, a paper airplane, and a graduation cap. Leave a perfectly plain square area occupying at least 55% of the card in the center for a real QR code and its required quiet zone. Keep the bottom 15% plain for HTML instructions. No generated code-like patterns, no text, no people, no logo, and no decoration entering the central square.
+
+Output: 4:5 portrait master at 1600 × 2000. The live QR code will be rendered separately.
+```
+
+### Prompt O — social sharing image background
+
+Target: public/generated/og-event
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a wide social-preview background that summarizes the full journey: tiny footprints at lower left, a graceful coral-and-gold path through a discovery garden, a luminous graduation arch, and a dream horizon at upper right. Use only a few elegant motifs and strong depth. Reserve the central-left 55% as low-detail story-cream sky for live composited event title and date. No people are necessary. The image must remain legible as a small preview.
+
+Output: exactly 1200 × 630. No text, logos, or border.
+```
+
+### Prompt P — privacy-safe student placeholder
+
+Target: public/generated/profile-placeholder variants
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a warm, non-identifying graduate portrait placeholder: an empty explorer's cape gently draped over a small chair, a graduation cap, a paper airplane, a glowing star, and the journey ribbon entering a dream portal. Do not include a person, face, silhouette, name, initials, or gender-coded details. Center the composition and keep it optimistic rather than implying missing content.
+
+Output: square 1600 × 1600. No text.
+```
+
+### Optional consented photo treatment prompt
+
+Use only if a guardian-approved image-processing policy explicitly permits sending the supplied photo to the chosen provider. Prefer local/manual editing otherwise.
+
+```text
+Edit the attached, guardian-approved portrait only. Preserve the child's identity, facial features, skin tone, hair texture, expression, clothing, and body exactly; do not beautify, age, reshape, or invent features. Remove only the original background and place the unchanged portrait into the supplied approved “Journey to Tomorrow” profile-stage artwork. Match the scene's upper-left light gently without changing the face. Do not add text, logos, accessories, makeup, uniforms, or career costumes. Return a clean high-resolution composite plus a transparent-background cutout.
+```
+
+### Asset processing requirements
+
+- Use lowercase kebab-case names.
+- Keep source masters outside the public runtime bundle if the host permits.
+- Generate responsive srcset widths appropriate to actual layout.
+- Prefer AVIF, then WebP, with a compatible fallback for critical imagery.
+- Set explicit width and height to prevent layout shift.
+- Use art direction with picture sources for mobile/desktop hero compositions.
+- Lazy-load below-the-fold images; eagerly load only the actual LCP asset.
+- Never use a generated raster for an icon that should be semantic SVG/CSS.
+- Write alt text for meaningful images based on their purpose in context; decorative layers get empty alt.
+
+---
+
+## 15. Accessibility, internationalization, and resilience
+
+### Accessibility baseline
+
+Target WCAG 2.2 AA:
+
+- Semantic landmarks and one logical H1.
+- Skip link and predictable focus order.
+- Visible focus with sufficient contrast.
+- Minimum 44 × 44 CSS px touch targets where practical.
+- Correct labels, descriptions, errors, and status announcements.
+- No content or action dependent on color, hover, sound, motion, or camera.
+- Dialog focus trap/return and escape behavior.
+- Route-change focus management.
+- Reduced-motion and forced-colors testing.
+- Zoom to 200% without loss; reflow at 320 CSS px.
+- Captions/transcripts for any media.
+- Accessible seat list equivalent to the map.
+
+### Internationalization
+
+- Keep copy in locale dictionaries or typed content models.
+- Use Intl for dates, times, lists, and pluralization.
+- Do not concatenate translated fragments.
+- Allow names to wrap naturally.
+- Design for 30–50% text expansion and right-to-left readiness, even if RTL is not in v1.
+- Never put essential language into generated images.
+
+### Resilience
+
+- Cache a minimal public shell and essential event/schedule content.
+- Never cache personalized responses in a shared cache.
+- Provide offline read of previously loaded public logistics.
+- Queue no sensitive mutation silently; show clear reconnect/retry.
+- Camera and QR scanner have manual fallbacks.
+- Map has an external-link and written-address fallback.
+
+---
+
+## 16. Performance and observability
+
+### Performance budgets
+
+- Initial public route JavaScript target: under 180 KB compressed, excluding route-lazy chunks; revise only with measurements.
+- Initial CSS target: under 50 KB compressed.
+- LCP art optimized for the actual viewport; no multi-megabyte source served directly.
+- Camera/face model, QR scanner, admin, and seat-map logic are lazy chunks.
+- Avoid loading all graduate images on any list.
+- Fonts subset/self-hosted with a font-display strategy and fallback metric tuning.
+
+### Measurement
+
+- Lighthouse CI or equivalent budgets on representative routes.
+- Web Vitals collection without personal data or raw URLs/tokens.
+- Error reporting with token/name/form-field redaction.
+- Structured operational logs only on the backend.
+- Analytics event allowlist, for example: public_cta_clicked, rsvp_step_completed, rsvp_submitted, seat_hold_started, seat_confirmed, qr_scan_started. Never include child/household names, token, photo, face count, allergies, or free text.
+
+---
+
+## 17. Testing strategy
+
+### Unit tests
+
+- Event/date/timezone formatting and schedule boundary logic.
+- Zod schemas and normalization.
+- RSVP party-limit validation.
+- Seat state derivation and countdown behavior.
+- ICS serialization and escaping.
+- Token redaction helpers.
+- Consent-field filtering.
+- Reduced-motion utilities.
+
+### Component/integration tests
+
+- Invitation valid/invalid/revoked states.
+- RSVP yes/no/edit flows with server errors and retry.
+- Seat map plus equivalent list interaction.
+- Seat conflict recovery.
+- Graduate profile optional fields.
+- Camera pre-consent, denied, unavailable, success, fallback, and cleanup.
+- Keyboard/focus behavior for envelope, steps, dialogs, and route changes.
+
+### End-to-end tests
+
+1. Public visitor finds logistics and schedule.
+2. Valid invite opens, accepts RSVP, selects seats, receives confirmation.
+3. Declined invite skips seating and can later update when policy allows.
+4. Simulated concurrent users cannot book the same seat.
+5. Expired/revoked token gets safe recovery.
+6. QR token opens only the authorized profile.
+7. Selfie route works with mocked two-face detector and uploads nothing.
+8. Camera denied continues without camera.
+9. Offline visitor sees cached essential event details.
+10. Reduced-motion journey has no blocking transitions.
+
+### Manual matrix
+
+- Current Chrome, Safari, Firefox, and Edge desktop.
+- Current iOS Safari and Android Chrome.
+- At least one mid-range Android device.
+- Keyboard-only and VoiceOver/NVDA smoke test.
+- 320 px viewport, 200% zoom, landscape mobile, dark forced colors if possible.
+- Slow 4G and offline transitions.
+- Printed QR scanning under typical venue light.
+
+### Security/privacy tests
+
+- RLS tests for every data role.
+- Token entropy, expiry, revocation, enumeration resistance, rate limiting, and redaction.
+- Personalized cache-header assertions.
+- Stored-XSS checks for organizer-authored content.
+- Upload MIME/size validation and metadata stripping.
+- Camera network inspection and track cleanup.
+- Dependency/license review, especially scanner and face-detection code.
+
+---
+
+## 18. Execution plan and backlog
+
+Only check an item after its acceptance criteria and relevant tests pass.
+
+### Phase 0 — repository foundation
+
+- [x] Initialize current Vite + React + TypeScript scaffold.
+- [x] Replace generic README with project setup, architecture summary, privacy warning, and links to this document.
+- [x] Install dependencies after validating current compatibility.
+- [x] Add scripts: typecheck, test, test:watch, test:e2e, format or format:check as selected.
+- [ ] Configure formatting, linting, Vitest, Testing Library, Playwright, and axe.
+- [ ] Add .env.example with public placeholders only.
+- [ ] Add CI for install, lint, typecheck, unit tests, build, and selected E2E tests.
+- [ ] Establish source folders, absolute import alias, test utilities, and fixture policy.
+- [x] Add a lightweight decision/development log at the end of this file.
+
+Exit criteria: a clean clone installs deterministically and all empty-baseline quality commands pass.
+
+### Phase 1 — design system and application shell
+
+- [ ] Replace the Vite demo.
+- [ ] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
+- [ ] Build accessible primitives and layout components.
+- [ ] Add router, providers, root error boundary, not-found route, skip link, and focus management.
+- [ ] Implement reduced-motion hooks and motion tokens.
+- [ ] Create typed event content schema and fictional fixtures.
+- [ ] Implement journey header/compass and mobile navigation.
+- [ ] Add metadata, favicon/app icons, manifest as needed, and noindex rules for gated routes.
+- [ ] Add a component playground/story route in development only.
+
+Exit criteria: representative components pass responsive, keyboard, contrast, and reduced-motion review.
+
+### Phase 2 — public event journey
+
+- [ ] Build above-the-fold hero with fast essential details.
+- [ ] Build five journey chapters with responsive art slots and progressive motion.
+- [ ] Build Event Essentials, update banner, schedule preview, venue, contact, privacy, and accessibility sections/routes.
+- [ ] Add ICS/calendar action and external directions.
+- [ ] Add structured Event data for approved public facts.
+- [ ] Add offline cache for essential public content.
+- [ ] Integrate optimized generated assets after approval; maintain attractive placeholders first.
+- [ ] Test without images, without motion, at slow network, and with long translations.
+
+Exit criteria: a public user can understand and navigate the event quickly; performance budget passes.
+
+### Phase 3 — tokenized invitation and RSVP
+
+- [ ] Define backend schema/migrations and RLS tests for event, invitation, guests, and RSVP.
+- [ ] Implement secure token exchange and URL cleanup.
+- [ ] Build invitation envelope with skip/reduced-motion behavior.
+- [ ] Build RSVP step flow, review, validation, idempotent submission, edit behavior, and decline path.
+- [ ] Add expiring local draft without raw token/sensitive free-text leakage.
+- [ ] Build confirmation with calendar, directions, and response summary.
+- [ ] Add invalid/expired/revoked/offline recovery states.
+- [ ] Verify cache, analytics, error-reporting, and log redaction.
+
+Exit criteria: all invitation/RSVP E2E and authorization tests pass.
+
+### Phase 4 — seating
+
+- [ ] Obtain/fixture venue layout and rules.
+- [ ] Implement seat schema, transactional hold/confirm functions, expiry, and RLS.
+- [ ] Build responsive visual map with pan/zoom only if genuinely needed.
+- [ ] Build equivalent accessible list and recommended adjacent-seat choices.
+- [ ] Implement realtime visual refresh plus submit-time authoritative validation.
+- [ ] Build hold countdown, expiry, conflict, retry, and organizer-assistance paths.
+- [ ] Integrate seating into RSVP confirmation/update flow.
+- [ ] Stress test concurrency and touch interaction.
+
+Exit criteria: double booking is impossible in automated concurrency tests; equivalent keyboard/list flow passes.
+
+### Phase 5 — graduate profiles and QR
+
+- [ ] Define consent-aware graduate/profile/asset schema and RLS.
+- [ ] Implement profile token issuance, exchange, revocation, noindex, and private media delivery.
+- [ ] Build graduate story layout with missing-field and placeholder states.
+- [ ] Build dream vignette slot and journey timeline.
+- [ ] Generate standards-compliant QR codes with sufficient quiet zone/error correction and printable test cards.
+- [ ] Build scanner route using native capability plus lazy fallback and manual code entry.
+- [ ] Test printed codes, low light, old devices, invalid/revoked codes, and data leakage.
+
+Exit criteria: only the authorized, consented profile payload and media are retrievable; scanning is robust.
+
+### Phase 6 — optional privacy-safe selfie reveal
+
+- [ ] Confirm the organizer wants the feature and approve plain-language camera copy.
+- [ ] Document selected detector, license, browser support, weight, and local-only behavior.
+- [ ] Build consent screen and permission state machine.
+- [ ] Lazy-load detector after explicit intent.
+- [ ] Implement stable two-face presence count without identity recognition or frame capture.
+- [ ] Build accessible guidance, timeout, cancel, and Continue without camera.
+- [ ] Stop all tracks/resources on every exit path.
+- [ ] Add automated mocked tests and manual network/privacy verification.
+
+Exit criteria: the feature adds delight but never changes authorization, stores nothing, sends no camera-derived data, and never blocks access.
+
+### Phase 7 — art, motion, and premium polish
+
+- [ ] Generate and approve style anchor.
+- [ ] Generate desktop/mobile masters and layered assets using Section 14.
+- [ ] Complete rights/prompt/consent asset register.
+- [ ] Optimize formats, sizes, art direction, focal points, and loading.
+- [ ] Implement chapter motion, invitation opening, RSVP celebration, and profile reveal.
+- [ ] Add premium loading, empty, error, offline, and permission states.
+- [ ] Run reduced-motion, low-power, mid-range device, and memory reviews.
+- [ ] Run visual regression across breakpoints.
+
+Exit criteria: art is cohesive, interactions are purposeful, and performance/accessibility budgets still pass.
+
+### Phase 8 — organizer operations, optional P1
+
+- [ ] Confirm roles/authentication and audit requirements.
+- [ ] Build dashboard summaries with privacy-minimal data.
+- [ ] Build event/schedule editor and publish validation.
+- [ ] Build invitation issuance/revocation and RSVP export.
+- [ ] Build seating exception workflow.
+- [ ] Build graduate consent/publish/revoke workflow.
+- [ ] Protect exports and destructive actions.
+
+Exit criteria: organizer workflows are authorized, auditable, tested, and documented.
+
+### Phase 9 — launch hardening
+
+- [ ] Replace all fixtures with approved production content through a controlled import.
+- [ ] Complete privacy/legal/consent and data-retention review.
+- [ ] Complete content, spelling, time/date/timezone, route, contact, and map verification.
+- [ ] Run full automated suite and manual matrix.
+- [ ] Run RLS/security tests and dependency audit.
+- [ ] Verify backups, rollback, revocation, and incident contacts.
+- [ ] Verify analytics consent/redaction and error-monitoring redaction.
+- [ ] Test real printed QR materials at venue-like distance/light.
+- [ ] Performance-test the production build and hosting headers.
+- [ ] Conduct organizer acceptance test and obtain launch approval.
+
+Exit criteria: Definition of Done below is satisfied and named owners approve launch.
+
+---
+
+## 19. Definition of Done
+
+The product is done only when:
+
+- All P0 features and approved P1 features meet their acceptance criteria.
+- Official event data and consented student content are approved.
+- No placeholder names, dates, images, tokens, URLs, or copy remain.
+- RSVP and seat flows are correct under retries and concurrency.
+- Private routes/data are protected server-side, not just hidden in UI.
+- QR codes are revocable, tested in print, and contain no personal data.
+- The selfie experience performs no identity matching, storage, or upload and has a first-class fallback.
+- WCAG 2.2 AA review has no known critical/serious issue.
+- Reduced-motion, keyboard, screen reader, and 200% zoom flows work.
+- Performance budgets pass or have an approved evidence-based exception.
+- Supported browsers/devices pass the core manual matrix.
+- Lint, typecheck, unit/integration, E2E, and production build pass in CI.
+- Security headers, cache policy, RLS, token redaction, rate limiting, and error redaction are verified.
+- Generated and supplied assets have recorded rights/consent and optimized derivatives.
+- Privacy notice, retention, support, recovery, backup, and rollback are documented.
+- Organizer has completed acceptance testing.
+
+---
+
+## 20. Required production content checklist
+
+- [ ] Official school name and approved logo files.
+- [ ] Event title, class/year, date, times, timezone, venue, map, and contact.
+- [ ] Dress, arrival, parking, accessibility, and emergency/update wording.
+- [ ] Full approved rundown.
+- [ ] RSVP deadline, party rules, meal/allergy/accessibility questions.
+- [ ] Venue seating layout, labels, blocked/reserved/accessibility seats, and party rules.
+- [ ] Invitation household import with owner and delivery method.
+- [ ] Graduate records with guardian consent scope and approved content.
+- [ ] Portraits, alt text, rights, focal points, and fallback decisions.
+- [ ] Dream descriptions and symbols for generated vignette prompts.
+- [ ] Primary locale, translations, pronunciation, and date/name conventions.
+- [ ] Privacy notice, terms if needed, retention, analytics, and camera wording.
+- [ ] Help contact and lost/revoked-link recovery process.
+- [ ] Hosting/backend accounts, domains, email sender if used, and operational owners.
+
+---
+
+## 21. Suggested environment contract
+
+Create .env.example without real values:
+
+```text
+VITE_APP_ORIGIN=
+VITE_DEFAULT_EVENT_SLUG=
+VITE_SUPABASE_URL=
+VITE_SUPABASE_ANON_KEY=
+VITE_ERROR_REPORTING_DSN=
+VITE_ANALYTICS_MODE=off
+```
+
+Server-only secrets must never use the VITE_ prefix and must live in the backend provider's secret store:
+
+- token pepper/signing secret;
+- service-role database key;
+- email provider credentials;
+- admin invitation secret;
+- scheduled-job credentials.
+
+Validate required client variables at startup and show a clear development error. Do not print secret-like values.
+
+---
+
+## 22. Decision log
+
+Append decisions; do not rewrite history. Use date, decision, reason, owner, and consequences.
+
+| Date       | Decision                                                                                       | Reason                                                                                                                      | Consequence                                                                                                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                 | Requested stack and empty repository                                                                                        | Phase 0 starts from official scaffold                                                                                                                                      |
+| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                           | Protect minors and avoid biometric identity processing                                                                      | Selfie cannot unlock otherwise unauthorized data                                                                                                                           |
+| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                   | RSVP and seating require authoritative persistent transactions                                                              | Provider can change without coupling UI                                                                                                                                    |
+| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                          | Enables another AI agent to execute without fragmented context                                                              | Keep supporting docs short and link here                                                                                                                                   |
+| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                     | The implementation agent should continue autonomously without losing quality or falsifying progress                         | It stops only at verified completion or genuine documented external blockers                                                                                               |
+| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass |
+
+---
+
+## 23. Development log and handoff template
+
+Append a short entry after each meaningful work session:
+
+```text
+Date:
+Agent:
+Phase/task:
+
+Completed:
+-
+
+Files/areas changed:
+-
+
+Verification:
+- command — result
+
+Decisions/assumptions:
+-
+
+Open risks/blockers:
+-
+
+Next recommended task:
+-
+```
+
+The next agent should inspect the worktree, read AGENTS.md and this complete document, review the latest log entry, and continue with the earliest unblocked checkbox. It should not regenerate the plan or start from scratch.
+
+### 2026-08-09 — Claude autonomous workflow
+
+Completed:
+
+- Added a canonical one-checkbox-at-a-time autonomous execution loop to AGENTS.md.
+- Added CLAUDE.md so Claude discovers the repository workflow directly.
+- Defined verification, retry, blocker, phase-exit, continuation, final-audit, and scope-boundary behavior.
+
+Files/areas changed:
+
+- AGENTS.md
+- CLAUDE.md
+- development-task.md
+
+Verification:
+
+- Documentation references and loop structure reviewed.
+- npm run lint — passed.
+- npm run build — passed.
+
+Decisions/assumptions:
+
+- “All tasks” means every executable Section 18 item, including optional P1 work when requested, without bypassing external consent or production approval gates.
+- Production content and approval checklists may remain genuine blockers; Claude must continue all independent implementation first.
+
+Open risks/blockers:
+
+- Production event details, student consent/content, seating layout, external accounts, and launch approvals remain organizer-supplied inputs.
+
+Next recommended task:
+
+- Phase 0: add the typecheck, unit-test, watch-test, E2E, and formatting scripts.
+
+### 2026-08-09 — Generated-art asset pass
+
+Completed:
+
+- Generated the approved-style anchor and the non-personal asset set from Section 14 prompts A–J and L–P.
+- Created a local chroma-key sticker-sheet cleanup with transparent RGBA output.
+- Kept generated artwork free of real-child likenesses, logos, event copy, QR codes, and personal data.
+
+Files/areas changed:
+
+- `public/generated/` PNG masters and utility artwork.
+- `asset-register.md`.
+- `development-task.md` decision log and this handoff entry.
+
+Verification:
+
+- Built-in image-generation outputs visually inspected in the tool.
+- `file public/generated/*.png` — all masters are valid PNGs; sticker sheet is RGBA.
+- Pillow derivative pass — 16 WebP and 16 AVIF files generated; sticker WebP/AVIF both retain RGBA with transparent corners.
+- Transparent sticker validation — `public/generated/sticker-sheet.png` has `mode=RGBA`, `corner_alpha=0`, and 1254 × 1254 dimensions.
+
+Decisions/assumptions:
+
+- Generated fictional scene art is treated as pending organizer approval; no real-child or consented-photo asset was sent to an image provider.
+- Prompt K remains intentionally ungenerated until an approved graduate aspiration and symbols are supplied.
+- The built-in image tool was used; its returned dimensions are recorded in the asset register.
+
+Open risks/blockers:
+
+- Organizer review is still required before production use.
+- Exact requested master dimensions were not available from the built-in tool; responsive derivatives are generated from the returned dimensions.
+- Production portraits, dream vignettes, logos, and event-specific copy remain organizer-supplied.
+
+Next recommended task:
+
+- Obtain organizer approval for the style anchor, then wire the approved assets into the Phase 2 public journey.
+
+### 2026-08-09 — Phase 0: add quality-gate scripts
+
+Completed:
+
+- Added `typecheck`, `test`, `test:watch`, `test:e2e`, `format`, and `format:check` scripts to `package.json`.
+- Installed `vitest`, `@playwright/test`, `prettier`, `jsdom`, and Testing Library packages as dev dependencies.
+- Added `.prettierignore` and extended `.gitignore` with test/coverage artifacts.
+- Ran Prettier write to bring the baseline into a clean formatting state.
+
+Files/areas changed:
+
+- `package.json`
+- `package-lock.json`
+- `.prettierignore`
+- `.gitignore`
+
+Verification:
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run build` — passed.
+- `npm run format:check` — "All matched files use Prettier code style!".
+- `npm test` and `npm run test:e2e` — correctly invoke vitest 4.1.10 and Playwright 1.62.1; report no test files until Vitest/Playwright config and tests land in the next checkbox.
+
+Decisions/assumptions:
+
+- Scripts target the tooling the master task specifies (Vitest, Testing Library, Playwright, Prettier, oxlint).
+- `format` uses Prettier; lint stays on the already-configured oxlint.
+
+Open risks/blockers:
+
+- `npm test` / `npm run test:e2e` are not green until the next checkbox configures the runners and adds the first tests.
+
+Next recommended task:
+
+- Configure formatting, linting, Vitest, Testing Library, Playwright, and axe (adds configs, setup file, and first tests).
