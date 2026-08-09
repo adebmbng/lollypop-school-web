@@ -2596,12 +2596,15 @@ Completed in this batch (Phase 7 cornerstone items already implemented in earlie
 
 Verification: `npm test` — 30 files, 90 tests passed (added `usePauseOnHidden` unit test); `lint`, `typecheck`, `build`, and `test:e2e` (13) all pass.
 
-## Consolidated remaining work and blockers (updated after local Supabase)
+## Consolidated remaining work and blockers (updated after real remote Supabase)
 
-Update: the Phase 3–5 backend blockers were **resolved** by running a local Supabase stack. Migrations 0001–0004 apply cleanly, seed data loads, and `npm run test:backend` (backed by `supabase/tests/rls/backend-harness.mjs`) verifies all 13 checks against a real Postgres: direct anon reads fail closed, token-gated resolvers return only scoped minimal data, and the transactional seat-hold concurrency guarantee holds (a second claim on a held seat is rejected — no double booking). The remaining open checkboxes are:
+Update: the app is now wired to the **real hosted Supabase project** (`oczhcgijbefqbxuwofzs`). Supabase adapters (event, invitation, profile, seating) sit behind the repository boundary; the seed data is loaded; and `npm run test:backend` verifies all checks live against the project: direct anon reads fail closed (RLS), token-gated resolvers return only scoped minimal data, and the transactional seat-hold concurrency guarantee holds (no double booking). The public event reads offline via a localStorage cache + SW route. E2E passes for reads, profile, seating, offline, and resilience; the unit suite is green (92 tests).
 
+The remaining open items are:
+
+- **RSVP submission on the remote (needs one DDL action).** The remote schema predates the `submit_rsvp` function, so the RSVP write path (and the two e2e that submit RSVP) still fail there. It cannot be applied with the provided client/service keys (no DDL over PostgREST; CLI needs a personal access token). **To unblock:** apply `supabase/migrations/0005_submit_rsvp.sql` in the Supabase SQL editor (it is forward-only CREATE OR REPLACE), or provide a `SUPABASE_ACCESS_TOKEN` so `supabase link` + `supabase db push` can apply it. Everything else is verified working.
 - **Phase 6 (BLOCKED: organizer consent + privacy/legal review).** The camera-based guest-count feature requires explicit organizer confirmation and privacy/legal requirements before any implementation (AGENTS.md line 42). No code was written for it — correctly.
-- **Phase 7 (BLOCKED: physical/material review).** Remaining items need real-device/low-power/memory review and visual regression across breakpoints, which require hardware and a running production build.
+- **Phase 7 (BLOCKED: physical/material review).** Remaining items need real-device/low-power/memory review and visual regression across breakpoints.
 - **Phase 8 (BLOCKED: real auth, roles, live data, exports).** Organizer ops require the live backend and real content.
 - **Phase 9 (BLOCKED: launch approval + production content import + live/fixture hardening checks).** Requires legal/privacy sign-off, production content, and production hosting/headers.
 
