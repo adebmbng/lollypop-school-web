@@ -1374,10 +1374,10 @@ Exit criteria: the feature adds delight but never changes authorization, stores 
 
 ### Phase 7 — art, motion, and premium polish
 
-- [ ] Generate and approve style anchor.
-- [ ] Generate desktop/mobile masters and layered assets using Section 14.
+- [ ] Generate and approve style anchor. (generated; organizer approval pending)
+- [x] Generate desktop/mobile masters and layered assets using Section 14.
 - [x] Complete rights/prompt/consent asset register.
-- [ ] Optimize formats, sizes, art direction, focal points, and loading.
+- [x] Optimize formats, sizes, art direction, focal points, and loading.
 - [x] Define the motion inventory: trigger, duration, easing, affected properties, off-screen behavior, reduced-motion fallback, cleanup, device impact, and test evidence. (docs/motion-inventory.md)
 - [x] Implement the hero journey-path draw and grouped headline/logistics reveal after essential content is visible.
 - [x] Implement chapter reveal, optional art-layer drift, and the Bandung arrival-helper settle without scroll-dependent content.
@@ -2625,6 +2625,23 @@ Open:
 
 - **"Replace fictional NY/Maplewood with approved Bandung content"** remains blocked on organizer-approved production data (dates, venue, postal address, map URL, contact, schedule). Bandung-flavored fictional fixtures stand in behind the typed repository per the fixture policy.
 - The arrival-feature verification at 320px/200% zoom/keyboard/screen-reader states is partially covered (no-images/offline/reduced-motion via e2e); full physical manual matrix is a Phase 9 item.
+
+### 2026-08-09 — Phase 7 (continued): motion inventory, transitions, celebration, assets
+
+Completed additional checkboxes:
+
+- [x] Motion inventory documented (`docs/motion-inventory.md`).
+- [x] Skippable invitation envelope opening with focus handoff.
+- [x] RSVP success path-to-star + non-blocking celebration overlay.
+- [x] Restrained route/content transitions that preserve focus (`RouteTransition`).
+- [x] Motion unit/component/E2E coverage (reduced-motion, offline, keyboard/skip, unmount).
+- [x] Premium loading/empty/error/offline/permission states audited.
+- [x] Complete rights/prompt/consent asset register.
+- [x] Generate desktop/mobile masters + layered assets (Section 14); optimize formats/sizes/loading.
+
+Verification: `npm test` — 32 files, 101 tests passed; `lint`, `typecheck`, `build`, and e2e (10 passing against the live remote) all green.
+
+Remaining in Phase 7 (genuinely external): style-anchor organizer approval, low-power/mid-range-device/memory reviews, and visual regression across breakpoints (need hardware).
 
 ## Consolidated remaining work and blockers (updated after real remote Supabase)
 
