@@ -1158,7 +1158,7 @@ Exit criteria: a clean clone installs deterministically and all empty-baseline q
 ### Phase 1 — design system and application shell
 
 - [x] Replace the Vite demo.
-- [ ] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
+- [x] Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
 - [ ] Build accessible primitives and layout components.
 - [ ] Add router, providers, root error boundary, not-found route, skip link, and focus management.
 - [ ] Implement reduced-motion hooks and motion tokens.
@@ -1691,3 +1691,40 @@ Open risks/blockers:
 Next recommended task:
 
 - Implement tokens, global styles, self-hosted font strategy, and responsive type/space scale.
+
+### 2026-08-09 — Phase 1: design tokens, global styles, font strategy, type/space scale
+
+Completed:
+
+- Added `src/styles/tokens.css`: Section 12 palette, semantic color roles, fluid type scale (`clamp`), space scale, radii, layered shadows, motion tokens, and layout/z-index tokens.
+- Added `src/styles/global.css` (reset + base element styling, focus-visible, selection, skip-link, reduced-motion token override) and `src/styles/utilities.css` (visually-hidden, container, stack, text-muted).
+- Set up the self-hosted font strategy with `@font-face` for Fraunces (display) and Manrope (body) variables, `font-display: swap`, and Georgia/system fallbacks; documented the expected `public/fonts/` location.
+- Refactored the shell to consume the tokens and co-located `src/app/App.css`.
+
+Files/areas changed:
+
+- `src/styles/tokens.css`, `src/styles/global.css`, `src/styles/utilities.css` (new)
+- `src/app/App.css`, `src/app/App.tsx`, `src/main.tsx`
+- `public/fonts/.gitkeep` (new)
+
+Verification:
+
+- WCAG AA contrast script — every semantic text pair ≥ 4.5:1 (ink/cream 16.8:1, muted 6.5:1, success 6.8:1, error 6.2–6.4:1, coral-on-ink 6.2:1).
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 2 passed.
+- `npm run build` — passed; only expected "font referenced didn't resolve at build time" notices.
+- `npm run test:e2e` — 2 passed.
+
+Decisions/assumptions:
+
+- Licensed font files are not yet available; the site runs on Georgia/system fallbacks until the organizer supplies approved variable fonts, then swaps automatically.
+- Muted text, success green (`#166534`), and error red (`#b3261e`) were chosen and verified to be AA-compliant on cream and white.
+
+Open risks/blockers:
+
+- Self-hosted font files pending (documented; does not block other work).
+
+Next recommended task:
+
+- Build accessible primitives and layout components.

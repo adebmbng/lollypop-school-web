@@ -1,0 +1,35 @@
+/* Small, reusable utilities. Only include what the app actually uses. */
+
+/* Hide visually but keep for screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
+/* Content width with consistent page gutters. */
+.container {
+  width: min(100% - 2 * var(--space-5), var(--content-max));
+  margin-inline: auto;
+}
+
+/* Vertical rhythm between direct children. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stack--lg {
+  gap: var(--space-7);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}

@@ -1,4 +1,4 @@
-import '@/styles/global.css';
+import './App.css';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -12,9 +12,9 @@ function App() {
         <p className="eyebrow">Lollypop School · Kindergarten Graduation</p>
         <h1>The Journey to Tomorrow</h1>
       </header>
-      <main id="main">
-        <p className="lead">Every big dream begins with one tiny step.</p>
-        <p className="muted">The event experience is being prepared.</p>
+      <main id="main" className="app-main">
+        <p className="app-lead">Every big dream begins with one tiny step.</p>
+        <p className="app-muted">The event experience is being prepared.</p>
       </main>
       <footer className="site-footer">
         <p>© {CURRENT_YEAR} Lollypop School · Fictional fixture content</p>
