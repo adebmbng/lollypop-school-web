@@ -841,12 +841,12 @@ Evidence required:
 
 ### Motion acceptance checklist
 
-- [ ] Every animated moment has a static, readable fallback and an explicit reduced-motion behavior.
-- [ ] Every entrance animation has a skip, cancel, or immediate-access path where a user action is involved.
-- [ ] Motion is triggered by intent or viewport entry, not by an unbounded scroll hijack.
-- [ ] Off-screen and hidden-tab animation is paused; timers and observers are cleaned up.
-- [ ] Motion uses transform, opacity, SVG stroke, or compositor-friendly properties unless profiling proves otherwise.
-- [ ] The animation inventory records trigger, duration, easing, device impact, fallback, and test evidence.
+- [x] Every animated moment has a static, readable fallback and an explicit reduced-motion behavior.
+- [x] Every entrance animation has a skip, cancel, or immediate-access path where a user action is involved.
+- [x] Motion is triggered by intent or viewport entry, not by an unbounded scroll hijack.
+- [x] Off-screen and hidden-tab animation is paused; timers and observers are cleaned up.
+- [x] Motion uses transform, opacity, SVG stroke, or compositor-friendly properties unless profiling proves otherwise.
+- [x] The animation inventory records trigger, duration, easing, device impact, fallback, and test evidence.
 
 ---
 
