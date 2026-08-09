@@ -19,16 +19,16 @@ use, dimensions, and the component that consumes it.
 | `paper-texture`            | Whole-page grain/paper overlay          | 1254×1254        | global.css (texture)  |
 | `style-anchor`             | Design reference anchor                 | 1254×1254        | design only           |
 
-## Later phases (reserved)
+## Later phases / generated pending consuming feature
 
 | Asset prefix          | Planned context                   | Status         |
 | --------------------- | --------------------------------- | -------------- |
-| `profile-stage`       | Graduate profile stage background | Phase 4        |
-| `profile-placeholder` | Graduate profile art placeholder  | Phase 4        |
-| `invitation-card`     | Invitation visual                 | Phase 5        |
-| `qr-keepsake-frame`   | Keepsake QR frame                 | Phase 5        |
-| `sticker-sheet`       | Sticker sheet visual              | Phase 5        |
-| `og-event`            | Social share image (1200×630)     | Phase 2 OG tag |
+| `profile-stage`       | Graduate profile stage background | Generated; Phase 5 consumer pending |
+| `profile-placeholder` | Graduate profile art placeholder  | Generated; Phase 5 consumer pending |
+| `invitation-card`     | Invitation visual                 | Generated; Phase 3 consumer pending |
+| `qr-keepsake-frame`   | Keepsake QR frame                 | Generated; Phase 5 consumer pending |
+| `sticker-sheet`       | Sticker sheet visual              | Generated; Phase 5 consumer pending |
+| `og-event`            | Social share image (1200×630)     | Generated; public metadata consumer |
 
 ## Conventions
 

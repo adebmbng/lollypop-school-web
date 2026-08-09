@@ -1,0 +1,105 @@
+.page {
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-8);
+}
+
+.envelopeWrap {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+  text-align: center;
+}
+
+.envelope {
+  position: relative;
+  width: min(22rem, 100%);
+  aspect-ratio: 3 / 2;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--color-open-sky), var(--color-story-cream));
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.seal {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--color-accent-text);
+  border: 2px solid var(--color-accent-text);
+  border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4);
+}
+
+.envelopeActions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  max-width: 42rem;
+  width: 100%;
+  padding: var(--space-7);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.card h1 {
+  font-size: var(--text-2xl);
+  margin-block: var(--space-3);
+}
+
+.card h1 em {
+  color: var(--color-accent-text);
+  font-style: normal;
+}
+
+.deck {
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-5);
+}
+
+.essentials {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  border-block: 1px solid var(--color-border);
+  padding-block: var(--space-4);
+}
+
+.essentials div {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.essentials dt {
+  min-width: 4.5rem;
+  font-weight: 800;
+}
+
+.essentials dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.rsvpBlock {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.deadline {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.privacy {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

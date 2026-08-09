@@ -1,0 +1,148 @@
+.page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}
+
+.header {
+  margin-block-end: var(--space-6);
+}
+
+.header h1 {
+  font-size: var(--text-3xl);
+  margin-block: var(--space-2);
+}
+
+.progress {
+  display: flex;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.progress li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.progress li span {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+}
+
+.progress .active {
+  color: var(--color-text);
+  font-weight: 800;
+}
+
+.progress .done span,
+.progress .active span {
+  background: var(--color-star-gold);
+  border-color: var(--color-star-gold);
+  color: var(--color-ink-night);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fieldset legend {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  margin-block-end: var(--space-2);
+}
+
+.choiceRow {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.choice,
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.choice {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field span {
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font: inherit;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.error {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.note {
+  color: var(--color-text-muted);
+}
+
+.review {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.review div {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.review dt {
+  min-width: 7rem;
+  font-weight: 800;
+}
+
+.review dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}

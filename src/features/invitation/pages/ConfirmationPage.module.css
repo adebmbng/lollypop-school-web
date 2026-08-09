@@ -1,0 +1,25 @@
+.page {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding-block: var(--space-7);
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.deck {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}

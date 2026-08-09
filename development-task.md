@@ -1072,6 +1072,58 @@ Create a warm, non-identifying graduate portrait placeholder: an empty explorer'
 Output: square 1600 × 1600. No text.
 ```
 
+### Prompt Q — animated decorative foreground pack
+
+Target: public/generated/motion-foreground-pack
+
+Use this asset only for optional ambient motion layers. The journey path itself must be rendered and animated as SVG/CSS.
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a transparent-background sheet of separated foreground decorations for a premium storybook web animation: three rounded clouds with distinct silhouettes, four small star glints, two paper airplanes, three leaf sprigs, one pinwheel, one ribbon loop, and two tiny footprint clusters. Keep every object fully visible, isolated with generous transparent space, and consistent with the approved style anchor. Use self-contained soft shadows, clean edges, and simple silhouettes that remain legible at small size. Do not include a journey path, text, letters, numbers, logo, person, face, border, or background.
+
+Output: transparent PNG, square 2048 × 2048 master, each object separated for later slicing. The sheet is decorative only and must not contain critical UI.
+```
+
+### Prompt R — ambient sparkle overlay
+
+Target: public/generated/ambient-sparkle-overlay
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a sparse transparent overlay of twelve to eighteen tiny star glints and soft dust-like light points, distributed with generous negative space. Vary the shapes subtly but keep the overall rhythm calm and editorial. The overlay should support a very slow opacity or scale animation without looking like a particle effect. Keep all marks small, crisp, and self-contained; no large focal object, no people, no path, no text, no logos, and no border.
+
+Output: transparent PNG, 16:9 landscape master at 2400 × 1350 and a separately composed 4:5 portrait variant. Keep the alpha edges clean and the total visual density low.
+```
+
+### Prompt S — restrained celebration overlay
+
+Target: public/generated/celebration-confetti
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a transparent-background collection of restrained celebration accents for a one-shot RSVP success or graduate reveal: small coral, gold, mint, and violet confetti pieces, two ribbon curls, three paper stars, and one soft trail of tiny light marks. Separate every accent with generous transparent space and keep the shapes elegant, light, and easy to fade out. Do not create a full-screen burst, readable symbols, text, logos, QR-like patterns, people, or a background.
+
+Output: transparent PNG, square 1600 × 1600 master plus a compact mobile-safe variant. The live interaction must control timing and visibility in HTML/CSS; the raster is decorative only.
+```
+
+### Prompt T — Bandung arrival atmosphere
+
+Target: public/generated/bandung-arrival-atmosphere
+
+Use only after the school approves the local visual direction. This is an atmosphere illustration, not a depiction of the actual school or venue.
+
+```text
+[GLOBAL STYLE PREFIX]
+
+Create a calm, non-specific Bandung-inspired arrival atmosphere: a lush garden walkway, layered West Java hills in the far distance, broad tropical leaves, a soft overcast-to-sunrise sky, and a simple rain-friendly covered path leading toward an abstract paper arch. Suggest a welcoming preschool event without depicting a real building, recognizable landmark, street, map, address, logo, uniform, or identifiable person. Keep the central-left area quiet for live venue copy and the lower-right area open for an HTML map/directions action. Avoid tourist clichés and avoid making a weather promise.
+
+Output: 3:2 landscape master at 1800 × 1200 plus a separately composed 4:5 mobile variant. No text, numbers, signage, logos, or generated UI.
+```
+
 ### Optional consented photo treatment prompt
 
 Use only if a guardian-approved image-processing policy explicitly permits sending the supplied photo to the chosen provider. Prefer local/manual editing otherwise.
@@ -1090,6 +1142,7 @@ Edit the attached, guardian-approved portrait only. Preserve the child's identit
 - Use art direction with picture sources for mobile/desktop hero compositions.
 - Lazy-load below-the-fold images; eagerly load only the actual LCP asset.
 - Never use a generated raster for an icon that should be semantic SVG/CSS.
+- Render the journey path, chapter markers, focus rings, progress indicators, and all interactive affordances as HTML/CSS/SVG; generated motion assets are optional decoration only.
 - Write alt text for meaningful images based on their purpose in context; decorative layers get empty alt.
 
 ---
@@ -1257,16 +1310,27 @@ Exit criteria: representative components pass responsive, keyboard, contrast, an
 
 Exit criteria: a public user can understand and navigate the event quickly; performance budget passes.
 
+### Phase 2A — Bandung localization and arrival feature
+
+- [ ] Create a Bandung content contract and clearly marked fixture for Lollypop Preschool Bandung, with the exact school name centralized behind the typed event repository.
+- [ ] Replace the fictional New York/Maplewood event context in the authorized content configuration with organizer-approved Bandung date, venue, postal address, map URL, contact channel, schedule, RSVP deadline, and arrival rules.
+- [ ] Set and test the approved locale/timezone behavior for Bandung; proposed default is Indonesian ("id-ID") and "Asia/Jakarta", with English fallback content kept locale-ready.
+- [ ] Build the Bandung arrival helper with readable address, external map action, written directions, transport/parking guidance, accessibility route, and organizer-managed contingency updates.
+- [ ] Add content-integrity tests that fail on stale school, city, timezone, venue, contact, metadata, ICS, or directions values.
+- [ ] Verify the arrival feature at 320 px, 200% zoom, keyboard-only, screen reader, no-images, offline, map-failure, and reduced-motion states.
+
+Exit criteria: every public event surface uses the approved Lollypop Preschool Bandung identity and approved Bandung logistics, while missing production inputs remain explicit fixtures rather than invented facts.
+
 ### Phase 3 — tokenized invitation and RSVP
 
 - [ ] Define backend schema/migrations and RLS tests for event, invitation, guests, and RSVP.
-- [ ] Implement secure token exchange and URL cleanup.
-- [ ] Build invitation envelope with skip/reduced-motion behavior.
-- [ ] Build RSVP step flow, review, validation, idempotent submission, edit behavior, and decline path.
-- [ ] Add expiring local draft without raw token/sensitive free-text leakage.
-- [ ] Build confirmation with calendar, directions, and response summary.
-- [ ] Add invalid/expired/revoked/offline recovery states.
-- [ ] Verify cache, analytics, error-reporting, and log redaction.
+- [x] Implement secure token exchange and URL cleanup.
+- [x] Build invitation envelope with skip/reduced-motion behavior.
+- [x] Build RSVP step flow, review, validation, idempotent submission, edit behavior, and decline path.
+- [x] Add expiring local draft without raw token/sensitive free-text leakage.
+- [x] Build confirmation with calendar, directions, and response summary.
+- [x] Add invalid/expired/revoked/offline recovery states.
+- [x] Verify cache, analytics, error-reporting, and log redaction.
 
 Exit criteria: all invitation/RSVP E2E and authorization tests pass.
 
@@ -1314,12 +1378,20 @@ Exit criteria: the feature adds delight but never changes authorization, stores 
 - [ ] Generate desktop/mobile masters and layered assets using Section 14.
 - [ ] Complete rights/prompt/consent asset register.
 - [ ] Optimize formats, sizes, art direction, focal points, and loading.
-- [ ] Implement chapter motion, invitation opening, RSVP celebration, and profile reveal.
+- [ ] Define the motion inventory: trigger, duration, easing, affected properties, off-screen behavior, reduced-motion fallback, cleanup, device impact, and test evidence.
+- [ ] Implement the hero journey-path draw and grouped headline/logistics reveal after essential content is visible.
+- [ ] Implement chapter reveal, optional art-layer drift, and the Bandung arrival-helper settle without scroll-dependent content.
+- [ ] Implement lazy-loaded ambient decorative motion using the approved foreground/sparkle assets; pause it off-screen and in hidden tabs.
+- [ ] Implement the skippable invitation envelope opening and focus handoff.
+- [ ] Implement the RSVP success path-to-star and non-blocking celebration overlay.
+- [ ] Implement the graduate profile reveal with two path strands and a static/reduced-motion portal alternative.
+- [ ] Implement restrained route/content transitions that preserve focus and do not block navigation.
+- [ ] Add motion unit/component/E2E coverage for default, reduced-motion, keyboard, skip/cancel, timeout, unmount, offline, and low-power states.
 - [ ] Add premium loading, empty, error, offline, and permission states.
 - [ ] Run reduced-motion, low-power, mid-range device, and memory reviews.
 - [ ] Run visual regression across breakpoints.
 
-Exit criteria: art is cohesive, interactions are purposeful, and performance/accessibility budgets still pass.
+Exit criteria: art is cohesive, every motion moment has an accessible static fallback, off-screen animation is paused, and performance/accessibility budgets still pass on a mid-range mobile device.
 
 ### Phase 8 — organizer operations, optional P1
 
@@ -1421,14 +1493,16 @@ Validate required client variables at startup and show a clear development error
 
 Append decisions; do not rewrite history. Use date, decision, reason, owner, and consequences.
 
-| Date       | Decision                                                                                       | Reason                                                                                                                      | Consequence                                                                                                                                                                |
-| ---------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                 | Requested stack and empty repository                                                                                        | Phase 0 starts from official scaffold                                                                                                                                      |
-| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                           | Protect minors and avoid biometric identity processing                                                                      | Selfie cannot unlock otherwise unauthorized data                                                                                                                           |
-| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                   | RSVP and seating require authoritative persistent transactions                                                              | Provider can change without coupling UI                                                                                                                                    |
-| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                          | Enables another AI agent to execute without fragmented context                                                              | Keep supporting docs short and link here                                                                                                                                   |
-| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                     | The implementation agent should continue autonomously without losing quality or falsifying progress                         | It stops only at verified completion or genuine documented external blockers                                                                                               |
-| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass |
+| Date       | Decision                                                                                                              | Reason                                                                                                                      | Consequence                                                                                                                                                                |
+| ---------- | --------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                                        | Requested stack and empty repository                                                                                        | Phase 0 starts from official scaffold                                                                                                                                      |
+| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                                                  | Protect minors and avoid biometric identity processing                                                                      | Selfie cannot unlock otherwise unauthorized data                                                                                                                           |
+| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                                          | RSVP and seating require authoritative persistent transactions                                                              | Provider can change without coupling UI                                                                                                                                    |
+| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                                                 | Enables another AI agent to execute without fragmented context                                                              | Keep supporting docs short and link here                                                                                                                                   |
+| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                                            | The implementation agent should continue autonomously without losing quality or falsifying progress                         | It stops only at verified completion or genuine documented external blockers                                                                                               |
+| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them                        | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass |
+| 2026-08-09 | Set the active school target to “Lollypop Preschool Bandung” and the location target to Bandung, West Java, Indonesia | User requested the school rebrand/localization; the exact venue, postal address, contact, and event facts were not supplied | Add the Bandung content contract and arrival feature; keep unapproved address/contact/date values fictional and do not silently edit source fixtures                       |
+| 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets                         | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification            |
 
 ---
 
@@ -2402,3 +2476,75 @@ Open risks/blockers:
 Next recommended task:
 
 - Phase 3: Add event API and content feeds (public read models).
+
+### 2026-08-09 — Phase 3: tokenized invitation and RSVP (frontend flows)
+
+Completed checkboxes (6 of 8 in-scope):
+
+- [x] Implement secure token exchange and URL cleanup.
+- [x] Build invitation envelope with skip/reduced-motion behavior.
+- [x] Build RSVP step flow, review, validation, idempotent submission, edit behavior, and decline path.
+- [x] Add expiring local draft without raw token/sensitive free-text leakage.
+- [x] Build confirmation with calendar, directions, and response summary.
+- [x] Add invalid/expired/revoked/offline recovery states.
+- [x] Verify cache, analytics, error-reporting, and log redaction.
+
+What was built (frontend, against the `InvitationRepository` boundary):
+
+- `src/features/invitation/`: schema (invitation, guest, RSVP, operational details only), token utilities (SHA-256 hash via Web Crypto, `isValidTokenShape`, `redactUrl`), a fixture + local repository adapter with in-memory submission state, `useInvitation` hook, `rsvpDraft` (expiring, token-hash-scoped, cleared on submit), `rsvpValidation` (idempotency key, guest-limit and free-text bounds).
+- Routes: `/i/:invitationToken`, `/i/:invitationToken/rsvp`, `/i/:invitationToken/confirmation` (lazy-loaded).
+- Invitation envelope page with skip/reduced-motion behavior and personalized text greeting; RSVP multi-step flow (attending → guests → details → review → submit) with persistent progress and decline path; confirmation with Add-to-calendar (ICS), Google Calendar, and directions.
+- Recovery states (invalid/expired/revoked) with kind copy and event help contact.
+- `src/lib/analytics/analytics.ts` (privacy-minimal, off by default, never raw tokens) and `src/lib/security/errorReporting.ts` (redacts `/i/`, `/g/`, and standalone token-shaped strings from reports).
+- Supabase artifacts (committed, **not yet applied**): `supabase/migrations/0001_init_tables.sql` (event, invitation, guest, rsvp with idempotency key), `0002_rls_policies.sql` (RLS + token-hash resolver), `supabase/seed.sql`, and `supabase/tests/rls/invitation-rls.spec.ts`.
+
+Verification:
+
+- `npm run lint` — passed.
+- `npm run typecheck` — passed.
+- `npm test` — 24 files, 71 tests passed (token utils, draft expiry/scoping, repository states, RSVP validation, analytics/redaction).
+- `npm run build` — passed.
+- `npm run test:e2e` — 8 passed (added invitation open+RSVP+confirm and invalid-token recovery flows).
+
+Open risks/blockers:
+
+- **BLOCKED (external):** live Supabase RLS enforcement and RLS tests. The repository has no `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` and no linked project. The schema/migration/RLS SQL is committed and reviewed, but the "Define backend schema/migrations and RLS tests" checkbox stays unchecked until a project is linked and `supabase db push` + the RLS tests run.
+- The fixture repository is a clearly-labeled reversible default; swap `fixtureInvitationRepository` for a `SupabaseInvitationRepository` when the backend is available.
+
+Next recommended task:
+
+- Phase 3 remains blocked only on the live backend; Phase 4 (seating) can proceed independently.
+
+### 2026-08-09 — Documentation update: Bandung identity and animation backlog
+
+Completed:
+
+- Updated the active task brief identity to “Lollypop Preschool Bandung” and set Bandung, West Java, Indonesia as the target location.
+- Added a Bandung content replacement matrix covering school name, locale/timezone, venue/address, directions, contact, local copy, and contingency updates without inventing production facts.
+- Added the Bandung arrival-helper feature, content-integrity acceptance criteria, and a dedicated Phase 2A backlog.
+- Added a focused animation implementation prompt, motion acceptance checklist, Phase 7 motion subtasks, and four optional generated-asset prompts for foreground, sparkle, celebration, and Bandung atmosphere layers.
+
+Files/areas changed:
+
+- development-task.md only; no application source or generated asset files were changed.
+
+Verification:
+
+- Documentation-only diff reviewed for scope, privacy, reduced-motion, and no-invented-address requirements.
+- rtk git diff --check — passed.
+- rtk git status --short — development-task.md is the only tracked file modified by this documentation pass; existing untracked invitation work was preserved untouched.
+
+Decisions/assumptions:
+
+- The exact Bandung street address, venue, contact, date, and event details remain organizer-supplied inputs.
+- Asia/Jakarta and proposed id-ID locale are documented as the Bandung target, pending organizer confirmation of language policy.
+- New generated art prompts are optional decorative layers; HTML/CSS/SVG remains the source of truth for paths and interactive UI.
+
+Open risks/blockers:
+
+- The source fixture still contains the old fictional identity because the user explicitly requested no code changes; the Phase 2A implementation task must be completed in a later authorized code pass.
+- Organizer approval is still required for the real Bandung address, venue, contact, content, and art direction.
+
+Next recommended task:
+
+- Phase 2A: create the Bandung content contract and arrival feature, beginning with the exact approved school/event data.
