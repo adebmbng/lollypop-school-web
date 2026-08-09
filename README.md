@@ -24,6 +24,17 @@ npm run preview
 
 Additional typecheck, test, and E2E scripts are specified as Phase 0 work.
 
+## Cloudflare deployment
+
+This is a Vite static SPA. Build with `npm run build`, then deploy with
+`wrangler deploy`; [`wrangler.toml`](./wrangler.toml) points Wrangler at
+`./dist` and enables SPA fallback for routes such as `/rsvp` and `/admin`.
+
+If the project is configured as Cloudflare Pages instead of Workers, use
+`npm run build` as the build command, `dist` as the output directory, and
+`wrangler pages deploy dist` as the deployment command. Do not use a Worker
+script entry-point for this frontend.
+
 ## Important privacy rule
 
 QR tokens are the real profile access mechanism. The optional selfie experience may only count two faces locally on the device as a playful reveal; it must not recognize a child, upload camera frames, or store biometric/photo data.
