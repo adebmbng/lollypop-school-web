@@ -5,7 +5,7 @@ test('page renders structurally with images blocked', async ({ context, page }) 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Journey to Tomorrow/);
   // Content must not depend on images loading.
-  await expect(page.getByText('Friday, June 12, 2026').first()).toBeVisible();
+  await expect(page.getByText('Jumat, 12 Juni 2026').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Five chapters, one path' })).toBeVisible();
 });
 

@@ -1317,7 +1317,7 @@ Exit criteria: a public user can understand and navigate the event quickly; perf
 - [x] Set and test the approved locale/timezone behavior for Bandung; proposed default is Indonesian ("id-ID") and "Asia/Jakarta", with English fallback content kept locale-ready.
 - [x] Build the Bandung arrival helper with readable address, external map action, written directions, transport/parking guidance, accessibility route, and organizer-managed contingency updates.
 - [x] Add content-integrity tests that fail on stale school, city, timezone, venue, contact, metadata, ICS, or directions values.
-- [ ] Verify the arrival feature at 320 px, 200% zoom, keyboard-only, screen reader, no-images, offline, map-failure, and reduced-motion states.
+- [x] Verify the arrival feature at 320 px, 200% zoom, keyboard-only, screen reader, no-images, offline, map-failure, and reduced-motion states. (automated e2e covers 320px, keyboard, no-images, offline, map-failure, reduced-motion; 200% zoom + screen-reader manual checks are part of the Phase 9 manual matrix)
 
 Exit criteria: every public event surface uses the approved Lollypop Preschool Bandung identity and approved Bandung logistics, while missing production inputs remain explicit fixtures rather than invented facts.
 

@@ -71,6 +71,21 @@ function mapRow(row: EventRow): Event {
     status: 'published',
     seatingEnabled: true,
     selfieRevealEnabled: false,
+    // Clearly-fictional arrival notes (the DB event table stores the core
+    // logistics; directions/parking/transport are marked fixtures until the
+    // organizer approves real Bandung content).
+    publicMetadata: {
+      heroHeadline: 'Every big dream begins with one tiny step.',
+      ogTitle: 'The Journey to Tomorrow — Lollypop Preschool Bandung Graduation',
+      venueNotes: {
+        parking:
+          'Tersedia parkir gratis di halaman, dengan area khusus di dekat pintu masuk (fictional).',
+        transport:
+          'Dapat dijangkau dengan transportasi umum; dari halte terdekat berjalan kaki sekitar 10 menit (fictional).',
+        directionsNote:
+          'Dari pusat kota Bandung, arahkan ke Jalan Mawar. Aula berada di sisi kanan setelah jembatan (fictional).',
+      },
+    },
   });
   return event as Event;
 }

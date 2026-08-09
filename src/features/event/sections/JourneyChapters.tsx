@@ -15,8 +15,9 @@ function ChapterArt({ chapter }: { chapter: JourneyChapter }) {
     <div ref={artRef} className={styles.art}>
       {art.mobileWebp ? (
         <picture>
-          <source media="(min-width: 720px)" srcSet={art.webp} type="image/webp" />
           <source media="(min-width: 720px)" srcSet={art.avif} type="image/avif" />
+          <source media="(min-width: 720px)" srcSet={art.webp} type="image/webp" />
+          <source srcSet={art.mobileAvif} type="image/avif" />
           <source srcSet={art.mobileWebp} type="image/webp" />
           <img
             src={art.mobileFallback}
