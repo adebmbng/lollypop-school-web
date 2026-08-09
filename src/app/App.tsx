@@ -2,6 +2,7 @@ import { BrowserRouter } from 'react-router-dom';
 import { JourneyHeader } from '@/components/layout/JourneyHeader';
 import { Providers } from './providers';
 import { RouteFocusManager } from './route-focus';
+import { RouteTransition } from './RouteTransition';
 import { AppRoutes } from './router';
 import './App.css';
 
@@ -18,12 +19,14 @@ function App() {
         <JourneyHeader />
         <main id="main" className="app-main">
           <div className="container">
-            <AppRoutes />
+            <RouteTransition>
+              <AppRoutes />
+            </RouteTransition>
           </div>
         </main>
         <footer className="site-footer">
           <div className="container">
-            <p>© {CURRENT_YEAR} Lollypop School · Fictional fixture content</p>
+            <p>© {CURRENT_YEAR} Lollypop Preschool Bandung · Fictional fixture content</p>
           </div>
         </footer>
       </BrowserRouter>

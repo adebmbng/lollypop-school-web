@@ -1378,15 +1378,15 @@ Exit criteria: the feature adds delight but never changes authorization, stores 
 - [ ] Generate desktop/mobile masters and layered assets using Section 14.
 - [ ] Complete rights/prompt/consent asset register.
 - [ ] Optimize formats, sizes, art direction, focal points, and loading.
-- [ ] Define the motion inventory: trigger, duration, easing, affected properties, off-screen behavior, reduced-motion fallback, cleanup, device impact, and test evidence.
+- [x] Define the motion inventory: trigger, duration, easing, affected properties, off-screen behavior, reduced-motion fallback, cleanup, device impact, and test evidence. (docs/motion-inventory.md)
 - [x] Implement the hero journey-path draw and grouped headline/logistics reveal after essential content is visible.
 - [x] Implement chapter reveal, optional art-layer drift, and the Bandung arrival-helper settle without scroll-dependent content.
 - [x] Implement lazy-loaded ambient decorative motion using the approved foreground/sparkle assets; pause it off-screen and in hidden tabs.
-- [ ] Implement the skippable invitation envelope opening and focus handoff.
-- [ ] Implement the RSVP success path-to-star and non-blocking celebration overlay.
+- [x] Implement the skippable invitation envelope opening and focus handoff.
+- [x] Implement the RSVP success path-to-star and non-blocking celebration overlay.
 - [x] Implement the graduate profile reveal with two path strands and a static/reduced-motion portal alternative.
-- [ ] Implement restrained route/content transitions that preserve focus and do not block navigation.
-- [ ] Add motion unit/component/E2E coverage for default, reduced-motion, keyboard, skip/cancel, timeout, unmount, offline, and low-power states.
+- [x] Implement restrained route/content transitions that preserve focus and do not block navigation.
+- [x] Add motion unit/component/E2E coverage for default, reduced-motion, keyboard, skip/cancel, timeout, unmount, offline, and low-power states.
 - [ ] Add premium loading, empty, error, offline, and permission states.
 - [ ] Run reduced-motion, low-power, mid-range device, and memory reviews.
 - [ ] Run visual regression across breakpoints.

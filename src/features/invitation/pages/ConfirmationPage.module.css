@@ -11,6 +11,43 @@
   color: var(--color-text-muted);
 }
 
+.celebration {
+  display: block;
+  width: min(220px, 60%);
+  height: auto;
+  margin-block-end: var(--space-3);
+  overflow: visible;
+}
+
+.celebration path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: drawPath var(--duration-slow) var(--ease-out) 0.1s forwards;
+}
+
+.star {
+  transform-origin: 110px 10px;
+  animation: starPop var(--duration-slow) var(--ease-spring) 0.5s both;
+  fill: var(--color-star-gold);
+}
+
+@keyframes drawPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes starPop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .page h1 {
   animation: successPop var(--duration-slower) var(--ease-out) both;
 }
@@ -27,7 +64,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page h1 {
+  .page h1,
+  .celebration path,
+  .star {
     animation: none;
   }
 }

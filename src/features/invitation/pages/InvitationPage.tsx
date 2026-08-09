@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { Skeleton } from '@/components/primitives/Skeleton';
@@ -37,6 +37,13 @@ export default function InvitationPage() {
   const invitationState = useInvitation(invitationToken);
   const { event } = useEvent();
   const [opened, setOpened] = useState(false);
+  const cardTitleRef = useRef<HTMLHeadingElement>(null);
+
+  // Focus handoff: when the envelope opens, move focus to the card heading so
+  // keyboard/screen-reader users land on the opened content.
+  useEffect(() => {
+    if (opened) cardTitleRef.current?.focus();
+  }, [opened]);
 
   if (invitationState.status === 'validating' || !event) {
     return (
@@ -65,7 +72,7 @@ export default function InvitationPage() {
       ) : (
         <article className={styles.card}>
           <p className="eyebrow">You&apos;re invited</p>
-          <h1>
+          <h1 ref={cardTitleRef} tabIndex={-1}>
             {invitation.greetingNames.join(' and ')}, join us for
             <br />
             <em>{event.themeTitle}</em>
