@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
+import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
 import { Skeleton } from '@/components/primitives/Skeleton';
 import { useEvent } from '@/features/event/useEvent';
 import { buildIcs, downloadIcs, googleCalendarUrl } from '@/lib/dates/ics';
@@ -11,6 +12,7 @@ import styles from './ConfirmationPage.module.css';
 
 export default function ConfirmationPage() {
   const { invitationToken = '' } = useParams();
+  const enhancedMotion = useEnhancedMotion();
   const invitationState = useInvitation(invitationToken);
   const { event } = useEvent();
 
@@ -42,25 +44,46 @@ export default function ConfirmationPage() {
   return (
     <div className={styles.page}>
       {accepted ? (
-        <svg
-          className={styles.celebration}
-          viewBox="0 0 120 60"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M10 50 C 40 20, 70 14, 110 10"
-            fill="none"
-            stroke="var(--color-star-gold)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-          <path
-            className={styles.star}
-            d="M110 10 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z"
-            fill="var(--color-star-gold)"
-          />
-        </svg>
+        <div className={styles.celebrationWrap} aria-hidden="true">
+          {enhancedMotion ? (
+            <picture className={styles.confetti}>
+              <source
+                media="(max-width: 719px)"
+                srcSet="/generated/celebration-confetti-mobile.avif"
+                type="image/avif"
+              />
+              <source
+                media="(max-width: 719px)"
+                srcSet="/generated/celebration-confetti-mobile.webp"
+                type="image/webp"
+              />
+              <source srcSet="/generated/celebration-confetti.avif" type="image/avif" />
+              <source srcSet="/generated/celebration-confetti.webp" type="image/webp" />
+              <img
+                src="/generated/celebration-confetti.png"
+                alt=""
+                width="1254"
+                height="1254"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          ) : null}
+          <svg className={styles.celebration} viewBox="0 0 120 60" focusable="false">
+            <path
+              d="M10 50 C 40 20, 70 14, 110 10"
+              fill="none"
+              stroke="var(--color-star-gold)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              className={styles.star}
+              d="M110 10 l2.5 6.5 6.5 2.5 -6.5 2.5 -2.5 6.5 -2.5 -6.5 -6.5 -2.5 6.5 -2.5 Z"
+              fill="var(--color-star-gold)"
+            />
+          </svg>
+        </div>
       ) : null}
       <p className="eyebrow">Thank you</p>
       <h1>{accepted ? 'See you there!' : 'Thanks for letting us know'}</h1>

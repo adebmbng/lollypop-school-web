@@ -2,41 +2,85 @@ import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { formatEventDate, formatEventTimeRange, formatTimezoneAbbr } from '@/lib/dates/format';
+import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
 import { AmbientSparkles } from '@/lib/motion/AmbientSparkles';
 import { usePauseOnHidden } from '@/lib/motion/pauseOnHidden';
+import { useSceneParallax } from '@/lib/hooks/useSceneParallax';
 import type { Event } from '../schema';
 import styles from './Hero.module.css';
 
 export function Hero({ event }: { event: Event }) {
   const heroRef = useRef<HTMLElement | null>(null);
+  const sceneRef = useRef<HTMLDivElement | null>(null);
+  const enhancedMotion = useEnhancedMotion();
   usePauseOnHidden(heroRef);
+  useSceneParallax(sceneRef, {
+    maxOffset: 30,
+    pointerStrength: 5,
+    scrollStrength: 0.045,
+  });
 
   return (
     <section ref={heroRef} className={styles.hero} aria-labelledby="hero-title">
-      <AmbientSparkles />
-      <div className={styles.media}>
-        <picture>
-          <source
-            media="(min-width: 720px)"
-            srcSet="/generated/hero-journey-desktop.avif"
-            type="image/avif"
-          />
-          <source
-            media="(min-width: 720px)"
-            srcSet="/generated/hero-journey-desktop.webp"
-            type="image/webp"
-          />
-          <source srcSet="/generated/hero-journey-mobile.avif" type="image/avif" />
-          <source srcSet="/generated/hero-journey-mobile.webp" type="image/webp" />
-          <img
-            src="/generated/hero-journey-mobile.png"
-            alt=""
-            width="1122"
-            height="1402"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
+      <div ref={sceneRef} className={styles.scene} aria-hidden="true">
+        <div className={`${styles.media} ${styles.sceneBack}`}>
+          <picture>
+            <source
+              media="(min-width: 720px)"
+              srcSet="/generated/hero-journey-desktop.avif"
+              type="image/avif"
+            />
+            <source
+              media="(min-width: 720px)"
+              srcSet="/generated/hero-journey-desktop.webp"
+              type="image/webp"
+            />
+            <source srcSet="/generated/hero-journey-mobile.avif" type="image/avif" />
+            <source srcSet="/generated/hero-journey-mobile.webp" type="image/webp" />
+            <img
+              src="/generated/hero-journey-mobile.png"
+              alt=""
+              width="1122"
+              height="1402"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div className={styles.sceneMid}>
+          <AmbientSparkles />
+        </div>
+        {enhancedMotion ? (
+          <div className={styles.sceneFront}>
+            <img
+              className={styles.cloudSticker}
+              src="/generated/motion-cloud-cream.webp"
+              alt=""
+              width="405"
+              height="279"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className={styles.airplaneSticker}
+              src="/generated/motion-airplane-blue.webp"
+              alt=""
+              width="385"
+              height="235"
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className={styles.starSticker}
+              src="/generated/motion-star-gold.webp"
+              alt=""
+              width="185"
+              height="220"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ) : null}
       </div>
 
       <div className={styles.content}>

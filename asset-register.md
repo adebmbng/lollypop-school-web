@@ -32,18 +32,19 @@ school approval before generation or external processing — see
 
 ## Motion and arrival art
 
-Generated from Section 14 prompts Q–T. These assets are approved-pending and
-remain optional until their consuming motion/arrival features are implemented.
+Generated from Section 14 prompts Q–T. Runtime usage is wired where noted;
+visual and organizer approval remain pending for the generated artwork.
 
-| Asset prefix                        | Context                                       | Dimensions (W×H) | Prompt | Consumed by / status              |
-| ----------------------------------- | --------------------------------------------- | ---------------- | ------ | --------------------------------- |
-| `motion-foreground-pack`            | Transparent foreground decoration sheet       | 1254×1254        | Q      | Phase 7 motion layers — pending   |
-| `ambient-sparkle-overlay`           | Landscape ambient sparkle overlay             | 1672×941         | R      | Phase 7 ambient motion — pending  |
-| `ambient-sparkle-overlay-mobile`    | Portrait ambient sparkle overlay              | 1122×1402        | R      | Phase 7 ambient motion — pending  |
-| `celebration-confetti`              | Transparent celebration accents               | 1254×1254        | S      | RSVP/reveal celebration — pending |
-| `celebration-confetti-mobile`       | Compact mobile celebration accents            | 1254×1254        | S      | RSVP/reveal celebration — pending |
-| `bandung-arrival-atmosphere`        | Fictional Bandung-inspired arrival atmosphere | 1536×1024        | T      | Arrival helper — pending approval |
-| `bandung-arrival-atmosphere-mobile` | Mobile arrival atmosphere                     | 1122×1402        | T      | Arrival helper — pending approval |
+| Asset prefix                                                                             | Context                                       | Dimensions (W×H)                   | Prompt | Consumed by / status                       |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------- | ------ | ------------------------------------------ |
+| `motion-foreground-pack`                                                                 | Transparent foreground decoration sheet       | 1254×1254                          | Q      | Phase 7 motion source; runtime crops wired |
+| `motion-cloud-cream`, `motion-airplane-blue`, `motion-leaf-lavender`, `motion-star-gold` | Runtime crops from the Q foreground sheet     | 405×279, 385×235, 235×365, 185×220 | Q      | Hero/chapter parallax stickers — wired     |
+| `ambient-sparkle-overlay`                                                                | Landscape ambient sparkle overlay             | 1672×941                           | R      | Hero ambient motion — wired                |
+| `ambient-sparkle-overlay-mobile`                                                         | Portrait ambient sparkle overlay              | 1122×1402                          | R      | Hero ambient motion — wired                |
+| `celebration-confetti`                                                                   | Transparent celebration accents               | 1254×1254                          | S      | RSVP/reveal celebration — wired            |
+| `celebration-confetti-mobile`                                                            | Compact mobile celebration accents            | 1254×1254                          | S      | RSVP/reveal celebration — wired            |
+| `bandung-arrival-atmosphere`                                                             | Fictional Bandung-inspired arrival atmosphere | 1536×1024                          | T      | Arrival helper — wired; approval pending   |
+| `bandung-arrival-atmosphere-mobile`                                                      | Mobile arrival atmosphere                     | 1122×1402                          | T      | Arrival helper — wired; approval pending   |
 
 ## Later phases / generated pending consuming feature
 

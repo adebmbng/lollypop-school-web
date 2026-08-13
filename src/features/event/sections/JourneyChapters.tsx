@@ -1,18 +1,25 @@
 import { useRef } from 'react';
 import { Reveal } from '@/components/primitives/Reveal';
 import { journeyChapters } from '@/content/fixtures/journey';
+import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
 import type { JourneyChapter } from '@/content/fixtures/journey';
-import { useParallax } from '@/lib/hooks/useParallax';
+import { useSceneParallax } from '@/lib/hooks/useSceneParallax';
 import styles from './JourneyChapters.module.css';
 
 function ChapterArt({ chapter }: { chapter: JourneyChapter }) {
   const artRef = useRef<HTMLDivElement>(null);
-  useParallax(artRef, 0.04);
+  const enhancedMotion = useEnhancedMotion();
+  useSceneParallax(artRef, {
+    maxOffset: 28,
+    pointerStrength: 4,
+    scrollStrength: 0.035,
+  });
 
   const { art } = chapter;
 
   return (
     <div ref={artRef} className={styles.art}>
+      <div className={styles.artHalo} aria-hidden="true" />
       {art.mobileWebp ? (
         <picture>
           <source media="(min-width: 720px)" srcSet={art.avif} type="image/avif" />
@@ -42,6 +49,28 @@ function ChapterArt({ chapter }: { chapter: JourneyChapter }) {
           />
         </picture>
       )}
+      {enhancedMotion ? (
+        <div className={styles.artForeground} aria-hidden="true">
+          <img
+            className={styles.leafSticker}
+            src="/generated/motion-leaf-lavender.webp"
+            alt=""
+            width="235"
+            height="365"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            className={styles.starSticker}
+            src="/generated/motion-star-gold.webp"
+            alt=""
+            width="185"
+            height="220"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      ) : null}
     </div>
   );
 }

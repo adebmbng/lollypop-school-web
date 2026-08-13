@@ -1,7 +1,14 @@
 import { renderWithProviders, screen } from '@/test/render';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import App from './App';
+
+// Keep the app-shell test deterministic even when a developer has local
+// Supabase environment variables configured. The production repository
+// selection remains unchanged; this test exercises the fixture adapter.
+vi.mock('@/lib/api/supabase', () => ({
+  createSupabaseClient: () => null,
+}));
 
 // The App under test lazy-loads routes; allow generous async wait under the
 // parallel test runner.

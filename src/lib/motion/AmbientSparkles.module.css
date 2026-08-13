@@ -3,43 +3,38 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 0;
+  z-index: 2;
+  opacity: 0.76;
+  mix-blend-mode: multiply;
 }
 
 /* Pause all sparkle twinkles when the tab is hidden (via data-paused). */
-.wrap[data-paused='true'] .sparkle {
+.wrap[data-paused='true'] img {
   animation-play-state: paused;
 }
 
-.sparkle {
-  position: absolute;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-star-gold), transparent 70%);
-  opacity: 0;
-  animation: twinkle var(--duration-slower) var(--ease-in-out) infinite;
+.wrap picture,
+.wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.small {
-  width: 0.35rem;
-  height: 0.35rem;
+.wrap img {
+  object-fit: cover;
+  transform: translate3d(var(--scene-front-x, 0px), var(--scene-front-y, 0px), 0);
+  animation: sparkleDrift 18s var(--ease-in-out) infinite alternate;
+  will-change: transform, opacity;
 }
 
-.large {
-  width: 0.7rem;
-  height: 0.7rem;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: scale(0.6);
+@keyframes sparkleDrift {
+  from {
+    opacity: 0.58;
+    filter: saturate(0.88);
   }
-  50% {
+  to {
     opacity: 0.9;
-    transform: scale(1);
+    filter: saturate(1.12);
   }
 }
 

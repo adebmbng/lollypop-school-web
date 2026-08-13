@@ -1,13 +1,7 @@
+import { useRef } from 'react';
+import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
+import { usePauseOnHidden } from './pauseOnHidden';
 import styles from './AmbientSparkles.module.css';
-
-const SPARKLES = [
-  { top: '12%', left: '8%', delay: '0s', size: 'medium' },
-  { top: '22%', left: '82%', delay: '0.8s', size: 'small' },
-  { top: '60%', left: '14%', delay: '1.6s', size: 'small' },
-  { top: '70%', left: '78%', delay: '0.4s', size: 'large' },
-  { top: '36%', left: '48%', delay: '2.2s', size: 'medium' },
-  { top: '82%', left: '30%', delay: '1.2s', size: 'small' },
-];
 
 /**
  * Decorative ambient sparkles. Purely presentational (aria-hidden), styled to
@@ -15,15 +9,36 @@ const SPARKLES = [
  * `[data-paused]` attribute set by usePauseOnHidden.
  */
 export function AmbientSparkles() {
+  const ref = useRef<HTMLDivElement>(null);
+  const enhancedMotion = useEnhancedMotion();
+  usePauseOnHidden(ref);
+
+  if (!enhancedMotion) return null;
+
   return (
-    <div className={styles.wrap} aria-hidden="true">
-      {SPARKLES.map((s, i) => (
-        <span
-          key={i}
-          className={`${styles.sparkle} ${styles[s.size]}`}
-          style={{ top: s.top, left: s.left, animationDelay: s.delay }}
+    <div ref={ref} className={styles.wrap} aria-hidden="true">
+      <picture>
+        <source
+          media="(min-width: 720px)"
+          srcSet="/generated/ambient-sparkle-overlay.avif"
+          type="image/avif"
         />
-      ))}
+        <source
+          media="(min-width: 720px)"
+          srcSet="/generated/ambient-sparkle-overlay.webp"
+          type="image/webp"
+        />
+        <source srcSet="/generated/ambient-sparkle-overlay-mobile.avif" type="image/avif" />
+        <source srcSet="/generated/ambient-sparkle-overlay-mobile.webp" type="image/webp" />
+        <img
+          src="/generated/ambient-sparkle-overlay-mobile.png"
+          alt=""
+          width="1122"
+          height="1402"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
     </div>
   );
 }

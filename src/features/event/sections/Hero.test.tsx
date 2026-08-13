@@ -26,4 +26,15 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: 'Reserve your place' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View schedule' })).toBeInTheDocument();
   });
+
+  it('loads the enhanced scene layers as decorative, non-content art', () => {
+    const { container } = renderHero();
+    expect(
+      container.querySelector('img[src="/generated/ambient-sparkle-overlay-mobile.png"]'),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector('img[src="/generated/motion-cloud-cream.webp"]'),
+    ).toBeInTheDocument();
+    expect(container.querySelector('img[alt=""]')).toBeInTheDocument();
+  });
 });

@@ -1,6 +1,67 @@
 .hero {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  min-height: 30rem;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sceneBack,
+.sceneMid,
+.sceneFront {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(var(--scene-back-x, 0px), var(--scene-back-y, 0px), 0);
+  transition: transform 600ms var(--ease-out);
+  will-change: transform;
+}
+
+.sceneMid {
+  transform: translate3d(var(--scene-mid-x, 0px), var(--scene-mid-y, 0px), 0);
+  z-index: 2;
+}
+
+.sceneFront {
+  display: grid;
+  place-items: end;
+  transform: translate3d(var(--scene-front-x, 0px), var(--scene-front-y, 0px), 0);
+  z-index: 3;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+.sceneFront img {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgb(23 21 47 / 0.12));
+}
+
+.cloudSticker {
+  top: 4%;
+  right: -3%;
+  width: min(25vw, 15rem);
+  transform: rotate(4deg);
+}
+
+.airplaneSticker {
+  top: 32%;
+  right: 15%;
+  width: min(17vw, 10rem);
+  transform: rotate(-8deg);
+}
+
+.starSticker {
+  bottom: 6%;
+  right: 5%;
+  width: min(10vw, 6rem);
+  transform: rotate(11deg);
 }
 
 .media img {
@@ -14,6 +75,7 @@
   position: relative;
   padding: var(--space-6) 0;
   max-width: 40rem;
+  z-index: 4;
 }
 
 .title {
@@ -81,6 +143,44 @@
   .media img {
     height: clamp(260px, 50vh, 420px);
   }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .scene {
+    position: relative;
+    min-height: clamp(260px, 50vh, 420px);
+  }
+
+  .media,
+  .media picture,
+  .media img {
+    height: 100%;
+  }
+
+  .media img {
+    object-fit: cover;
+  }
+
+  .cloudSticker {
+    width: 32vw;
+    right: -6%;
+  }
+
+  .airplaneSticker {
+    width: 24vw;
+    right: 10%;
+  }
+
+  .starSticker {
+    width: 14vw;
+    right: 3%;
+  }
+
+  .content {
+    padding-block-start: var(--space-5);
+  }
 }
 
 /* Desktop: full-bleed art with a legibility scrim and overlaid content. */
@@ -116,10 +216,28 @@
   .content {
     margin-inline: auto;
     padding-block: var(--space-8);
-    z-index: 1;
   }
 
   .title {
     font-size: var(--text-4xl);
+  }
+}
+
+.hero[data-paused='true'] .sceneBack,
+.hero[data-paused='true'] .sceneMid,
+.hero[data-paused='true'] .sceneFront {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sceneBack,
+  .sceneMid,
+  .sceneFront {
+    transform: none;
+    transition: none;
+  }
+
+  .sceneFront {
+    display: none;
   }
 }

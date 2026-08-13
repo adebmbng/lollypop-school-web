@@ -23,8 +23,11 @@
 }
 
 .art {
-  transform: translateY(var(--parallax, 0));
+  position: relative;
+  transform: translate3d(var(--scene-mid-x, 0px), var(--scene-mid-y, 0px), 0);
   will-change: transform;
+  transition: transform 600ms var(--ease-out);
+  isolation: isolate;
 }
 
 .art img {
@@ -32,6 +35,62 @@
   height: auto;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
+}
+
+.art > picture {
+  position: relative;
+  z-index: 1;
+  display: block;
+  transform: translate3d(var(--scene-front-x, 0px), var(--scene-front-y, 0px), 0);
+  will-change: transform;
+}
+
+.artHalo {
+  position: absolute;
+  inset: 8% 10%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-star-gold) 22%, transparent),
+    transparent 68%
+  );
+  filter: blur(20px);
+  transform: translate3d(var(--scene-back-x, 0px), var(--scene-back-y, 0px), 0) scale(1.08);
+  will-change: transform;
+}
+
+.artForeground {
+  position: absolute;
+  inset: auto -12% -15% auto;
+  z-index: 2;
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  transform: translate3d(var(--scene-front-x, 0px), var(--scene-front-y, 0px), 0) rotate(-8deg);
+  will-change: transform;
+}
+
+.artForeground img {
+  position: absolute;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 8px 12px rgb(23 21 47 / 0.12));
+}
+
+.leafSticker {
+  right: 0;
+  bottom: 0;
+  width: min(7rem, 24vw) !important;
+  transform: rotate(-12deg);
+}
+
+.artForeground .starSticker {
+  right: 5rem;
+  bottom: 4rem;
+  width: min(3.5rem, 12vw) !important;
+  transform: rotate(10deg);
 }
 
 .copy {
@@ -68,5 +127,20 @@
 
   .list {
     gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .art > picture,
+  .artHalo,
+  .artForeground {
+    transform: none;
+    transition: none;
+  }
+
+  .artForeground,
+  .artHalo {
+    display: none;
   }
 }

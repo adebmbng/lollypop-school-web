@@ -1386,6 +1386,7 @@ Exit criteria: the feature adds delight but never changes authorization, stores 
 - [x] Implement the RSVP success path-to-star and non-blocking celebration overlay.
 - [x] Implement the graduate profile reveal with two path strands and a static/reduced-motion portal alternative.
 - [x] Implement restrained route/content transitions that preserve focus and do not block navigation.
+- [x] Deepen visual motion with bounded layered parallax and pointer tilt on hero, chapters, and arrival art; use native CSS/RAF instead of adding a motion-library dependency to the initial route.
 - [x] Add motion unit/component/E2E coverage for default, reduced-motion, keyboard, skip/cancel, timeout, unmount, offline, and low-power states.
 - [x] Add premium loading, empty, error, offline, and permission states.
 - [ ] Run reduced-motion, low-power, mid-range device, and memory reviews.
@@ -2877,3 +2878,39 @@ Open risks/blockers:
 Next recommended task:
 
 - Verify the invitation, profile, and confirmation animations on a physical iPhone with Reduce Motion both off and on.
+
+### 2026-08-12 — Phase 7 motion depth pass
+
+Completed:
+
+- Replaced the single uniform chapter translate with bounded three-depth parallax driven by scroll and fine-pointer movement.
+- Added hero scene depth layers, lazy ambient sparkle artwork, individual transparent foreground stickers, arrival atmosphere motion, and generated confetti on accepted RSVP confirmation.
+- Added a capability gate for `prefers-reduced-motion`, Save-Data, low-memory, and low-core devices; static content remains complete in every fallback.
+- Kept the initial route dependency-free; Framer Motion was not added because native transform/opacity/RAF primitives meet the interaction requirements with less initial bundle cost.
+
+Files/areas changed:
+
+- `src/lib/hooks/useSceneParallax.ts`, `src/lib/hooks/useEnhancedMotion.ts`.
+- `src/lib/motion/capabilities.ts` and tests.
+- Hero, journey chapter, Bandung arrival, ambient sparkle, and RSVP confirmation components/styles.
+- `public/generated/motion-{cloud-cream,airplane-blue,leaf-lavender,star-gold}.{png,webp,avif}` runtime crops.
+- `docs/motion-inventory.md`, `asset-register.md`.
+
+Verification:
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warning-only findings.
+- `npm test -- --run` — 36 files, 111 tests passed.
+- `npm run format:check` — passed.
+- `npm run build` — passed; Vite retained the existing runtime font-path warnings.
+- `npm run test:e2e` — 22 tests passed, including the 320px, reduced-motion, blocked-image, offline, route, invitation, profile, seat, and axe flows.
+
+Open risks/blockers:
+
+- Visual intensity and layer placement still need physical-device and breakpoint review.
+- Full generated art remains organizer/design approval pending.
+- The app-shell test now explicitly selects the fixture repository so local Supabase environment variables cannot make unit tests hang; production repository selection is unchanged.
+
+Next recommended task:
+
+- Review the layered motion on desktop, 320px mobile, reduced-motion, Save-Data, and a real mid-range device; then run visual regression before checking the remaining Phase 7 exit criteria.

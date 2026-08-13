@@ -1,4 +1,7 @@
+import { useRef } from 'react';
 import { Button } from '@/components/primitives/Button';
+import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
+import { useSceneParallax } from '@/lib/hooks/useSceneParallax';
 import { mapsDirectionsUrl } from '@/lib/maps/directions';
 import type { Event } from '../schema';
 import styles from './BandungArrival.module.css';
@@ -9,11 +12,45 @@ import styles from './BandungArrival.module.css';
  * the external map action is a convenience on top.
  */
 export function BandungArrival({ event }: { event: Event }) {
+  const cardRef = useRef<HTMLElement>(null);
+  const enhancedMotion = useEnhancedMotion();
+  useSceneParallax(cardRef, {
+    maxOffset: 18,
+    pointerStrength: 3,
+    scrollStrength: 0.025,
+  });
+
   const notes = event.publicMetadata?.venueNotes;
   const updates = event.publicMetadata?.updates ?? [];
 
   return (
-    <section className={styles.card} aria-labelledby="arrival-heading">
+    <section ref={cardRef} className={styles.card} aria-labelledby="arrival-heading">
+      {enhancedMotion ? (
+        <div className={styles.artwork} aria-hidden="true">
+          <picture>
+            <source
+              media="(min-width: 720px)"
+              srcSet="/generated/bandung-arrival-atmosphere.avif"
+              type="image/avif"
+            />
+            <source
+              media="(min-width: 720px)"
+              srcSet="/generated/bandung-arrival-atmosphere.webp"
+              type="image/webp"
+            />
+            <source srcSet="/generated/bandung-arrival-atmosphere-mobile.avif" type="image/avif" />
+            <source srcSet="/generated/bandung-arrival-atmosphere-mobile.webp" type="image/webp" />
+            <img
+              src="/generated/bandung-arrival-atmosphere-mobile.png"
+              alt=""
+              width="1122"
+              height="1402"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+      ) : null}
       <div className={styles.header}>
         <p className="eyebrow">Getting here</p>
         <h2 id="arrival-heading">{event.venueName}</h2>
