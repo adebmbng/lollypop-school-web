@@ -31,4 +31,16 @@ describe('JourneyChapters', () => {
       '/generated/chapter-05-dreams-mobile.png',
     );
   });
+
+  it('creates stable chapter anchors and visible progress markers', () => {
+    const { container } = renderWithProviders(<JourneyChapters />);
+
+    expect(container.querySelector('#chapter-wonder')).toBeInTheDocument();
+    expect(container.querySelector('#chapter-courage')).toBeInTheDocument();
+    expect(container.querySelector('#chapter-curiosity')).toBeInTheDocument();
+    expect(container.querySelector('#chapter-celebration')).toBeInTheDocument();
+    expect(container.querySelector('#chapter-possibility')).toBeInTheDocument();
+    expect(screen.getByText('01 / 05')).toBeInTheDocument();
+    expect(screen.getByText('05 / 05')).toBeInTheDocument();
+  });
 });

@@ -1,6 +1,30 @@
 .section {
+  position: relative;
+  overflow: hidden;
   padding-block: var(--space-8) var(--space-9);
   border-block-start: 1px solid var(--color-border);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-meadow-mint) 9%, var(--color-bg)),
+    var(--color-story-cream)
+  );
+}
+
+.section::after {
+  position: absolute;
+  right: -6rem;
+  bottom: -8rem;
+  width: 20rem;
+  height: 20rem;
+  border: 1px solid color-mix(in srgb, var(--color-meadow-mint) 45%, transparent);
+  border-radius: 50%;
+  content: '';
+  opacity: 0.5;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .heading {
@@ -9,6 +33,7 @@
 }
 
 .address {
+  max-width: 42rem;
   color: var(--color-text-muted);
   margin-block-end: var(--space-2);
 }

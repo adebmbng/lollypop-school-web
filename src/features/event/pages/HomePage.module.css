@@ -1,0 +1,165 @@
+.home {
+  --page-wash: color-mix(in srgb, var(--color-story-cream) 84%, var(--color-open-sky));
+  background: linear-gradient(180deg, var(--page-wash), var(--color-story-cream) 32rem);
+}
+
+.home > :global(.banner) {
+  border-radius: var(--radius-lg);
+}
+
+.finalInvite {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: var(--space-9) var(--space-8);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 80% 12%, rgb(243 200 75 / 0.34), transparent 20%),
+    radial-gradient(circle at 12% 120%, rgb(100 205 177 / 0.3), transparent 33%),
+    linear-gradient(120deg, var(--color-ink-night), #30265e 64%, #4f3f91);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-story-cream);
+}
+
+.finalInvite::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background-image: url('/generated/paper-texture.webp');
+  background-size: 420px;
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+
+.finalInvite > .container {
+  position: relative;
+  min-height: 23rem;
+  display: grid;
+  align-items: center;
+}
+
+.finalCopy {
+  position: relative;
+  z-index: 2;
+  max-width: 31rem;
+  padding-block: var(--space-8);
+}
+
+.finalKicker {
+  margin-block-end: var(--space-2);
+  color: var(--color-star-gold);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.finalCopy h2 {
+  max-width: 10ch;
+  color: var(--color-story-cream);
+  font-size: var(--text-3xl);
+}
+
+.finalCopy p:not(.finalKicker) {
+  max-width: 28rem;
+  margin-block: var(--space-4) var(--space-5);
+  color: color-mix(in srgb, var(--color-story-cream) 82%, transparent);
+}
+
+.finalButton {
+  background: var(--color-star-gold);
+  color: var(--color-ink-night);
+}
+
+.finalButton:hover:not(:disabled) {
+  background: #ffe17e;
+}
+
+.finalOrnament {
+  position: absolute;
+  top: 8%;
+  right: -3%;
+  width: min(54%, 28rem);
+  opacity: 0.72;
+  animation: finalOrbit 14s var(--ease-in-out) infinite alternate;
+}
+
+.finalOrnament svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.finalOrnament path {
+  stroke: var(--color-star-gold);
+  stroke-linecap: round;
+  stroke-width: 2;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawFinalPath var(--duration-hero) var(--ease-out) 320ms forwards;
+}
+
+.finalOrnament circle {
+  fill: var(--color-journey-coral);
+  filter: drop-shadow(0 0 0.8rem rgb(247 104 142 / 0.55));
+}
+
+.finalOrnament path:last-child {
+  fill: var(--color-star-gold);
+  stroke: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+}
+
+@keyframes drawFinalPath {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes finalOrbit {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(-0.7rem, 0.8rem, 0) rotate(2deg);
+  }
+}
+
+@media (max-width: 719.98px) {
+  .finalInvite {
+    margin-block: var(--space-7) var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .finalInvite > .container {
+    min-height: 31rem;
+    align-items: end;
+  }
+
+  .finalCopy {
+    padding-block: var(--space-7);
+  }
+
+  .finalCopy h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .finalOrnament {
+    top: 4%;
+    right: -15%;
+    width: 118%;
+    opacity: 0.56;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finalOrnament,
+  .finalOrnament path {
+    animation: none;
+  }
+
+  .finalOrnament path {
+    stroke-dashoffset: 0;
+  }
+}

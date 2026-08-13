@@ -1,6 +1,30 @@
 .section {
+  position: relative;
+  overflow: hidden;
   padding-block: var(--space-8) var(--space-9);
   border-block-start: 1px solid var(--color-border);
+  background: linear-gradient(
+    180deg,
+    var(--color-story-cream),
+    color-mix(in srgb, var(--color-sunrise-orange) 7%, var(--color-story-cream))
+  );
+}
+
+.section::before {
+  position: absolute;
+  top: 0;
+  right: -10rem;
+  width: 22rem;
+  height: 22rem;
+  border: 1px solid color-mix(in srgb, var(--color-sunrise-orange) 40%, transparent);
+  border-radius: 50%;
+  content: '';
+  opacity: 0.45;
+}
+
+.section > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .heading {
@@ -16,11 +40,43 @@
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   padding: var(--space-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.25rem;
+  content: '';
+  background: var(--color-star-gold);
+}
+
+.card:nth-child(2)::before {
+  background: var(--color-journey-coral);
+}
+
+.card:nth-child(3)::before {
+  background: var(--color-open-sky);
+}
+
+.card:nth-child(4)::before {
+  background: var(--color-meadow-mint);
+}
+
+.card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
 }
 
 .card dt {
@@ -50,6 +106,8 @@
   display: grid;
   gap: var(--space-5);
   grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  padding-block-start: var(--space-5);
+  border-block-start: 1px dashed var(--color-border-strong);
 }
 
 .guidance h3 {
@@ -59,6 +117,21 @@
   margin-block-end: var(--space-1);
 }
 
+.guidance > div {
+  padding-inline-start: var(--space-4);
+  border-inline-start: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
 .guidance p {
   color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

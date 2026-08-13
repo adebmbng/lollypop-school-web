@@ -87,6 +87,14 @@ export function Hero({ event }: { event: Event }) {
         <p className="eyebrow">
           {event.schoolDisplayName} · {event.classDisplayName}
         </p>
+        <div
+          className={styles.seal}
+          aria-label={`A story in five turns — ${event.classDisplayName}`}
+        >
+          <span className={styles.sealOrbit} aria-hidden="true" />
+          <span className={styles.sealKicker}>A story in five turns</span>
+          <span className={styles.sealClass}>{event.classDisplayName}</span>
+        </div>
         <h1 id="hero-title" className={styles.title}>
           {event.themeTitle}
         </h1>
@@ -127,6 +135,13 @@ export function Hero({ event }: { event: Event }) {
             <Link to="/schedule">View schedule</Link>
           </Button>
         </div>
+
+        <a className={styles.scrollCue} href="#journey-heading">
+          <span>Begin the journey</span>
+          <svg viewBox="0 0 20 28" aria-hidden="true">
+            <path d="M10 2v21M3 16l7 8 7-8" />
+          </svg>
+        </a>
       </div>
     </section>
   );

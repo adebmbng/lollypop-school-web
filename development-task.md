@@ -2914,3 +2914,42 @@ Open risks/blockers:
 Next recommended task:
 
 - Review the layered motion on desktop, 320px mobile, reduced-motion, Save-Data, and a real mid-range device; then run visual regression before checking the remaining Phase 7 exit criteria.
+
+### 2026-08-13 — Public landing page storybook revamp
+
+Completed:
+
+- Added an accessible five-step journey index linking to stable chapter anchors.
+- Deepened the hero with a story seal, progressive content choreography, animated path/cue, richer framing, and reduced-motion fallbacks.
+- Turned the five journey chapters into tonal editorial panels with progress markers, route-line decoration, responsive art framing, and bounded hover motion.
+- Added a closing “Your place on the journey” RSVP moment and enriched the event essentials, schedule, and venue surfaces with restrained color fields and card motion.
+- Added `docs/asset-prompts.md` with prompts and processing constraints for every runtime art family used by the journey experience.
+
+Files changed:
+
+- `src/features/event/pages/HomePage.tsx`, `src/features/event/pages/HomePage.module.css`, and `HomePage.test.tsx`.
+- `src/features/event/sections/JourneyIndex.tsx`, `JourneyIndex.module.css`, and `JourneyIndex.test.tsx`.
+- `src/features/event/sections/Hero.tsx`, `Hero.module.css`, and `Hero.test.tsx`.
+- `src/features/event/sections/JourneyChapters.tsx`, `JourneyChapters.module.css`, and `JourneyChapters.test.tsx`.
+- `src/features/event/sections/{EventEssentials,SchedulePreview,VenueSection}.module.css`.
+- `docs/superpowers/specs/2026-08-13-landing-page-revamp-design.md`, `docs/superpowers/plans/2026-08-13-landing-page-revamp.md`, and `docs/asset-prompts.md`.
+
+Verification:
+
+- Baseline `npm test` — 36 files, 111 tests passed before implementation.
+- Final `npm run format:check` — passed.
+- Final `npm run typecheck` — passed.
+- Final `npm run lint` — passed with existing warning-only findings.
+- Final `npm test` — 38 files, 115 tests passed.
+- Final `npm run build` — passed; only the existing unresolved optional font paths remain in build output.
+- Final `npm run test:e2e` — 22 passed, including mobile, reduced-motion, image-blocked, offline, and axe coverage.
+- Live visual inspection — desktop hero, journey index connector geometry, 390px mobile hero, and full mobile page reviewed.
+
+Open risks:
+
+- Generated art remains development fixture content pending organizer/design approval; no new image files were generated in this code pass.
+- Physical-device review on iPhone Safari/Chrome and low-power hardware remains a manual follow-up.
+
+Next task:
+
+- Obtain organizer approval for the art direction and run the remaining physical-device visual regression pass before production launch.

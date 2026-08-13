@@ -88,7 +88,7 @@ export function JourneyChapters() {
 
         <ol className={styles.list}>
           {journeyChapters.map((chapter, index) => (
-            <li key={chapter.key} className={styles.item}>
+            <li id={`chapter-${chapter.key}`} key={chapter.key} className={styles.item}>
               <div className={styles.artCol}>
                 <Reveal delay={index % 2 === 0 ? 0 : 120}>
                   <ChapterArt chapter={chapter} />
@@ -97,6 +97,10 @@ export function JourneyChapters() {
               <div className={styles.copyCol}>
                 <Reveal delay={index % 2 === 0 ? 120 : 0}>
                   <div className={styles.copy}>
+                    <p className={styles.counter}>
+                      {String(index + 1).padStart(2, '0')} /{' '}
+                      {String(journeyChapters.length).padStart(2, '0')}
+                    </p>
                     <p className={styles.theme}>{chapter.theme}</p>
                     <h3>{chapter.title}</h3>
                     <p className={styles.text}>{chapter.copy}</p>

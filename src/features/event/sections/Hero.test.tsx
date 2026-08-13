@@ -27,6 +27,15 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: 'View schedule' })).toBeInTheDocument();
   });
 
+  it('offers a storybook seal and a cue into the journey', () => {
+    renderHero();
+    expect(screen.getByText('A story in five turns')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Begin the journey' })).toHaveAttribute(
+      'href',
+      '#journey-heading',
+    );
+  });
+
   it('loads the enhanced scene layers as decorative, non-content art', () => {
     const { container } = renderHero();
     expect(

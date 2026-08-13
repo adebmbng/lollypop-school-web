@@ -7,9 +7,11 @@ import { StructuredEvent } from '../components/StructuredEvent';
 import { EventEssentials } from '../sections/EventEssentials';
 import { Hero } from '../sections/Hero';
 import { JourneyChapters } from '../sections/JourneyChapters';
+import { JourneyIndex } from '../sections/JourneyIndex';
 import { SchedulePreview } from '../sections/SchedulePreview';
 import { VenueSection } from '../sections/VenueSection';
 import { useEvent } from '../useEvent';
+import styles from './HomePage.module.css';
 
 export default function HomePage() {
   const { event, error } = useEvent();
@@ -35,25 +37,39 @@ export default function HomePage() {
   const updates = event.publicMetadata?.updates ?? [];
 
   return (
-    <>
+    <div className={styles.home}>
       <StructuredEvent event={event} />
       {updates.length > 0 ? (
         <UpdateBanner title={updates[0].title}>{updates[0].body}</UpdateBanner>
       ) : null}
       <Hero event={event} />
+      <JourneyIndex />
       <JourneyChapters />
       <EventEssentials event={event} />
       <SchedulePreview event={event} />
       <VenueSection event={event} />
-      <section id="rsvp" className="container" style={{ paddingBlock: 'var(--space-8)' }}>
-        <h2>Have an invitation?</h2>
-        <p className="text-muted">
-          Open the invitation link from the school, or enter its invitation code to respond.
-        </p>
-        <Button asChild size="lg">
-          <Link to="/rsvp">Open RSVP</Link>
-        </Button>
+      <section id="rsvp" className={styles.finalInvite} aria-labelledby="final-invite-heading">
+        <div className="container">
+          <div className={styles.finalOrnament} aria-hidden="true">
+            <svg viewBox="0 0 320 160" fill="none">
+              <path d="M3 127C70 7 164 15 222 77c26 28 52 33 95 12" />
+              <circle cx="233" cy="78" r="8" />
+              <path d="m287 27 3 8 8 3-8 3-3 8-3-8-8-3 8-3 3-8Z" />
+            </svg>
+          </div>
+          <div className={styles.finalCopy}>
+            <p className={styles.finalKicker}>One more little step</p>
+            <h2 id="final-invite-heading">Your place on the journey</h2>
+            <p>
+              Open the invitation from the school or enter its code to save your place, share your
+              details, and arrive with confidence.
+            </p>
+            <Button asChild size="lg" className={styles.finalButton}>
+              <Link to="/rsvp">Open RSVP</Link>
+            </Button>
+          </div>
+        </div>
       </section>
-    </>
+    </div>
   );
 }
