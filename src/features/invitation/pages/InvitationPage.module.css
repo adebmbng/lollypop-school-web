@@ -1,9 +1,3 @@
-.page {
-  display: grid;
-  place-items: center;
-  padding-block: var(--space-8);
-}
-
 .envelopeWrap {
   display: grid;
   gap: var(--space-5);
@@ -13,24 +7,62 @@
 
 .envelope {
   position: relative;
-  width: min(22rem, 100%);
+  width: min(27rem, 100%);
   aspect-ratio: 3 / 2;
-  border: 1px solid var(--color-border);
+  overflow: hidden;
+  border: 2px solid color-mix(in srgb, var(--color-journey-coral) 30%, var(--color-border));
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, var(--color-open-sky), var(--color-story-cream));
-  box-shadow: var(--shadow-md);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--color-story-cream) 80%, white), transparent),
+    url('/generated/invitation-card.webp') center / cover,
+    var(--color-story-cream);
+  box-shadow: var(--shadow-lg);
   cursor: pointer;
   display: grid;
   place-items: center;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.envelope::before,
+.envelope::after {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--color-journey-coral) 36%, transparent);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.envelope::before {
+  inset: -5rem auto auto -4rem;
+  width: 14rem;
+  height: 14rem;
+}
+
+.envelope::after {
+  inset: auto -3rem -6rem auto;
+  width: 15rem;
+  height: 15rem;
+}
+
+.envelope:hover,
+.envelope:focus-visible {
+  transform: translateY(-0.25rem) rotate(-1deg);
+  box-shadow: var(--shadow-lg), 0 0 0 0.5rem color-mix(in srgb, var(--color-journey-coral) 12%, transparent);
 }
 
 .seal {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-display);
   font-size: var(--text-lg);
-  color: var(--color-accent-text);
-  border: 2px solid var(--color-accent-text);
+  color: var(--color-ink-night);
+  border: 2px solid var(--color-journey-coral);
   border-radius: var(--radius-pill);
   padding: var(--space-2) var(--space-4);
+  background: color-mix(in srgb, var(--color-story-cream) 90%, transparent);
+  box-shadow: var(--shadow-sm);
 }
 
 .envelopeActions {
@@ -41,13 +73,17 @@
 }
 
 .card {
+  position: relative;
   max-width: 42rem;
   width: 100%;
-  padding: var(--space-7);
+  padding: clamp(var(--space-5), 6vw, var(--space-7));
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  border: 1px solid color-mix(in srgb, var(--color-journey-coral) 26%, var(--color-border));
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--color-story-cream) 82%, white), transparent),
+    url('/generated/invitation-card.webp') center / cover,
+    var(--color-surface);
+  box-shadow: var(--shadow-lg);
 
   /* Envelope "opening" reveal; disabled under reduced motion. */
   animation: cardRise var(--duration-slower) var(--ease-out) both;
@@ -122,4 +158,23 @@
 .privacy {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
+}
+
+@media (max-width: 30rem) {
+  .envelopeActions {
+    width: 100%;
+  }
+
+  .envelopeActions > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope,
+  .envelope:hover,
+  .envelope:focus-visible {
+    transform: none;
+    transition: none;
+  }
 }

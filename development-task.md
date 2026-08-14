@@ -3006,3 +3006,28 @@ Open risks:
 Next task:
 
 - Redesign invitation entry, envelope reveal, RSVP wizard, seating, and confirmation with the shared guest shell.
+
+### 2026-08-14 — Invitation entry and reveal keepsake
+
+Completed:
+
+- Reframed `/rsvp` as a coral/cream private journey-key entry with a trust panel, clear recovery link, and preserved token validation/navigation.
+- Reframed `/i/:invitationToken` as a paper invitation reveal using the existing invitation art, explicit open/skip controls, focused opened heading, event essentials, deadline, and private response actions.
+- Kept invalid/loading/recovery semantics and raw-token handling within the existing repository boundary.
+
+Verification:
+
+- Red phase: the entry/reveal tests failed against the previous page composition before implementation.
+- Green phase: `npm test -- src/features/invitation/pages/RsvpEntryPage.test.tsx src/features/invitation/pages/InvitationPage.test.tsx` — 4 tests passed.
+- `npm run typecheck` — passed.
+- `npx prettier --check src/features/invitation/pages src/features/seating/pages` — passed.
+- `npx oxlint src/features/invitation/pages src/features/seating/pages` — passed.
+
+Open risks:
+
+- Invitation recovery markup is still the older standalone treatment and should be brought into the shared story-state shell before the final guest-flow audit.
+- Physical mobile and blocked-image review remains outstanding.
+
+Next task:
+
+- Reframe the four-step RSVP wizard with shared progress and keepsake form states.
