@@ -3087,3 +3087,31 @@ Open risks:
 Next task:
 
 - Reframe graduate profile and manual/camera scanner flows with explicit privacy-safe behavior and camera-on-intent.
+
+### 2026-08-14 — Graduate profile, scanner, and recovery shell
+
+Completed:
+
+- Reframed `/g/:profileToken` as a profile keepsake with consent-safe portrait/placeholder art, memory, favorites, dream vignette, journey timeline, private QR share card, privacy panel, and clear navigation.
+- Reframed `/scan` with an opt-in camera card, QR framing treatment, lazy fallback decoder, explicit local-only wording, manual code entry, and an equal camera-free path.
+- Camera permission is not requested on mount; camera tracks, animation handles, and video sources are released on exit, decode, error, navigation, and unmount.
+- Added page-level heading support to `StoryState` so token-gated recovery retains a proper route H1.
+- Moved invitation recovery loading/error content into the shared invitation frame and updated route/integration assertions for the new page titles and manual scanner action.
+
+Verification:
+
+- Red phase: new profile/scanner tests and invitation-recovery test failed against the previous page composition and auto-start camera behavior.
+- Green phase: profile/scanner — 2 files, 4 tests passed; recovery — 1 test passed; shared story regression — 3 files, 6 tests passed.
+- `npm run typecheck` — passed.
+- `npx oxlint src/features/profile/pages` — passed.
+- `npx oxlint src/features/invitation/components` — passed.
+- `npx prettier --write ...` — completed with all files formatted correctly.
+
+Open risks:
+
+- Physical QR scanning on printed cards, low light, old devices, and camera permission UX still require real-device review; the repository continues to provide the safe manual fallback.
+- Optional selfie/face-presence reveal remains disabled pending organizer consent and privacy/legal approval; no identity matching or camera-derived profile authorization was added.
+
+Next task:
+
+- Run the full quality gate, update any remaining E2E assertions, inspect the production build and guest routes, and record final verification/open blockers.

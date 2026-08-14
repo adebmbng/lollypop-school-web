@@ -1,7 +1,7 @@
+import { GuestPageFrame, StoryState } from '@/components/story';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { useEvent } from '@/features/event/useEvent';
-import { Skeleton } from '@/components/primitives/Skeleton';
 import styles from './InvitationRecovery.module.css';
 
 type Recovery = 'invalid' | 'expired' | 'revoked';
@@ -32,28 +32,34 @@ export function InvitationRecovery({ status }: { status: Recovery }) {
 
   if (!event && !error) {
     return (
-      <div role="status" aria-label="Loading">
-        <Skeleton height="2rem" width="50%" />
-      </div>
+      <GuestPageFrame theme="invitation">
+        <StoryState
+          kind="loading"
+          title="Checking your invitation"
+          description="Making sure this private link is ready to open."
+        />
+      </GuestPageFrame>
     );
   }
 
   return (
-    <section className={styles.card} aria-labelledby="recovery-title">
-      <p className="eyebrow">Invitation</p>
-      <h1 id="recovery-title">{copy.title}</h1>
-      <p className={styles.body}>{copy.body}</p>
-      <p className={styles.body}>
-        {event ? (
-          <>
-            Questions? Contact {event.contactDisplayName} at <strong>{event.contactChannel}</strong>
-            .
-          </>
-        ) : null}
-      </p>
-      <Button asChild variant="secondary">
-        <Link to="/">Back to the event</Link>
-      </Button>
-    </section>
+    <GuestPageFrame theme="invitation" ariaLabelledBy="recovery-title">
+      <section className={styles.card}>
+        <p className="eyebrow">Invitation recovery</p>
+        <h1 id="recovery-title">{copy.title}</h1>
+        <p className={styles.body}>{copy.body}</p>
+        <p className={styles.body}>
+          {event ? (
+            <>
+              Questions? Contact {event.contactDisplayName} at{' '}
+              <strong>{event.contactChannel}</strong>.
+            </>
+          ) : null}
+        </p>
+        <Button asChild variant="secondary">
+          <Link to="/">Back to the event</Link>
+        </Button>
+      </section>
+    </GuestPageFrame>
   );
 }

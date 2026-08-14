@@ -6,8 +6,8 @@ import { expect, test } from '@playwright/test';
  */
 const ROUTES: { path: string; heading: string | RegExp }[] = [
   { path: '/', heading: /The Journey to Tomorrow/ },
-  { path: '/schedule', heading: 'The rundown' },
-  { path: '/venue', heading: 'Getting there' },
+  { path: '/schedule', heading: 'The day unfolds' },
+  { path: '/venue', heading: 'Find your way here' },
   { path: '/privacy', heading: 'Your privacy, plainly' },
   { path: '/accessibility', heading: 'Welcoming everyone' },
   { path: '/offline', heading: "You're offline" },

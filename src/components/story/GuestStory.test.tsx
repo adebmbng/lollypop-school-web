@@ -92,4 +92,19 @@ describe('guest story primitives', () => {
       'Try again shortly.',
     );
   });
+
+  it('supports page-level headings for route recovery states', () => {
+    renderWithProviders(
+      <StoryState
+        kind="invalid"
+        title="This page needs a fresh link"
+        description="No private details were opened."
+        headingLevel="h1"
+      />,
+    );
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'This page needs a fresh link' }),
+    ).toBeInTheDocument();
+  });
 });

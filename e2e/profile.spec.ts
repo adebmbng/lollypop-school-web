@@ -23,6 +23,6 @@ test('scanner page offers manual code entry', async ({ page }) => {
   await page.goto('/scan');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText("Open a graduate's story");
   await page.getByLabel('Profile code').fill(TOKEN);
-  await page.getByRole('button', { name: 'Open' }).click();
+  await page.getByRole('button', { name: 'Open story' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maya');
 });

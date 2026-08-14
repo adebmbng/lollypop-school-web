@@ -34,7 +34,7 @@ describe('App shell', () => {
     renderWithProviders(<App />);
     await user.click(await screen.findByRole('link', { name: 'Schedule' }, WAIT));
     expect(
-      await screen.findByRole('heading', { level: 1, name: 'The rundown' }, WAIT),
+      await screen.findByRole('heading', { level: 1, name: 'The day unfolds' }, WAIT),
     ).toBeInTheDocument();
   });
 });

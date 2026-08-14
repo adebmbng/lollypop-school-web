@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('arrival helper renders at a 320px viewport', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/venue');
-  await expect(page.getByRole('heading', { name: 'Getting there' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Find your way here' })).toBeVisible();
   await expect(page.getByText(/Jl\. Cipaganti No\. 47/).first()).toBeVisible();
 });
 
