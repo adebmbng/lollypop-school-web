@@ -1,39 +1,65 @@
-import { ErrorState } from '@/components/primitives/ErrorState';
-import { Skeleton } from '@/components/primitives/Skeleton';
+import { Button } from '@/components/primitives/Button';
+import { GuestPageFrame, KeepsakeCard, StoryIntro, StoryState } from '@/components/story';
+import { Link } from 'react-router-dom';
 import { useEvent } from '../useEvent';
 import { BandungArrival } from '../sections/BandungArrival';
+import styles from './VenuePage.module.css';
 
 export default function VenuePage() {
   const { event, error } = useEvent();
 
   if (error) {
-    return (
-      <ErrorState title="Could not load venue details" description="Please try again shortly." />
-    );
+    return <StoryState kind="error" title="Could not load venue details" description="Please try again shortly." />;
   }
 
   if (!event) {
     return (
-      <div role="status" aria-label="Loading venue">
-        <Skeleton height="2.5rem" width="40%" />
-        <Skeleton height="1rem" width="60%" style={{ marginBlockStart: 'var(--space-4)' }} />
-      </div>
+      <StoryState
+        kind="loading"
+        title="Finding the way"
+        description="Gathering the address, arrival notes, and accessibility details."
+      />
     );
   }
 
   return (
-    <>
-      <p className="eyebrow">Venue</p>
-      <h1>Getting there</h1>
-      <div style={{ marginBlockStart: 'var(--space-5)' }}>
+    <GuestPageFrame theme="event" ariaLabelledBy="venue-title">
+      <StoryIntro
+        eyebrow="Venue"
+        title={<span id="venue-title">Find your way here</span>}
+        lead="A clear arrival plan for a bright morning at the Lollypop Preschool Bandung campus."
+      >
+        <Button asChild size="lg">
+          <a href={event.mapUrl} target="_blank" rel="noreferrer noopener">
+            Get directions
+          </a>
+        </Button>
+      </StoryIntro>
+
+      <div className={styles.layout}>
         <BandungArrival event={event} />
+        <KeepsakeCard tone="mint">
+          <p className="eyebrow">Getting ready</p>
+          <h2>Arrival notes</h2>
+          <h3>Leave room for a warm welcome</h3>
+          <p>{event.arrivalGuidance}</p>
+          <div className={styles.note}>
+            <h3>What to wear</h3>
+            <p>{event.dressGuidance}</p>
+          </div>
+          <div className={styles.note}>
+            <h3>Need help?</h3>
+            <p>
+              {event.contactDisplayName}
+              <br />
+              {event.contactChannel}
+            </p>
+          </div>
+          <Button asChild variant="secondary">
+            <Link to="/accessibility">Read accessibility details</Link>
+          </Button>
+        </KeepsakeCard>
       </div>
-      <h3 style={{ marginBlockStart: 'var(--space-5)' }}>Contact</h3>
-      <p>
-        {event.contactDisplayName}
-        <br />
-        {event.contactChannel}
-      </p>
-    </>
+    </GuestPageFrame>
   );
 }

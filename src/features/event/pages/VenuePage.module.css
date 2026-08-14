@@ -1,0 +1,35 @@
+.layout {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.layout > :global(section) {
+  min-width: 0;
+}
+
+.note {
+  display: grid;
+  gap: var(--space-1);
+  padding-block-start: var(--space-3);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.note h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
+}
+
+.note p,
+.layout :global(.text-muted) {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+    align-items: start;
+  }
+}

@@ -23,7 +23,7 @@ export function LiveRundown({ items, timezone }: { items: RundownItem[]; timezon
   const sorted = sortedRundown(items);
 
   return (
-    <ol className={styles.timeline}>
+    <ol className={styles.timeline} aria-label="Event schedule">
       {sorted.map((item) => {
         const status = classifyRundownItem(item, now);
         const isCurrent = status === 'current';

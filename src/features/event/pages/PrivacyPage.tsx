@@ -1,39 +1,67 @@
+import { Button } from '@/components/primitives/Button';
+import { GuestPageFrame, KeepsakeCard, StoryIntro, TrustPanel } from '@/components/story';
+import { Link } from 'react-router-dom';
+import styles from './PrivacyPage.module.css';
+
 export default function PrivacyPage() {
   return (
-    <>
-      <p className="eyebrow">Privacy</p>
-      <h1>Your privacy, plainly</h1>
-      <p className="text-muted">
-        This site is built to protect children&apos;s privacy first. Here&apos;s what that means in
-        plain language.
-      </p>
+    <GuestPageFrame theme="trust" ariaLabelledBy="privacy-title">
+      <StoryIntro
+        eyebrow="Privacy"
+        title={<span id="privacy-title">Your privacy, plainly</span>}
+        lead="This site is built to protect children’s privacy first. Here is what that means in plain language."
+      />
 
-      <h2>Student profiles</h2>
-      <p>
-        A graduate&apos;s profile is shared only through a personal, revocable QR code. Each code
-        unlocks just that one profile, and only the fields a family has approved. Profiles are not
-        listed publicly, and search engines are asked not to index them.
-      </p>
+      <div className={styles.grid}>
+        <KeepsakeCard tone="cream">
+          <p className="eyebrow">Private by design</p>
+          <h2>QR and token access</h2>
+          <p>
+            A graduate profile is shared only through a personal, revocable QR code or private
+            link. The code contains a high-entropy token, not a child&apos;s name or personal
+            details. Profiles are not listed publicly.
+          </p>
+        </KeepsakeCard>
 
-      <h2>The camera</h2>
-      <p>
-        If you choose the selfie reveal, your camera stays on this device. We only check that two
-        faces are in frame; we do not identify anyone, and no photo or frame ever leaves your
-        device.
-      </p>
+        <KeepsakeCard tone="violet">
+          <p className="eyebrow">Your choice</p>
+          <h2>Camera stays local</h2>
+          <p>
+            The scanner starts only after you choose “Use camera”. It checks for a QR code on this
+            device, never identifies a child, never compares faces, and never uploads or saves a
+            camera frame. Manual code entry always works instead.
+          </p>
+        </KeepsakeCard>
 
-      <h2>What we never do</h2>
-      <ul>
-        <li>We never publish a child&apos;s full name, birthdate, or home details.</li>
-        <li>We never store or upload a camera frame.</li>
-        <li>We never sell or share personal data with advertisers.</li>
-      </ul>
+        <KeepsakeCard tone="mint">
+          <p className="eyebrow">Clear boundaries</p>
+          <h2>What we never collect</h2>
+          <ul>
+            <li>A public directory of children or searchable profile names.</li>
+            <li>Birthdates, home details, or camera images in generated art.</li>
+            <li>Biometric identifiers, face embeddings, or advertising profiles.</li>
+          </ul>
+        </KeepsakeCard>
 
-      <h2>Contact</h2>
-      <p>
-        Questions about privacy? Email <strong>info@lollypoppreschool.com</strong> and we&apos;ll
-        help.
-      </p>
-    </>
+        <KeepsakeCard tone="coral">
+          <p className="eyebrow">Questions</p>
+          <h2>Talk to the school</h2>
+          <p>
+            Questions about privacy? Email <strong>info@lollypoppreschool.com</strong> and we&apos;ll
+            help.
+          </p>
+          <Button asChild variant="secondary">
+            <Link to="/accessibility">Accessibility commitments</Link>
+          </Button>
+        </KeepsakeCard>
+      </div>
+
+      <TrustPanel title="A private journey">
+        <p>
+          Token-backed pages reveal only the information authorized for that invitation or
+          profile. Invalid, expired, or revoked links show no private content.
+        </p>
+      </TrustPanel>
+    </GuestPageFrame>
   );
 }

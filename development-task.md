@@ -2953,3 +2953,56 @@ Open risks:
 Next task:
 
 - Obtain organizer approval for the art direction and run the remaining physical-device visual regression pass before production launch.
+
+### 2026-08-14 — Guest story primitives
+
+Completed:
+
+- Added the shared `GuestPageFrame`, `StoryIntro`, `JourneyProgress`, `KeepsakeCard`, `TrustPanel`, `ActionGroup`, and `StoryState` primitives for the guest-facing redesign.
+- Added semantic component coverage for route themes, headings, progress state, trust links, action navigation, and loading/error live regions.
+
+Verification:
+
+- Red phase: `npm test -- src/components/story/GuestStory.test.tsx` failed because the shared module did not exist.
+- Green phase: `npm test -- src/components/story/GuestStory.test.tsx` — 3 tests passed.
+- `npm run typecheck` — passed.
+- `npx prettier --check src/components/story` — passed.
+- `npx oxlint src/components/story` — passed.
+
+Open risks:
+
+- Shared primitives are not yet consumed by the guest routes; page-level responsive and visual verification remains.
+- Existing generated art remains development fixture content pending organizer/design approval.
+
+Next task:
+
+- Redesign `/schedule`, `/venue`, `/privacy`, `/accessibility`, and `/offline` with the shared guest shell.
+
+### 2026-08-14 — Public guest pages story pass
+
+Completed:
+
+- Reframed schedule as “The day unfolds” with a semantic event timeline, route-themed keepsake cards, calendar actions, RSVP entry, and venue handoff.
+- Reframed venue as “Find your way here” with readable directions first, existing Bandung atmosphere, arrival notes, dress guidance, contact help, and accessibility handoff.
+- Rewrote privacy into token, local-camera, never-collected, and contact sections with a direct accessibility link; removed identity/selfie wording from the public promise.
+- Reworked accessibility into practical venue, keyboard/focus, motion/readability, and camera-free path cards.
+- Reworked offline into a lightweight cached-essentials boundary with clear connection-dependent actions and no remote imagery requirement.
+- Added responsive timeline/path styling and reduced-motion-safe hover behavior.
+
+Verification:
+
+- Red phase: the six public route tests failed against the previous markup before implementation.
+- Green phase: six targeted public tests passed.
+- `npm run typecheck` — passed.
+- `npx prettier --check src/features/schedule src/features/event/pages src/features/event/sections/../pages` — passed.
+- `npx oxlint src/features/schedule src/features/event/pages` — passed.
+- `git diff --check` — passed.
+
+Open risks:
+
+- Existing route E2E assertions still use the previous schedule/venue headings and need updating in the final integration slice.
+- Physical breakpoint and blocked-image review remains outstanding.
+
+Next task:
+
+- Redesign invitation entry, envelope reveal, RSVP wizard, seating, and confirmation with the shared guest shell.
