@@ -1,0 +1,54 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  overflow: hidden;
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  border: 1px solid color-mix(in srgb, var(--card-accent) 25%, var(--color-border));
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  color: var(--card-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.card::after {
+  position: absolute;
+  inset: auto -2rem -3rem auto;
+  width: 9rem;
+  height: 9rem;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 35%, transparent);
+  border-radius: 50%;
+  content: '';
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.card[data-keepsake-tone='cream'] {
+  --card-bg: var(--color-story-cream);
+  --card-text: var(--color-ink-night);
+  --card-accent: var(--color-sunrise-orange);
+}
+
+.card[data-keepsake-tone='coral'] {
+  --card-bg: #fff0ed;
+  --card-text: var(--color-ink-night);
+  --card-accent: var(--color-journey-coral);
+}
+
+.card[data-keepsake-tone='mint'] {
+  --card-bg: #ecfaf4;
+  --card-text: var(--color-ink-night);
+  --card-accent: var(--color-meadow-mint);
+}
+
+.card[data-keepsake-tone='violet'] {
+  --card-bg: #f2efff;
+  --card-text: var(--color-ink-night);
+  --card-accent: var(--color-dream-violet);
+}
+
+.card[data-keepsake-tone='ink'] {
+  --card-bg: var(--color-ink-night);
+  --card-text: var(--color-story-cream);
+  --card-accent: var(--color-star-gold);
+}

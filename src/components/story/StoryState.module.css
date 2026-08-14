@@ -1,0 +1,93 @@
+.state {
+  position: relative;
+  display: grid;
+  min-height: 12rem;
+  overflow: hidden;
+  align-items: center;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-paper-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.state::before,
+.state::after {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--state-accent) 38%, transparent);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.state::before {
+  inset: -4rem -3rem auto auto;
+  width: 12rem;
+  height: 12rem;
+}
+
+.state::after {
+  inset: auto auto -5rem -3rem;
+  width: 10rem;
+  height: 10rem;
+}
+
+.loading {
+  --state-accent: var(--color-open-sky);
+}
+
+.empty,
+.offline {
+  --state-accent: var(--color-dream-violet);
+}
+
+.invalid,
+.expired,
+.revoked,
+.error,
+.conflict {
+  --state-accent: var(--color-journey-coral);
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  max-width: 36rem;
+}
+
+.copy h2 {
+  font-size: var(--text-2xl);
+}
+
+.copy > p:not(.eyebrow) {
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-2);
+}
+
+.orbit {
+  position: absolute;
+  inset: 50% 2rem auto auto;
+  width: 4rem;
+  height: 4rem;
+  border: 2px solid color-mix(in srgb, var(--state-accent) 48%, transparent);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.orbit::after {
+  position: absolute;
+  inset: -0.35rem auto auto 50%;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--state-accent);
+  content: '';
+}

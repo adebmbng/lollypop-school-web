@@ -1,0 +1,105 @@
+.frame {
+  --story-accent: var(--color-journey-coral);
+  --story-accent-soft: color-mix(in srgb, var(--story-accent) 16%, transparent);
+  --story-surface: var(--color-paper-white);
+  --story-ink: var(--color-ink-night);
+  position: relative;
+  isolation: isolate;
+  min-height: min(60rem, calc(100vh - var(--header-height) - var(--space-7)));
+  overflow: clip;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 85% 4%, var(--story-accent-soft), transparent 28rem),
+    linear-gradient(145deg, color-mix(in srgb, var(--story-surface) 94%, white), var(--story-surface));
+  color: var(--story-ink);
+  box-shadow: var(--shadow-md);
+}
+
+.frame[data-route-theme='event'] {
+  --story-accent: var(--color-sunrise-orange);
+  --story-surface: var(--color-story-cream);
+}
+
+.frame[data-route-theme='invitation'] {
+  --story-accent: var(--color-journey-coral);
+  --story-surface: #fff5f1;
+}
+
+.frame[data-route-theme='seating'] {
+  --story-accent: var(--color-meadow-mint);
+  --story-surface: #f1fbf7;
+}
+
+.frame[data-route-theme='profile'] {
+  --story-accent: var(--color-dream-violet);
+  --story-surface: #f6f2ff;
+}
+
+.frame[data-route-theme='trust'] {
+  --story-accent: var(--color-open-sky);
+  --story-surface: #f4fbff;
+}
+
+.frame[data-route-theme='offline'] {
+  --story-accent: var(--color-dream-violet);
+  --story-surface: #f7f3ff;
+}
+
+.frame::before,
+.frame::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--story-accent) 24%, transparent);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.frame::before {
+  inset: 2rem -8rem auto auto;
+  width: 20rem;
+  height: 20rem;
+  transform: rotate(-18deg);
+}
+
+.frame::after {
+  inset: auto auto -11rem -7rem;
+  width: 22rem;
+  height: 22rem;
+  border-color: color-mix(in srgb, var(--color-star-gold) 28%, transparent);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.art > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-6);
+  width: min(100%, 60rem);
+  margin-inline: auto;
+  padding: clamp(var(--space-5), 5vw, var(--space-8));
+}
+
+@media (min-width: 48rem) {
+  .frame {
+    min-height: 0;
+  }
+
+  .content {
+    gap: var(--space-7);
+    padding: clamp(var(--space-7), 7vw, var(--space-9));
+  }
+}

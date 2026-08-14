@@ -1,0 +1,50 @@
+.panel {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-open-sky) 32%, var(--color-border));
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-paper-white) 84%, var(--color-open-sky));
+}
+
+.seal {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-star-gold);
+  color: var(--color-ink-night);
+}
+
+.seal svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.copy h2 {
+  font-size: var(--text-lg);
+}
+
+.copy p,
+.copy li {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.link {
+  width: fit-content;
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
