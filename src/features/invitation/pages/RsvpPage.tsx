@@ -150,131 +150,131 @@ export default function RsvpPage() {
 
       <KeepsakeCard tone="coral">
         <div className={styles.body}>
-        {error ? (
-          <p className={styles.error} role="alert">
-            {error}
-          </p>
-        ) : null}
+          {error ? (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          ) : null}
 
-        {step === 'attending' ? (
-          <fieldset className={styles.fieldset}>
-            <h2 className={styles.stepHeading}>Start with the big answer</h2>
-            <legend>Will you attend?</legend>
-            <div className={styles.choiceRow}>
-              {(['yes', 'no'] as RsvpAnswer[]).map((value) => (
-                <label key={value} className={styles.choice}>
+          {step === 'attending' ? (
+            <fieldset className={styles.fieldset}>
+              <h2 className={styles.stepHeading}>Start with the big answer</h2>
+              <legend>Will you attend?</legend>
+              <div className={styles.choiceRow}>
+                {(['yes', 'no'] as RsvpAnswer[]).map((value) => (
+                  <label key={value} className={styles.choice}>
+                    <input
+                      type="radio"
+                      name="attending"
+                      value={value}
+                      checked={answer === value}
+                      onChange={() => setAnswer(value)}
+                    />
+                    <span>
+                      {value === 'yes' ? 'Yes, we&apos;ll be there' : 'No, we can&apos;t make it'}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
+          {step === 'guests' && answer === 'no' ? (
+            <p className={styles.note}>
+              We&apos;re sorry to miss you. Let&apos;s get your details set.
+            </p>
+          ) : null}
+
+          {step === 'guests' && answer === 'yes' ? (
+            <fieldset className={styles.fieldset}>
+              <h2 className={styles.stepHeading}>Who is coming along?</h2>
+              <legend>Confirm up to {invitation.maxGuests} guests</legend>
+              {invitation.guests.map((g) => (
+                <label key={g.id} className={styles.checkbox}>
                   <input
-                    type="radio"
-                    name="attending"
-                    value={value}
-                    checked={answer === value}
-                    onChange={() => setAnswer(value)}
+                    type="checkbox"
+                    checked={confirmedGuestIds.includes(g.id)}
+                    disabled={
+                      !confirmedGuestIds.includes(g.id) &&
+                      confirmedGuestIds.length >= invitation.maxGuests
+                    }
+                    onChange={() =>
+                      setConfirmedGuestIds((ids) =>
+                        ids.includes(g.id) ? ids.filter((id) => id !== g.id) : [...ids, g.id],
+                      )
+                    }
                   />
-                  <span>
-                    {value === 'yes' ? 'Yes, we&apos;ll be there' : 'No, we can&apos;t make it'}
-                  </span>
+                  <span>{g.firstName}</span>
                 </label>
               ))}
-            </div>
-          </fieldset>
-        ) : null}
+            </fieldset>
+          ) : null}
 
-        {step === 'guests' && answer === 'no' ? (
-          <p className={styles.note}>
-            We&apos;re sorry to miss you. Let&apos;s get your details set.
-          </p>
-        ) : null}
-
-        {step === 'guests' && answer === 'yes' ? (
-          <fieldset className={styles.fieldset}>
-            <h2 className={styles.stepHeading}>Who is coming along?</h2>
-            <legend>Confirm up to {invitation.maxGuests} guests</legend>
-            {invitation.guests.map((g) => (
-              <label key={g.id} className={styles.checkbox}>
+          {step === 'details' ? (
+            <fieldset className={styles.fieldset}>
+              <h2 className={styles.stepHeading}>A few details for a warm welcome</h2>
+              <legend>Anything we should know?</legend>
+              <label className={styles.field}>
+                <span>Meal choice</span>
+                <select
+                  value={details.mealChoice}
+                  onChange={(e) =>
+                    setDetails((d) => ({
+                      ...d,
+                      mealChoice: e.target.value as RsvpDetails['mealChoice'],
+                    }))
+                  }
+                >
+                  <option value="classic">Classic</option>
+                  <option value="vegetarian">Vegetarian</option>
+                  <option value="vegan">Vegan</option>
+                  <option value="none">No meal needed</option>
+                </select>
+              </label>
+              <label className={styles.field}>
+                <span>Dietary allergies (optional)</span>
+                <input
+                  type="text"
+                  value={details.allergies}
+                  maxLength={280}
+                  onChange={(e) => setDetails((d) => ({ ...d, allergies: e.target.value }))}
+                />
+              </label>
+              <label className={styles.checkbox}>
                 <input
                   type="checkbox"
-                  checked={confirmedGuestIds.includes(g.id)}
-                  disabled={
-                    !confirmedGuestIds.includes(g.id) &&
-                    confirmedGuestIds.length >= invitation.maxGuests
-                  }
-                  onChange={() =>
-                    setConfirmedGuestIds((ids) =>
-                      ids.includes(g.id) ? ids.filter((id) => id !== g.id) : [...ids, g.id],
-                    )
+                  checked={details.mobilityAssistance}
+                  onChange={(e) =>
+                    setDetails((d) => ({ ...d, mobilityAssistance: e.target.checked }))
                   }
                 />
-                <span>{g.firstName}</span>
+                <span>I&apos;d like mobility or accessibility assistance</span>
               </label>
-            ))}
-          </fieldset>
-        ) : null}
+              <label className={styles.field}>
+                <span>Optional note</span>
+                <textarea
+                  rows={3}
+                  value={details.note}
+                  maxLength={500}
+                  onChange={(e) => setDetails((d) => ({ ...d, note: e.target.value }))}
+                />
+              </label>
+            </fieldset>
+          ) : null}
 
-        {step === 'details' ? (
-          <fieldset className={styles.fieldset}>
-            <h2 className={styles.stepHeading}>A few details for a warm welcome</h2>
-            <legend>Anything we should know?</legend>
-            <label className={styles.field}>
-              <span>Meal choice</span>
-              <select
-                value={details.mealChoice}
-                onChange={(e) =>
-                  setDetails((d) => ({
-                    ...d,
-                    mealChoice: e.target.value as RsvpDetails['mealChoice'],
-                  }))
-                }
-              >
-                <option value="classic">Classic</option>
-                <option value="vegetarian">Vegetarian</option>
-                <option value="vegan">Vegan</option>
-                <option value="none">No meal needed</option>
-              </select>
-            </label>
-            <label className={styles.field}>
-              <span>Dietary allergies (optional)</span>
-              <input
-                type="text"
-                value={details.allergies}
-                maxLength={280}
-                onChange={(e) => setDetails((d) => ({ ...d, allergies: e.target.value }))}
+          {step === 'review' ? (
+            <>
+              <h2 className={styles.stepHeading}>Review your response</h2>
+              <Review
+                answer={answer!}
+                confirmedGuestIds={confirmedGuestIds}
+                details={details}
+                invitation={invitation}
               />
-            </label>
-            <label className={styles.checkbox}>
-              <input
-                type="checkbox"
-                checked={details.mobilityAssistance}
-                onChange={(e) =>
-                  setDetails((d) => ({ ...d, mobilityAssistance: e.target.checked }))
-                }
-              />
-              <span>I&apos;d like mobility or accessibility assistance</span>
-            </label>
-            <label className={styles.field}>
-              <span>Optional note</span>
-              <textarea
-                rows={3}
-                value={details.note}
-                maxLength={500}
-                onChange={(e) => setDetails((d) => ({ ...d, note: e.target.value }))}
-              />
-            </label>
-          </fieldset>
-        ) : null}
+            </>
+          ) : null}
 
-        {step === 'review' ? (
-          <>
-            <h2 className={styles.stepHeading}>Review your response</h2>
-            <Review
-              answer={answer!}
-              confirmedGuestIds={confirmedGuestIds}
-              details={details}
-              invitation={invitation}
-            />
-          </>
-        ) : null}
-
-        <ActionGroup ariaLabel="RSVP navigation" align="end">
+          <ActionGroup ariaLabel="RSVP navigation" align="end">
             {stepIndex > 0 ? (
               <Button variant="ghost" onClick={() => setStep(steps[stepIndex - 1].key)}>
                 Back
@@ -293,7 +293,7 @@ export default function RsvpPage() {
                 {submitting ? 'Submitting…' : 'Submit response'}
               </Button>
             )}
-        </ActionGroup>
+          </ActionGroup>
         </div>
       </KeepsakeCard>
 

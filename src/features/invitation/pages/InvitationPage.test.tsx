@@ -32,7 +32,9 @@ describe('InvitationPage', () => {
       'data-route-theme',
       'invitation',
     );
-    expect(screen.getByRole('heading', { name: 'Something special is waiting' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Something special is waiting' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open invitation' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Skip animation' })).toBeInTheDocument();
   });

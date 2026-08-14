@@ -1,6 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
-import { ActionGroup, GuestPageFrame, KeepsakeCard, StoryState, TrustPanel } from '@/components/story';
+import {
+  ActionGroup,
+  GuestPageFrame,
+  KeepsakeCard,
+  StoryState,
+  TrustPanel,
+} from '@/components/story';
 import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
 import { useEvent } from '@/features/event/useEvent';
 import { buildIcs, downloadIcs, googleCalendarUrl } from '@/lib/dates/ics';
@@ -88,7 +94,9 @@ export default function ConfirmationPage() {
       ) : null}
       <div className={styles.intro}>
         <p className="eyebrow">Thank you</p>
-        <h1 id="confirmation-title">{accepted ? 'See you there!' : 'Thanks for letting us know'}</h1>
+        <h1 id="confirmation-title">
+          {accepted ? 'See you there!' : 'Thanks for letting us know'}
+        </h1>
         <p className={styles.deck}>
           {accepted
             ? `Your response for ${invitation.householdLabel} is saved. You can change it any time before the deadline.`

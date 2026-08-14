@@ -65,10 +65,14 @@ export default function RsvpEntryPage() {
         </form>
       </KeepsakeCard>
 
-      <TrustPanel title="A private invitation" href="/venue" linkLabel="Contact the school for help">
+      <TrustPanel
+        title="A private invitation"
+        href="/venue"
+        linkLabel="Contact the school for help"
+      >
         <p>
-          Your code is an invitation key, not a public name or profile. Keep it private and share
-          it only with the people coming with you.
+          Your code is an invitation key, not a public name or profile. Keep it private and share it
+          only with the people coming with you.
         </p>
       </TrustPanel>
 

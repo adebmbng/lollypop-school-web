@@ -17,9 +17,9 @@ export default function PrivacyPage() {
           <p className="eyebrow">Private by design</p>
           <h2>QR and token access</h2>
           <p>
-            A graduate profile is shared only through a personal, revocable QR code or private
-            link. The code contains a high-entropy token, not a child&apos;s name or personal
-            details. Profiles are not listed publicly.
+            A graduate profile is shared only through a personal, revocable QR code or private link.
+            The code contains a high-entropy token, not a child&apos;s name or personal details.
+            Profiles are not listed publicly.
           </p>
         </KeepsakeCard>
 
@@ -47,8 +47,8 @@ export default function PrivacyPage() {
           <p className="eyebrow">Questions</p>
           <h2>Talk to the school</h2>
           <p>
-            Questions about privacy? Email <strong>info@lollypoppreschool.com</strong> and we&apos;ll
-            help.
+            Questions about privacy? Email <strong>info@lollypoppreschool.com</strong> and
+            we&apos;ll help.
           </p>
           <Button asChild variant="secondary">
             <Link to="/accessibility">Accessibility commitments</Link>
@@ -58,8 +58,8 @@ export default function PrivacyPage() {
 
       <TrustPanel title="A private journey">
         <p>
-          Token-backed pages reveal only the information authorized for that invitation or
-          profile. Invalid, expired, or revoked links show no private content.
+          Token-backed pages reveal only the information authorized for that invitation or profile.
+          Invalid, expired, or revoked links show no private content.
         </p>
       </TrustPanel>
     </GuestPageFrame>

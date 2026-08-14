@@ -19,10 +19,7 @@ describe('SchedulePage', () => {
     expect(screen.getByTestId('guest-page-frame')).toHaveAttribute('data-route-theme', 'event');
     expect(screen.getByRole('heading', { name: 'The day unfolds' })).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Event schedule' })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Open RSVP' })[0]).toHaveAttribute(
-      'href',
-      '/rsvp',
-    );
+    expect(screen.getAllByRole('link', { name: 'Open RSVP' })[0]).toHaveAttribute('href', '/rsvp');
     expect(screen.getAllByRole('link', { name: 'Getting here' })[0]).toHaveAttribute(
       'href',
       '/venue',

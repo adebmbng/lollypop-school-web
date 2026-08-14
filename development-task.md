@@ -3115,3 +3115,48 @@ Open risks:
 Next task:
 
 - Run the full quality gate, update any remaining E2E assertions, inspect the production build and guest routes, and record final verification/open blockers.
+
+### 2026-08-14 — Timeline data-quality hardening from visual review
+
+Completed:
+
+- Visual review of the live-configured profile route found repeated timeline chapters caused by repeated seed imports.
+- Traced the duplication to `profile_timeline` lacking a `(profile_id, position)` uniqueness guard while the seed used an unconstrained `on conflict do nothing`.
+- Added exact-repeat filtering at the guest presentation boundary, changed the seed to an idempotent positional upsert, and added migration `0008_profile_timeline_uniqueness.sql` to remove existing duplicates and enforce the constraint for future imports.
+
+Verification:
+
+- Red phase: the timeline deduplication test failed because the helper did not yet exist.
+- Green phase: timeline helper and profile page tests passed; the production-configured browser render now shows exactly four journey stages.
+- Production visual review confirmed the profile and seating keepsakes render with their decorative art, readable content, and interactive controls above the artwork.
+
+Open risks:
+
+- Applying the new Supabase migration remains dependent on the linked project workflow; the client boundary is defensive until the migration is applied remotely.
+
+Next task:
+
+- Re-run the complete formatter, lint, typecheck, unit, build, and browser E2E quality gate after this hardening change.
+
+### 2026-08-14 — Guest-facing redesign quality gate
+
+Completed:
+
+- Completed the approved guest-facing redesign across event information, invitation entry/reveal, RSVP, seating, confirmation, graduate profile, scanner, privacy, accessibility, and offline routes.
+- Generated and integrated the missing seating atmosphere assets, with exact prompts and runtime paths recorded in `docs/asset-prompts.md`.
+- Kept `/admin` and `/playground` out of scope and left the optional selfie/face-presence feature disabled pending consent and privacy/legal approval.
+
+Final verification:
+
+- `npm run format:check` — passed.
+- `npm run lint` — passed with existing repository warnings only (console statements in backend/test scripts, error boundary, QR generator, and Fast Refresh export warnings).
+- `npm run typecheck` — passed.
+- `npm run test` — 52 files, 136 tests passed.
+- `npm run build` — passed; 303 modules transformed, route chunks emitted, and the `jsQR` fallback remains a separate lazy chunk.
+- `npm run test:e2e` — 22 tests passed, including 320px, reduced motion, blocked images, offline, route, invitation/RSVP, profile/scanner, seating, and axe checks.
+- Manual visual review — profile and seating keepsakes inspected at desktop scale; decorative art remains behind readable HTML and interactive controls.
+
+Remaining blockers/open risks:
+
+- Applying Supabase migration `0008_profile_timeline_uniqueness.sql` to the linked remote project remains an external deployment step; the guest client is defensive until that migration is applied.
+- Physical printed-QR, low-light, old-device, power, and final organizer art/content approval remain launch review items.

@@ -75,7 +75,9 @@ cross join lateral (values
   (3, 'Ready for tomorrow', 'Graduating with a heart full of wonder.')
 ) as s(position, label, summary)
 where p.display_name = 'Maya'
-on conflict do nothing;
+on conflict (profile_id, position) do update
+  set label = excluded.label,
+      summary = excluded.summary;
 
 -- Venue layout and seats (mirrors the seating fixture).
 insert into public.venue_layout (event_id, name, stage_orientation, rows, seats_per_row)

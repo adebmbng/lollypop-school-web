@@ -9,7 +9,13 @@ export default function VenuePage() {
   const { event, error } = useEvent();
 
   if (error) {
-    return <StoryState kind="error" title="Could not load venue details" description="Please try again shortly." />;
+    return (
+      <StoryState
+        kind="error"
+        title="Could not load venue details"
+        description="Please try again shortly."
+      />
+    );
   }
 
   if (!event) {

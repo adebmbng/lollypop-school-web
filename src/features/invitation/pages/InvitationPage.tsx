@@ -153,8 +153,8 @@ export default function InvitationPage() {
             )}
             <TrustPanel title="Your details stay private">
               <p>
-                Your response is shared only with the organizers. You can update it any time
-                before the deadline.
+                Your response is shared only with the organizers. You can update it any time before
+                the deadline.
               </p>
             </TrustPanel>
           </div>

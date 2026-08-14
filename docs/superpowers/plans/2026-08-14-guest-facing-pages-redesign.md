@@ -68,10 +68,12 @@ Profile, scanner, assets, and project records:
 ### Task 1: Build the shared guest story primitives
 
 **Files:**
+
 - Create the shared files listed under “Shared presentation files” above.
 - Test: `src/components/story/GuestStory.test.tsx`.
 
 **Interfaces:**
+
 - `GuestPageFrame` consumes `theme`, optional `art`, and children; produces a themed `<main>`-compatible page section with `data-route-theme` and an optional `aria-labelledby` connection.
 - `StoryIntro` consumes `eyebrow`, `title`, optional `lead`, and optional `children`; produces one heading and practical supporting copy in normal document flow.
 - `JourneyProgress` consumes `steps: readonly { key: string; label: string; href?: string; status?: 'current' | 'complete' | 'upcoming' }[]`, `ariaLabel`, and optional `onStepSelect`; produces an ordered list with `aria-current="step"` on the current item.
@@ -103,11 +105,13 @@ Profile, scanner, assets, and project records:
 ### Task 2: Redesign the public information routes
 
 **Files:**
+
 - Modify/create the schedule, venue, privacy, accessibility, and offline files listed under “Public route files.”
 - Reuse `src/features/event/sections/BandungArrival.tsx` and its existing data contract; do not duplicate venue fixtures.
 - Tests: the five new page tests plus the existing `LiveRundown` tests.
 
 **Interfaces:**
+
 - Public pages consume `useEvent()` and the existing `rundownFixture`; they produce the same route URLs and calendar/directions actions.
 - `LiveRundown` continues to consume `items` and `timezone`, but its ordered list gets a visible timeline presentation and a stable accessible label.
 
@@ -138,12 +142,14 @@ Profile, scanner, assets, and project records:
 ### Task 3: Redesign invitation entry and invitation reveal
 
 **Files:**
+
 - Modify `src/features/invitation/pages/RsvpEntryPage.tsx` and `.module.css`.
 - Modify `src/features/invitation/pages/InvitationPage.tsx` and `.module.css`.
 - Create `src/features/invitation/pages/InvitationPage.test.tsx` and extend `RsvpEntryPage.test.tsx`.
 - Reuse `src/features/invitation/components/InvitationRecovery.tsx` and its state semantics.
 
 **Interfaces:**
+
 - `RsvpEntryPage` still validates with `isValidTokenShape` and navigates to `/i/:invitationToken`.
 - `InvitationPage` still resolves with `useInvitation`, reads event data with `useEvent`, and keeps envelope open/skip focus handoff.
 
@@ -174,11 +180,13 @@ Profile, scanner, assets, and project records:
 ### Task 4: Redesign the RSVP wizard
 
 **Files:**
+
 - Modify `src/features/invitation/pages/RsvpPage.tsx` and `.module.css`.
 - Create `src/features/invitation/pages/RsvpPage.test.tsx`.
 - Reuse `rsvpDraft.ts`, `rsvpValidation.ts`, `invitationRepository`, and `InvitationRecovery` without changing their data contracts.
 
 **Interfaces:**
+
 - The existing `Step` order remains `attending | guests | details | review`.
 - Existing `buildSubmission`, `validateRsvp`, draft persistence, and `submitRsvp` remain the source of truth.
 
@@ -209,11 +217,13 @@ Profile, scanner, assets, and project records:
 ### Task 5: Redesign seating and confirmation
 
 **Files:**
+
 - Modify `src/features/seating/pages/SeatsPage.tsx` and `.module.css`; create `src/features/seating/pages/SeatsPage.test.tsx`.
 - Modify `src/features/invitation/pages/ConfirmationPage.tsx` and `.module.css`; create `src/features/invitation/pages/ConfirmationPage.test.tsx`.
 - Reuse `src/features/seating/useSeats.ts`, `seatingLogic.ts`, `seatRepository`, existing invitation state, and calendar/directions helpers.
 
 **Interfaces:**
+
 - Seats continue to use `Seat`, `SeatHold`, `VenueLayout`, and repository result statuses without client-side authority changes.
 - Confirmation continues to derive accepted/declined state from the loaded invitation and keeps all existing calendar, Google Calendar, directions, update, and back links.
 
@@ -248,11 +258,13 @@ Profile, scanner, assets, and project records:
 ### Task 6: Redesign profile and make camera access intentional
 
 **Files:**
+
 - Modify `src/features/profile/pages/GraduateProfilePage.tsx` and `.module.css`; create `src/features/profile/pages/GraduateProfilePage.test.tsx`.
 - Modify `src/features/profile/pages/ScannerPage.tsx` and `.module.css`; create `src/features/profile/pages/ScannerPage.test.tsx`.
 - Reuse `profileRepository`, `toDataUrl`, token resolver statuses, native `BarcodeDetector`, lazy `jsQR`, and existing cleanup behavior.
 
 **Interfaces:**
+
 - Graduate profile states remain `loading | loaded | invalid | revoked` with no partial private data before authorization resolves.
 - Scanner continues to extract only `/g/:token` values matching the existing high-entropy token shape and supports manual entry without camera permission.
 
@@ -287,6 +299,7 @@ Profile, scanner, assets, and project records:
 ### Task 7: Generate and integrate the optional seating atmosphere assets
 
 **Files:**
+
 - Modify `docs/asset-prompts.md` with the exact prompts below.
 - Add `public/generated/seating-atmosphere.png` and `public/generated/seating-atmosphere-mobile.png` after image inspection and validation.
 - Modify `src/features/seating/pages/SeatsPage.tsx` or `.module.css` only if the finished asset materially improves the map without competing with seat controls.
@@ -342,6 +355,7 @@ Avoid: identifiable children or adults, faces, real venue landmarks, photorealis
 ### Task 8: Integrate, update the development log, and run the quality gate
 
 **Files:**
+
 - Modify `development-task.md` with concise evidence entries for the completed guest-facing slices and the exact next task/open risk.
 - Modify existing route/e2e tests only where the new accessible copy or explicit scanner action requires updated assertions.
 - Do not modify organizer `/admin` or development `/playground` files.

@@ -12,6 +12,7 @@ import { Button } from '@/components/primitives/Button';
 import { toDataUrl } from '@/lib/qr/qr';
 import { profileRepository } from '@/lib/api/repositories';
 import type { GraduateProfile, ProfileTimeline } from '../schema';
+import { uniqueTimelineStages } from '../timeline';
 import styles from './GraduateProfilePage.module.css';
 
 type LoadState =
@@ -95,6 +96,7 @@ export default function GraduateProfilePage() {
 
   const { profile, timeline } = state;
   const themeClass = styles[profile.colorTheme] ?? styles.story;
+  const timelineStages = uniqueTimelineStages(timeline.stages);
   const fields: { label: string; value?: string }[] = [
     { label: 'Favorite activity', value: profile.favoriteActivity },
     { label: 'Favorite book', value: profile.favoriteBook },
@@ -191,7 +193,7 @@ export default function GraduateProfilePage() {
           <p className="eyebrow">The chapters so far</p>
           <h2 id="timeline-title">Their journey</h2>
           <ol className={styles.timeline}>
-            {timeline.stages.map((stage) => (
+            {timelineStages.map((stage) => (
               <li key={stage.label}>
                 <span className={styles.timelineMarker} aria-hidden="true" />
                 <div>

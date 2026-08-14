@@ -37,7 +37,11 @@
 .artwork::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--color-story-cream) 16%, transparent), var(--color-meadow-mint) 92%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-story-cream) 16%, transparent),
+    var(--color-meadow-mint) 92%
+  );
   content: '';
 }
 
@@ -101,7 +105,11 @@
   border-radius: var(--radius-md);
   border: 1px solid color-mix(in srgb, var(--color-meadow-mint) 52%, var(--color-border));
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--color-paper-white) 72%, transparent), transparent),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-paper-white) 72%, transparent),
+      transparent
+    ),
     var(--color-story-cream);
   font-family: var(--font-display);
   font-size: var(--text-lg);

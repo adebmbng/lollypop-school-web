@@ -49,7 +49,9 @@
 .envelope:hover,
 .envelope:focus-visible {
   transform: translateY(-0.25rem) rotate(-1deg);
-  box-shadow: var(--shadow-lg), 0 0 0 0.5rem color-mix(in srgb, var(--color-journey-coral) 12%, transparent);
+  box-shadow:
+    var(--shadow-lg),
+    0 0 0 0.5rem color-mix(in srgb, var(--color-journey-coral) 12%, transparent);
 }
 
 .seal {

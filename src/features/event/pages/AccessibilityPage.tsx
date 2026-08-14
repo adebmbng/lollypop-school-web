@@ -1,4 +1,10 @@
-import { GuestPageFrame, KeepsakeCard, StoryIntro, StoryState, TrustPanel } from '@/components/story';
+import {
+  GuestPageFrame,
+  KeepsakeCard,
+  StoryIntro,
+  StoryState,
+  TrustPanel,
+} from '@/components/story';
 import { useEvent } from '../useEvent';
 import styles from './AccessibilityPage.module.css';
 
@@ -6,7 +12,13 @@ export default function AccessibilityPage() {
   const { event, error } = useEvent();
 
   if (error) {
-    return <StoryState kind="error" title="Could not load accessibility details" description="Please try again shortly." />;
+    return (
+      <StoryState
+        kind="error"
+        title="Could not load accessibility details"
+        description="Please try again shortly."
+      />
+    );
   }
 
   if (!event) {
@@ -33,8 +45,8 @@ export default function AccessibilityPage() {
           <h2>Room for every arrival</h2>
           <p>{event.accessibilitySummary}</p>
           <p>
-            Tell the organizers what would help when you RSVP, and we&apos;ll make sure there&apos;s a
-            seat and a warm welcome waiting for you.
+            Tell the organizers what would help when you RSVP, and we&apos;ll make sure there&apos;s
+            a seat and a warm welcome waiting for you.
           </p>
         </KeepsakeCard>
 
@@ -68,8 +80,8 @@ export default function AccessibilityPage() {
 
       <TrustPanel title="Questions or requests">
         <p>
-          Contact {event.contactDisplayName} at <strong>{event.contactChannel}</strong> and we&apos;ll
-          do our best to help.
+          Contact {event.contactDisplayName} at <strong>{event.contactChannel}</strong> and
+          we&apos;ll do our best to help.
         </p>
       </TrustPanel>
     </GuestPageFrame>

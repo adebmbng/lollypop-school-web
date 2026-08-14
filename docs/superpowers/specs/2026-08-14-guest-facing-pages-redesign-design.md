@@ -309,14 +309,14 @@ The redesign is complete when:
 
 ## Decision log
 
-| Date | Decision | Reason |
-| --- | --- | --- |
-| 2026-08-14 | Guest-facing routes only; `/admin` and `/playground` remain out of scope. | The immediate product priority is the parent/child guest journey, while the organizer shell has different information density and security needs. |
-| 2026-08-14 | Use a continuous journey shell plus tactile keepsake components. | This extends the approved landing-page language while allowing schedule, forms, seating, privacy, and profile pages to retain their own practical hierarchy. |
-| 2026-08-14 | Full motion is the default on capable devices; explicit `prefers-reduced-motion` is the user-controlled override. | The audience expects a rich phone experience. Motion should be removed for users who request it, not broadly reduced for ordinary capable devices. |
-| 2026-08-14 | Use CSS/SVG for timelines, seats, icons, scanner frames, and QR framing. | HTML/SVG keeps interactive labels, focus, contrast, and state changes crisp while avoiding unnecessary bitmap or runtime dependencies. |
-| 2026-08-14 | Scanner camera access requires an explicit user action. | Camera permission is privacy-sensitive and must never begin as a side effect of visiting a route. |
-| 2026-08-14 | Reuse the existing asset prompt sheet and add prompts only for genuinely missing art. | The current generated families cover the required atmosphere without introducing unnecessary imagery or identity risk. |
+| Date       | Decision                                                                                                          | Reason                                                                                                                                                       |
+| ---------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-08-14 | Guest-facing routes only; `/admin` and `/playground` remain out of scope.                                         | The immediate product priority is the parent/child guest journey, while the organizer shell has different information density and security needs.            |
+| 2026-08-14 | Use a continuous journey shell plus tactile keepsake components.                                                  | This extends the approved landing-page language while allowing schedule, forms, seating, privacy, and profile pages to retain their own practical hierarchy. |
+| 2026-08-14 | Full motion is the default on capable devices; explicit `prefers-reduced-motion` is the user-controlled override. | The audience expects a rich phone experience. Motion should be removed for users who request it, not broadly reduced for ordinary capable devices.           |
+| 2026-08-14 | Use CSS/SVG for timelines, seats, icons, scanner frames, and QR framing.                                          | HTML/SVG keeps interactive labels, focus, contrast, and state changes crisp while avoiding unnecessary bitmap or runtime dependencies.                       |
+| 2026-08-14 | Scanner camera access requires an explicit user action.                                                           | Camera permission is privacy-sensitive and must never begin as a side effect of visiting a route.                                                            |
+| 2026-08-14 | Reuse the existing asset prompt sheet and add prompts only for genuinely missing art.                             | The current generated families cover the required atmosphere without introducing unnecessary imagery or identity risk.                                       |
 
 ## Open risks to verify during implementation
 

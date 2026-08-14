@@ -1,13 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './GuestPageFrame.module.css';
 
-export type GuestTheme =
-  | 'event'
-  | 'invitation'
-  | 'seating'
-  | 'profile'
-  | 'trust'
-  | 'offline';
+export type GuestTheme = 'event' | 'invitation' | 'seating' | 'profile' | 'trust' | 'offline';
 
 export interface GuestPageFrameProps {
   theme: GuestTheme;

@@ -9,7 +9,9 @@ vi.mock('@/lib/api/repositories', () => ({
     resolveProfile: vi.fn().mockResolvedValue({
       status: 'ok',
       profile: profileFixture,
-      timeline: profileTimelineFixture,
+      timeline: {
+        stages: [...profileTimelineFixture.stages, ...profileTimelineFixture.stages],
+      },
     }),
   },
 }));
@@ -38,5 +40,6 @@ describe('GraduateProfilePage', () => {
     expect(screen.getByRole('heading', { name: 'A dream for tomorrow' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Their journey' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Your privacy comes first' })).toBeInTheDocument();
+    expect(screen.getByRole('list').querySelectorAll('li')).toHaveLength(4);
   });
 });

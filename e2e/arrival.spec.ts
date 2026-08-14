@@ -10,7 +10,7 @@ test('arrival helper renders at a 320px viewport', async ({ page }) => {
 test('arrival helper is keyboard-operable', async ({ page }) => {
   await page.goto('/venue');
   const mapsLink = page.getByRole('link', { name: 'Open in maps' });
-  const directionsLink = page.getByRole('link', { name: 'Get directions' });
+  const directionsLink = page.getByRole('link', { name: 'Get directions' }).first();
   // Focus the links via the keyboard and confirm they are reachable.
   await mapsLink.focus();
   await expect(mapsLink).toBeFocused();
@@ -51,5 +51,5 @@ test('arrival helper is complete under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/venue');
   await expect(page.getByText(/Jl\. Cipaganti No\. 47/).first()).toBeVisible();
-  await expect(page.getByText('Accessibility')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Accessibility' })).toBeVisible();
 });

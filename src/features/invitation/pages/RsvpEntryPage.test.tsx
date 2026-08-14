@@ -21,7 +21,11 @@ describe('RsvpEntryPage', () => {
       'invitation',
     );
     expect(screen.getByRole('heading', { name: 'Begin your private journey' })).toBeInTheDocument();
-    expect(screen.getByText('Use the invitation link from Lollypop Preschool Bandung, or paste the invitation code here to open your private RSVP.')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Use the invitation link from Lollypop Preschool Bandung, or paste the invitation code here to open your private RSVP.',
+      ),
+    ).toBeInTheDocument();
 
     await user.type(screen.getByLabelText('Invitation code'), 'Ab12_cdefGhij_klmn');
     await user.click(screen.getByRole('button', { name: 'Open invitation' }));

@@ -38,6 +38,8 @@ describe('SeatsPage', () => {
     expect(screen.getByRole('heading', { name: 'Seat list' })).toBeInTheDocument();
     expect(screen.getByLabelText('Seat legend')).toHaveTextContent('Available');
     expect(screen.getByLabelText('Only show accessible seats')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Organizer, please choose for us' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Organizer, please choose for us' }),
+    ).toBeInTheDocument();
   });
 });

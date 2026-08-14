@@ -19,7 +19,13 @@ export default function SchedulePage() {
   const { event, error } = useEvent();
 
   if (error) {
-    return <StoryState kind="error" title="Could not load the schedule" description="Please try again in a moment." />;
+    return (
+      <StoryState
+        kind="error"
+        title="Could not load the schedule"
+        description="Please try again in a moment."
+      />
+    );
   }
 
   if (!event) {
