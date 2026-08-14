@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
+import { ActionGroup, GuestPageFrame, KeepsakeCard, StoryState, TrustPanel } from '@/components/story';
 import { useEnhancedMotion } from '@/lib/hooks/useEnhancedMotion';
-import { Skeleton } from '@/components/primitives/Skeleton';
 import { useEvent } from '@/features/event/useEvent';
 import { buildIcs, downloadIcs, googleCalendarUrl } from '@/lib/dates/ics';
 import type { IcsEvent } from '@/lib/dates/ics';
@@ -18,10 +18,11 @@ export default function ConfirmationPage() {
 
   if (invitationState.status === 'validating' || !event) {
     return (
-      <div role="status" aria-label="Loading confirmation">
-        <Skeleton height="2rem" width="50%" />
-        <Skeleton height="1rem" width="70%" style={{ marginBlockStart: 'var(--space-4)' }} />
-      </div>
+      <StoryState
+        kind="loading"
+        title="Saving your place"
+        description="Checking the confirmed response before we celebrate."
+      />
     );
   }
 
@@ -42,7 +43,7 @@ export default function ConfirmationPage() {
   };
 
   return (
-    <div className={styles.page}>
+    <GuestPageFrame theme="invitation" ariaLabelledBy="confirmation-title">
       {accepted ? (
         <div className={styles.celebrationWrap} aria-hidden="true">
           {enhancedMotion ? (
@@ -85,47 +86,77 @@ export default function ConfirmationPage() {
           </svg>
         </div>
       ) : null}
-      <p className="eyebrow">Thank you</p>
-      <h1>{accepted ? 'See you there!' : 'Thanks for letting us know'}</h1>
-      <p className={styles.deck}>
-        {accepted
-          ? `Your response for ${invitation.householdLabel} is saved. You can change it any time before the deadline.`
-          : 'We appreciate your response. If anything changes, you can update it from your invitation link.'}
-      </p>
+      <div className={styles.intro}>
+        <p className="eyebrow">Thank you</p>
+        <h1 id="confirmation-title">{accepted ? 'See you there!' : 'Thanks for letting us know'}</h1>
+        <p className={styles.deck}>
+          {accepted
+            ? `Your response for ${invitation.householdLabel} is saved. You can change it any time before the deadline.`
+            : 'We appreciate your response. If anything changes, you can update it from your invitation link.'}
+        </p>
+      </div>
 
       {accepted ? (
-        <div className={styles.actions}>
-          <Button asChild>
-            <Link to={`/i/${invitationToken}/seats`}>Choose your seats</Link>
-          </Button>
-          <Button onClick={() => downloadIcs(buildIcs(icsEvent), `${event.slug}.ics`)}>
-            Add to calendar
-          </Button>
-          <Button asChild variant="secondary">
-            <a href={googleCalendarUrl(icsEvent)} target="_blank" rel="noreferrer noopener">
-              Google Calendar
-            </a>
-          </Button>
-          <Button asChild variant="secondary">
-            <a
-              href={mapsDirectionsUrl(event.venueAddress)}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Get directions
-            </a>
-          </Button>
-        </div>
+        <>
+          <KeepsakeCard tone="cream">
+            <p className="eyebrow">Your place is saved</p>
+            <h2>A little keepsake for the morning</h2>
+            <dl className={styles.summary}>
+              <div>
+                <dt>Family</dt>
+                <dd>{invitation.householdLabel}</dd>
+              </div>
+              <div>
+                <dt>Event</dt>
+                <dd>{event.themeTitle}</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>{event.venueName}</dd>
+              </div>
+            </dl>
+          </KeepsakeCard>
+          <ActionGroup ariaLabel="Confirmation actions">
+            <Button asChild size="lg">
+              <Link to={`/i/${invitationToken}/seats`}>Choose your seats</Link>
+            </Button>
+            <Button onClick={() => downloadIcs(buildIcs(icsEvent), `${event.slug}.ics`)}>
+              Add to calendar
+            </Button>
+            <Button asChild variant="secondary">
+              <a href={googleCalendarUrl(icsEvent)} target="_blank" rel="noreferrer noopener">
+                Google Calendar
+              </a>
+            </Button>
+            <Button asChild variant="secondary">
+              <a
+                href={mapsDirectionsUrl(event.venueAddress)}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Get directions
+              </a>
+            </Button>
+          </ActionGroup>
+        </>
       ) : null}
 
-      <div className={styles.links}>
+      <TrustPanel title={accepted ? 'You can still make changes' : 'Your response is respected'}>
+        <p>
+          {accepted
+            ? 'Update your response from the private invitation link any time before the deadline.'
+            : 'If anything changes, your private invitation link will let you update the response.'}
+        </p>
+      </TrustPanel>
+
+      <ActionGroup ariaLabel="Confirmation navigation">
         <Button asChild variant="ghost">
           <Link to={`/i/${invitationToken}/rsvp`}>Update your response</Link>
         </Button>
         <Button asChild variant="ghost">
           <Link to="/">Back to the event</Link>
         </Button>
-      </div>
-    </div>
+      </ActionGroup>
+    </GuestPageFrame>
   );
 }

@@ -3055,3 +3055,35 @@ Open risks:
 Next task:
 
 - Reframe seating and confirmation as mint/cream keepsakes with authoritative hold, conflict, expiry, and success states.
+
+### 2026-08-14 — Seating, confirmation, and generated atmosphere
+
+Completed:
+
+- Reframed `/seats` as a mint/cream seating keepsake with clear legend, accessible seat labels, server-authoritative hold/conflict/expiry guidance, organizer assistance, and preserved polling/hold/confirm behavior.
+- Added responsive generated seating atmosphere artwork for landscape and mobile layouts; interactive seat controls remain HTML and are layered above the decorative art.
+- Reframed `/confirmation` as a calm invitation keepsake with accepted/declined states, response summary, calendar/directions actions, and privacy guidance while preserving the existing celebration behavior.
+- Recorded the exact generation prompts and runtime paths in `docs/asset-prompts.md`.
+
+Verification:
+
+- Red phase: seating and confirmation tests failed against the previous page composition before implementation.
+- Green phase: focused family check — 5 files, 8 tests passed.
+- `npm run typecheck` — passed.
+- `npx oxlint src/features/seating/pages src/features/invitation/pages` — passed.
+- `npx prettier --check ...` — reported all files formatted correctly.
+- `git diff --check` — passed.
+
+Assets:
+
+- `public/generated/seating-atmosphere.png` — 1536×1024 landscape PNG generated with the built-in image generator.
+- `public/generated/seating-atmosphere-mobile.png` — 864×1821 portrait PNG generated with the built-in image generator.
+
+Open risks:
+
+- These optional atmosphere assets remain PNG-only until their final delivery format is approved; physical breakpoint, blocked-image, and low-power review remain outstanding.
+- Invitation recovery markup is still the older standalone treatment and should be brought into the shared story-state shell before the final guest-flow audit.
+
+Next task:
+
+- Reframe graduate profile and manual/camera scanner flows with explicit privacy-safe behavior and camera-on-intent.

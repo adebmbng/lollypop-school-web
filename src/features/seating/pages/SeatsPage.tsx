@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
-import { Skeleton } from '@/components/primitives/Skeleton';
+import {
+  ActionGroup,
+  GuestPageFrame,
+  KeepsakeCard,
+  StoryIntro,
+  StoryState,
+  TrustPanel,
+} from '@/components/story';
 import { useInvitation } from '@/features/invitation/useInvitation';
 import { InvitationRecovery } from '@/features/invitation/components/InvitationRecovery';
 import { seatRepository } from '@/lib/api/repositories';
@@ -73,10 +80,11 @@ export default function SeatsPage() {
 
   if (invitationState.status === 'validating' || loading) {
     return (
-      <div role="status" aria-label="Loading seats">
-        <Skeleton height="2rem" width="50%" />
-        <Skeleton height="1rem" width="70%" style={{ marginBlockStart: 'var(--space-4)' }} />
-      </div>
+      <StoryState
+        kind="loading"
+        title="Finding your place"
+        description="Checking the latest seat map for your family."
+      />
     );
   }
 
@@ -87,6 +95,16 @@ export default function SeatsPage() {
   function toggleSeat(id: string) {
     if (hold) return; // frozen once held
     setSelectedIds((ids) => (ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id]));
+  }
+
+  function isSelectableSeat(seat: Seat) {
+    return seat.state === 'available' || seat.state === 'accessible';
+  }
+
+  function seatStatusLabel(seat: Seat) {
+    if (selectedIds.includes(seat.id)) return 'selected';
+    if (seat.accessible) return `${seat.state}, accessible`;
+    return seat.state;
   }
 
   async function handleHold() {
@@ -124,9 +142,12 @@ export default function SeatsPage() {
   const seconds = timeLeft !== null ? Math.floor((timeLeft % 60000) / 1000) : 0;
 
   return (
-    <div className={styles.page}>
-      <p className="eyebrow">Choose your seats</p>
-      <h1>{layout?.name}</h1>
+    <GuestPageFrame theme="seating" ariaLabelledBy="seating-title">
+      <StoryIntro
+        eyebrow="Choose your place"
+        title={<span id="seating-title">{layout?.name}</span>}
+        lead="Find a comfortable view for your family. Available seats are shown in the map and the accessible list below."
+      />
 
       {error ? (
         <p className={styles.error} role="alert">
@@ -146,95 +167,121 @@ export default function SeatsPage() {
         </p>
       ) : null}
 
-      <div className={styles.legend} aria-label="Seat legend">
-        <span className={styles.swatchAvailable}>Available</span>
-        <span className={styles.swatchSelected}>Selected</span>
-        <span className={styles.swatchHeld}>Held</span>
-        <span className={styles.swatchOccupied}>Occupied</span>
-        <span className={styles.swatchReserved}>Reserved</span>
-        <span className={styles.swatchAccessible}>Accessible</span>
-      </div>
+      <KeepsakeCard tone="mint">
+        <div className={styles.artwork} aria-hidden="true">
+          <picture>
+            <source media="(max-width: 719px)" srcSet="/generated/seating-atmosphere-mobile.png" />
+            <img
+              src="/generated/seating-atmosphere.png"
+              alt=""
+              width="1536"
+              height="1024"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div className={styles.legend} aria-label="Seat legend">
+          <span className={styles.swatchAvailable}>Available</span>
+          <span className={styles.swatchSelected}>Selected</span>
+          <span className={styles.swatchHeld}>Held</span>
+          <span className={styles.swatchOccupied}>Occupied</span>
+          <span className={styles.swatchReserved}>Reserved</span>
+          <span className={styles.swatchAccessible}>Accessible</span>
+        </div>
 
-      {/* Visual map */}
-      <div className={styles.stage} aria-hidden="true">
-        Stage
-      </div>
-      <div className={styles.map} role="group" aria-label="Seat map">
-        {layout?.rows.map((row) => (
-          <div key={row} className={styles.row}>
-            <span className={styles.rowLabel}>{row}</span>
-            <div className={styles.seats}>
-              {orderedSeats
-                .filter((s) => s.row === row)
-                .map((seat) => {
-                  const selected = selectedIds.includes(seat.id);
-                  return (
-                    <button
-                      key={seat.id}
-                      type="button"
-                      className={[
-                        styles.seat,
-                        seat.state === 'selected' || selected ? styles.selected : '',
-                        seat.state === 'held' ? styles.held : '',
-                        seat.state === 'occupied' ? styles.occupied : '',
-                        seat.state === 'reserved' ? styles.reserved : '',
-                        seat.accessible ? styles.accessible : '',
-                      ]
-                        .filter(Boolean)
-                        .join(' ')}
-                      onClick={() => toggleSeat(seat.id)}
-                      disabled={hold ? true : !(seat.state === 'available' || seat.accessible)}
-                      title={`${seat.label}${seat.accessible ? ' (accessible)' : ''}`}
-                    >
-                      {seat.label}
-                    </button>
-                  );
-                })}
+        <div className={styles.stage} aria-hidden="true">
+          <span>Stage</span>
+          <span className={styles.stageStar}>✦</span>
+        </div>
+        <div className={styles.map} role="group" aria-label="Seat map">
+          {layout?.rows.map((row) => (
+            <div key={row} className={styles.row}>
+              <span className={styles.rowLabel}>{row}</span>
+              <div className={styles.seats}>
+                {orderedSeats
+                  .filter((s) => s.row === row)
+                  .map((seat) => {
+                    const selected = selectedIds.includes(seat.id);
+                    return (
+                      <button
+                        key={seat.id}
+                        type="button"
+                        className={[
+                          styles.seat,
+                          seat.state === 'selected' || selected ? styles.selected : '',
+                          seat.state === 'held' ? styles.held : '',
+                          seat.state === 'occupied' ? styles.occupied : '',
+                          seat.state === 'reserved' ? styles.reserved : '',
+                          seat.accessible ? styles.accessible : '',
+                        ]
+                          .filter(Boolean)
+                          .join(' ')}
+                        onClick={() => toggleSeat(seat.id)}
+                        disabled={hold ? true : !isSelectableSeat(seat)}
+                        aria-label={`${seat.label}, ${seatStatusLabel(seat)}`}
+                        aria-pressed={selected}
+                        title={`${seat.label}${seat.accessible ? ' (accessible)' : ''}`}
+                      >
+                        {seat.label}
+                      </button>
+                    );
+                  })}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      </KeepsakeCard>
 
-      {/* Accessible list */}
-      <section className={styles.listSection} aria-labelledby="seat-list-title">
-        <h2 id="seat-list-title">Seat list</h2>
-        <label className={styles.checkbox}>
-          <input
-            type="checkbox"
-            checked={needAccessible}
-            onChange={(e) => setNeedAccessible(e.target.checked)}
-          />
-          <span>Only show accessible seats</span>
-        </label>
-        {recommendations.length > 0 ? (
-          <p className={styles.recommend}>
-            Recommended adjacent seats: {recommendations.map((s) => s.label).join(', ')}
-          </p>
-        ) : null}
-        <ul className={styles.list}>
-          {orderedSeats.map((seat) => {
-            const selectable = seat.state === 'available' || (seat.accessible && !hold);
-            if (needAccessible && !seat.accessible) return null;
-            return (
-              <li key={seat.id}>
-                <button
-                  type="button"
-                  className={styles.listButton}
-                  onClick={() => toggleSeat(seat.id)}
-                  disabled={hold ? true : !selectable}
-                  aria-pressed={selectedIds.includes(seat.id)}
-                >
-                  {seat.label}
-                  {seat.accessible ? ' (accessible)' : ''}
-                  &nbsp;— {seat.state}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <KeepsakeCard tone="cream">
+        <section className={styles.listSection} aria-labelledby="seat-list-title">
+          <p className="eyebrow">Every seat, clearly shown</p>
+          <h2 id="seat-list-title">Seat list</h2>
+          <label className={styles.checkbox}>
+            <input
+              type="checkbox"
+              checked={needAccessible}
+              onChange={(e) => setNeedAccessible(e.target.checked)}
+            />
+            <span>Only show accessible seats</span>
+          </label>
+          {recommendations.length > 0 ? (
+            <p className={styles.recommend}>
+              Recommended adjacent seats: {recommendations.map((s) => s.label).join(', ')}
+            </p>
+          ) : null}
+          <ul className={styles.list}>
+            {orderedSeats.map((seat) => {
+              const selectable = isSelectableSeat(seat);
+              if (needAccessible && !seat.accessible) return null;
+              return (
+                <li key={seat.id}>
+                  <button
+                    type="button"
+                    className={styles.listButton}
+                    onClick={() => toggleSeat(seat.id)}
+                    disabled={hold ? true : !selectable}
+                    aria-pressed={selectedIds.includes(seat.id)}
+                  >
+                    {seat.label}
+                    {seat.accessible ? ' (accessible)' : ''}
+                    &nbsp;— {seatStatusLabel(seat)}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      </KeepsakeCard>
 
-      <div className={styles.actions}>
+      <TrustPanel title="A short reservation window">
+        <p>
+          Holding seats starts a short countdown. Confirmation is server-authoritative, so a
+          conflict or expired hold always comes back as a clear choice to try again.
+        </p>
+      </TrustPanel>
+
+      <ActionGroup ariaLabel="Seating actions">
         {hold ? (
           <Button onClick={handleConfirm}>Confirm seats</Button>
         ) : (
@@ -248,7 +295,7 @@ export default function SeatsPage() {
         <Button asChild variant="ghost">
           <Link to={`/i/${invitationToken}/rsvp`}>Back to RSVP</Link>
         </Button>
-      </div>
-    </div>
+      </ActionGroup>
+    </GuestPageFrame>
   );
 }

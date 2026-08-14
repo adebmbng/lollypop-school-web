@@ -1,14 +1,14 @@
-.page {
-  max-width: 40rem;
-  margin-inline: auto;
-  padding-block: var(--space-7);
-  display: grid;
-  gap: var(--space-4);
-  justify-items: start;
-}
-
 .deck {
   color: var(--color-text-muted);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.intro h1 {
+  font-size: clamp(2.75rem, 8vw, 5rem);
 }
 
 .celebration {
@@ -83,7 +83,7 @@
   }
 }
 
-.page h1 {
+.intro h1 {
   animation: successPop var(--duration-slower) var(--ease-out) both;
 }
 
@@ -118,4 +118,28 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-block-start: var(--space-2);
+}
+
+.summary {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.summary div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--color-border);
+}
+
+.summary dt {
+  min-width: 5rem;
+  font-weight: 800;
+}
+
+.summary dd {
+  margin: 0;
+  color: var(--color-text-muted);
 }

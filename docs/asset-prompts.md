@@ -140,6 +140,18 @@ Every generated image must also include:
 
 > Abstract privacy-safe graduate placeholder: a small paper-cut star resting above a colorful open book and a tiny path toward a soft horizon, with no human face, body, silhouette, or identifying object. Warm, dignified, celebratory, and suitable for a consent-pending profile state. No text, logo, QR code, or photorealism.
 
+### 22. Seating atmosphere — landscape
+
+**Runtime family:** `public/generated/seating-atmosphere.png`
+
+> Quiet illustrated auditorium arrival atmosphere for a kindergarten graduation seating page, with a soft paper-cut stage arch in the upper background, rows of abstract empty chairs at the sides and lower edge, a winding gold path leading toward the stage, small stars and mint leaves around the edges, and a calm open center reserved for HTML-rendered interactive seat controls. Wide landscape composition, stage high in the background, subtle depth without perspective distortion, decorative background only. No labels, numbers, seat identifiers, UI controls, QR codes, logos, school signage, identifiable people, faces, photorealism, or simulated seat-status colors.
+
+### 23. Seating atmosphere — mobile
+
+**Runtime family:** `public/generated/seating-atmosphere-mobile.png`
+
+> Portrait mobile crop of a quiet illustrated auditorium arrival atmosphere for a kindergarten graduation seating page, with a small paper-cut stage arch high in the frame, a winding gold path rising from the lower edge, a few abstract empty chairs at the sides, soft mint leaves and small stars around the edges, and a simple open central corridor reserved for HTML-rendered interactive seat controls. Low visual density in the middle, subtle depth without perspective distortion, decorative background only. No labels, numbers, seat identifiers, UI controls, QR codes, logos, school signage, identifiable people, faces, photorealism, or simulated seat-status colors.
+
 ## Processing notes
 
 - Generate desktop and mobile compositions separately whenever the crop changes the story; do not rely on CSS cropping for the portrait hero or dream horizon.
