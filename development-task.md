@@ -3031,3 +3031,27 @@ Open risks:
 Next task:
 
 - Reframe the four-step RSVP wizard with shared progress and keepsake form states.
+
+### 2026-08-14 — RSVP wizard keepsake
+
+Completed:
+
+- Replaced the local RSVP progress strip with semantic `JourneyProgress` showing Attending, Guests, Details, and Review states.
+- Wrapped each RSVP step in the invitation keepsake treatment with clearer mobile flow, active/completed markers, field focus styling, and private-response guidance.
+- Preserved autosaved drafts, existing validation, decline behavior, idempotent repository submission, and confirmation navigation.
+
+Verification:
+
+- Red phase: RSVP page tests failed against the old progress and page structure before implementation.
+- Green phase: `npm test -- src/features/invitation/pages/RsvpPage.test.tsx` — 2 tests passed.
+- Combined family check: `npm test -- src/features/seating/pages/SeatsPage.test.tsx src/features/invitation/pages/ConfirmationPage.test.tsx src/features/invitation/pages/RsvpPage.test.tsx src/features/invitation/pages/RsvpEntryPage.test.tsx src/features/invitation/pages/InvitationPage.test.tsx` — 8 tests passed.
+- `npm run typecheck` — passed.
+
+Open risks:
+
+- The current fixture repository can confirm RSVP locally, while the remote submit function remains an existing backend integration blocker.
+- Full keyboard, 320px, reduced-motion, and server-error E2E coverage is still part of the final audit.
+
+Next task:
+
+- Reframe seating and confirmation as mint/cream keepsakes with authoritative hold, conflict, expiry, and success states.

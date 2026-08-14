@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
-import { Skeleton } from '@/components/primitives/Skeleton';
+import {
+  ActionGroup,
+  GuestPageFrame,
+  JourneyProgress,
+  KeepsakeCard,
+  StoryIntro,
+  StoryState,
+  TrustPanel,
+} from '@/components/story';
 import { clearDraft, loadDraft, saveDraft } from '../rsvpDraft';
 import type { RsvpDetails, RsvpAnswer } from '../schema';
 import { buildSubmission, validateRsvp } from '../rsvpValidation';
@@ -67,10 +75,11 @@ export default function RsvpPage() {
 
   if (invitationState.status === 'validating' || !invitation) {
     return (
-      <div role="status" aria-label="Loading RSVP">
-        <Skeleton height="1rem" width="40%" />
-        <Skeleton height="2.5rem" width="70%" style={{ marginBlockStart: 'var(--space-4)' }} />
-      </div>
+      <StoryState
+        kind="loading"
+        title="Loading your response"
+        description="Keeping your private RSVP path ready."
+      />
     );
   }
 
@@ -85,6 +94,11 @@ export default function RsvpPage() {
     { key: 'review', label: 'Review' },
   ];
   const stepIndex = steps.findIndex((s) => s.key === step);
+
+  function handleStepSelect(key: string) {
+    const targetIndex = steps.findIndex((s) => s.key === key);
+    if (targetIndex >= 0 && targetIndex <= stepIndex) setStep(key as Step);
+  }
 
   const canContinue =
     step === 'attending'
@@ -117,25 +131,25 @@ export default function RsvpPage() {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.header}>
-        <p className="eyebrow">RSVP</p>
-        <h1>Your response</h1>
+    <GuestPageFrame theme="invitation" ariaLabelledBy="rsvp-title">
+      <StoryIntro
+        eyebrow="RSVP"
+        title={<span id="rsvp-title">Your response</span>}
+        lead="Four small steps, with your family’s details kept private from beginning to end."
+      />
 
-        <ol className={styles.progress} aria-label="RSVP steps">
-          {steps.map((s, i) => (
-            <li
-              key={s.key}
-              className={i === stepIndex ? styles.active : i < stepIndex ? styles.done : ''}
-              aria-current={i === stepIndex ? 'step' : undefined}
-            >
-              <span>{i + 1}</span> {s.label}
-            </li>
-          ))}
-        </ol>
-      </div>
+      <JourneyProgress
+        ariaLabel="RSVP steps"
+        steps={steps.map((s, i) => ({
+          key: s.key,
+          label: s.label,
+          status: i === stepIndex ? 'current' : i < stepIndex ? 'complete' : 'upcoming',
+        }))}
+        onStepSelect={handleStepSelect}
+      />
 
-      <div className={styles.body}>
+      <KeepsakeCard tone="coral">
+        <div className={styles.body}>
         {error ? (
           <p className={styles.error} role="alert">
             {error}
@@ -144,6 +158,7 @@ export default function RsvpPage() {
 
         {step === 'attending' ? (
           <fieldset className={styles.fieldset}>
+            <h2 className={styles.stepHeading}>Start with the big answer</h2>
             <legend>Will you attend?</legend>
             <div className={styles.choiceRow}>
               {(['yes', 'no'] as RsvpAnswer[]).map((value) => (
@@ -172,7 +187,8 @@ export default function RsvpPage() {
 
         {step === 'guests' && answer === 'yes' ? (
           <fieldset className={styles.fieldset}>
-            <legend>Confirm who&apos;s coming (up to {invitation.maxGuests})</legend>
+            <h2 className={styles.stepHeading}>Who is coming along?</h2>
+            <legend>Confirm up to {invitation.maxGuests} guests</legend>
             {invitation.guests.map((g) => (
               <label key={g.id} className={styles.checkbox}>
                 <input
@@ -196,7 +212,8 @@ export default function RsvpPage() {
 
         {step === 'details' ? (
           <fieldset className={styles.fieldset}>
-            <legend>Any details we should know?</legend>
+            <h2 className={styles.stepHeading}>A few details for a warm welcome</h2>
+            <legend>Anything we should know?</legend>
             <label className={styles.field}>
               <span>Meal choice</span>
               <select
@@ -246,36 +263,47 @@ export default function RsvpPage() {
         ) : null}
 
         {step === 'review' ? (
-          <Review
-            answer={answer!}
-            confirmedGuestIds={confirmedGuestIds}
-            details={details}
-            invitation={invitation}
-          />
+          <>
+            <h2 className={styles.stepHeading}>Review your response</h2>
+            <Review
+              answer={answer!}
+              confirmedGuestIds={confirmedGuestIds}
+              details={details}
+              invitation={invitation}
+            />
+          </>
         ) : null}
 
-        <nav className={styles.nav}>
-          {stepIndex > 0 ? (
-            <Button variant="ghost" onClick={() => setStep(steps[stepIndex - 1].key)}>
-              Back
-            </Button>
-          ) : (
-            <Button asChild variant="ghost">
-              <Link to={`/i/${invitationToken}`}>Back to invitation</Link>
-            </Button>
-          )}
-          {stepIndex < steps.length - 1 ? (
-            <Button onClick={() => setStep(steps[stepIndex + 1].key)} disabled={!canContinue}>
-              Continue
-            </Button>
-          ) : (
-            <Button onClick={handleSubmit} disabled={submitting}>
-              {submitting ? 'Submitting…' : 'Submit response'}
-            </Button>
-          )}
-        </nav>
-      </div>
-    </div>
+        <ActionGroup ariaLabel="RSVP navigation" align="end">
+            {stepIndex > 0 ? (
+              <Button variant="ghost" onClick={() => setStep(steps[stepIndex - 1].key)}>
+                Back
+              </Button>
+            ) : (
+              <Button asChild variant="ghost">
+                <Link to={`/i/${invitationToken}`}>Back to invitation</Link>
+              </Button>
+            )}
+            {stepIndex < steps.length - 1 ? (
+              <Button onClick={() => setStep(steps[stepIndex + 1].key)} disabled={!canContinue}>
+                Continue
+              </Button>
+            ) : (
+              <Button onClick={handleSubmit} disabled={submitting}>
+                {submitting ? 'Submitting…' : 'Submit response'}
+              </Button>
+            )}
+        </ActionGroup>
+        </div>
+      </KeepsakeCard>
+
+      <TrustPanel title="Your response stays private">
+        <p>
+          We use your response to prepare the welcome, seating, and accessibility support for your
+          household. You can update it before the deadline.
+        </p>
+      </TrustPanel>
+    </GuestPageFrame>
   );
 }
 
