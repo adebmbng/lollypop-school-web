@@ -1398,10 +1398,10 @@ Exit criteria: art is cohesive, every motion moment has an accessible static fal
 
 - [x] Add the typed grouped navigation model and compact journey top bar.
 - [x] Add the accessible local Explore command surface with keyboard shortcuts and empty states.
-- [ ] Add the home journey atlas with indexed chapter and practical route cards.
-- [ ] Refine the shared guest page frame with optional route metadata and next-step handoffs.
-- [ ] Verify responsive, keyboard, reduced-motion, image-blocked, and axe behavior for the new shell and browse surfaces.
-- [ ] Run the full quality gate and record the branch handoff.
+- [x] Add the home journey atlas with indexed chapter and practical route cards.
+- [x] Refine the shared guest page frame with optional route metadata and next-step handoffs.
+- [x] Verify responsive, keyboard, reduced-motion, image-blocked, and axe behavior for the new shell and browse surfaces.
+- [x] Run the full quality gate and record the branch handoff.
 
 Exit criteria: the event is faster to browse and act on from desktop and mobile, all existing route/data/privacy contracts remain intact, and the new shell passes the full quality gate.
 
@@ -3223,6 +3223,30 @@ Next task:
 
 - Build the home journey atlas with indexed chapter and practical route cards.
 
+### 2026-08-22 — Journey atlas browse surface
+
+Completed:
+
+- Added the indexed `JourneyAtlas` home section between the existing hero/index content and the long-form journey chapters.
+- Derived chapter and practical route cards from the typed navigation model, preserving canonical same-page anchors and public route links.
+- Added responsive text-first cards with visible actions, lazy-loaded chapter previews, meaningful/decorative image-alt coverage, focus/pressed states, and reduced-motion-safe styling.
+
+Verification:
+
+- `npm test -- src/features/event/sections/JourneyAtlas.test.tsx src/features/event/pages/HomePage.test.tsx` — 2 files, 5 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing repository warning-only output.
+- `npm run build` — passed.
+- Scoped review and two fix rounds — all findings addressed; no new Critical/Important breakage.
+
+Open risks:
+
+- Browser-level responsive, image-blocked, reduced-motion, keyboard, and axe coverage remains in the later Phase 7B verification task.
+
+Next task:
+
+- Refine the shared guest page frame with optional route metadata and next-step handoffs.
+
 ### 2026-08-22 — Task 2 fix round 1
 
 Completed:
@@ -3251,3 +3275,84 @@ Open risks:
 Next task:
 
 - Build the home journey atlas with indexed chapter and practical route cards.
+
+### 2026-08-22 — Shared guest route workspace
+
+Completed:
+
+- Extended `GuestPageFrame` with optional route code/label metadata and a normal-flow “Next step” handoff without changing headings, token state, repository calls, or privacy behavior.
+- Applied route-indexed metadata and safe handoffs across schedule, venue, trust, invitation, RSVP, seating, confirmation, profile, scanner, and offline surfaces.
+- Kept camera/manual-entry choices, loading/error/recovery states, and token-gated flows intact; the scanner handoff remains explanatory rather than jumping backward to an earlier form.
+- Added focused frame, route-wiring, partial-prop, and static reduced-motion hook coverage.
+
+Verification:
+
+- Task 4 focused suite — 14 files, 26 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warning-only output.
+- `npm run build` — passed.
+- Scoped review and one fix round — all findings addressed; no new Critical/Important breakage.
+
+Open risks:
+
+- Browser-level responsive, image-blocked, reduced-motion, keyboard, and axe coverage remains in the next Phase 7B task.
+
+Next task:
+
+- Add browser coverage and integration hardening for the ThreeUI-inspired shell and browse surfaces.
+
+### 2026-08-22 — Journey shell browser coverage and hardening
+
+Completed:
+
+- Added public-fixture Playwright coverage for desktop navigation/atlas, hash navigation, Explore keyboard activation, 390px menu focus, blocked images, reduced motion, and serious/critical axe violations.
+- Hardened mounted-hash scrolling with a mutation-observer handoff and preserved reduced-motion behavior.
+- Prevented dialog/Explore focus restoration from undoing same-page scroll.
+- Kept browser assertions token-free and based on visible accessible names and route contracts.
+
+Verification:
+
+- `npm run test:e2e` — 30 tests passed with the deterministic one-worker fixture setting.
+- Relevant route-focus/Dialog/JourneyHeader/App unit tests — 4 files, 15 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warning-only output.
+- `npm run build` — passed.
+
+Decisions:
+
+- Playwright uses one worker for this local fixture-backed suite because two/four workers reproduced nondeterministic invitation and shell failures; one worker passed the full matrix without timeout or assertion weakening.
+
+Open risks:
+
+- Real-device visual regression, low-power review, and organizer acceptance remain outside the automated shell slice.
+
+Next task:
+
+- Run the full Phase 7B quality gate, perform final review/audit, and prepare the branch handoff.
+
+### 2026-08-22 — Phase 7B quality gate and branch handoff
+
+Completed:
+
+- Re-ran the full unit, type, lint, production-build, and browser quality gate on the final implementation tree.
+- Audited the new shell for TODO/placeholder markers, unsafe child fixture data, and raw private-token assertions; none were introduced in the revamp scope.
+- Preserved explicit launch blockers: organizer approval, production content/consent, real-device visual review, and low-power/printed-QR acceptance remain Phase 9 work.
+
+Verification:
+
+- `npm test` — 56 files, 163 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing warning-only output.
+- `npm run build` — passed; runtime font references remain deployment assets.
+- `npm run test:e2e` — 30 tests passed with the configured one-worker fixture setting.
+- `npm audit --omit=dev` — 0 vulnerabilities.
+- Changed-code Prettier check — passed. Repository-wide `format:check` still reports historical SDD briefs/plans and other pre-existing markdown formatting outside the implementation gate.
+- `git diff --check` — passed.
+
+Handoff:
+
+- Branch: `feat/threeui-inspired-journey-ui`
+- Base: `main` at `9f45c8c`
+- Scope: ThreeUI-inspired browse shell, Explore command surface, home atlas, route workspace metadata/handoffs, and browser/accessibility hardening.
+- No generated imagery or new dependency was required; existing approved-safe fixture art remains in use.
+- Next task after this branch: review and push/merge through the normal repository workflow; do not treat this presentation branch as production launch approval.
