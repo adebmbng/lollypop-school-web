@@ -1405,6 +1405,17 @@ Exit criteria: art is cohesive, every motion moment has an accessible static fal
 
 Exit criteria: the event is faster to browse and act on from desktop and mobile, all existing route/data/privacy contracts remain intact, and the new shell passes the full quality gate.
 
+### Phase 7C — ThreeUI runtime experience (user-authorized)
+
+- [ ] Record and implement the user-authorized exception to the earlier no-WebGL decision in `docs/superpowers/specs/2026-08-22-threeui-runtime-journey-design.md`.
+- [ ] Add a lazy, capability-gated Three.js renderer with deterministic journey scenes, static art fallback, reduced-motion behavior, low-power/data-saver gating, hidden-tab pause, resize handling, and disposal.
+- [ ] Integrate the live Three.js scene into the home hero without moving event facts or private data into the canvas.
+- [ ] Build the responsive `/studio` catalog shell with rail navigation, browse grid, search, category filters, theme palettes, live detail previews, variants, controls, and source-style tabs.
+- [ ] Add unit/component/E2E coverage for renderer fallback and lifecycle, Studio interaction, keyboard/mobile behavior, blocked images, reduced motion, and axe checks.
+- [ ] Run the full quality gate, dependency audit, review, and branch handoff.
+
+Exit criteria: the home route visibly uses a real Three.js scene when the browser is capable and enhanced motion is allowed; `/studio` exposes the complete reference interaction model; all fallbacks and existing privacy/data contracts remain intact; and the full quality gate passes.
+
 ### Phase 8 — organizer operations, optional P1
 
 - [ ] Confirm roles/authentication and audit requirements. (proposal in docs/admin-roles.md + migration 0006 audit-table groundwork applied; confirmation itself needs the organizer)
@@ -1517,6 +1528,7 @@ Append decisions; do not rewrite history. Use date, decision, reason, owner, and
 | 2026-08-09 | Treat the school campus as the ceremony venue                                                  | User clarified that the venue is inside Lollypop Preschool Bandung                                                                                                                    | State the school-campus venue in written directions and keep the verified Cipaganti address across all public and backend surfaces                                                         |
 | 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets  | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience                                                           | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification                            |
 | 2026-08-22 | Use ThreeUI as an interaction reference for a browseable event shell                           | The user requested a UI/UX revamp using MengTo/threeui; its compact shell, grouped navigation, and local search improve orientation without changing event data or privacy boundaries | Add a typed journey navigation model, accessible Explore dialog, indexed home atlas, and optional guest-frame metadata; do not add Three.js/WebGL or copy reference assets/code            |
+| 2026-08-22 | Add a bounded, optional Three.js runtime and complete ThreeUI-style Studio surface | The user explicitly requested the complete ThreeUI reference after the earlier presentation-only interpretation; the live renderer is decorative and must not control authorization or event content | Add `three` behind a lazy/capability-gated boundary, keep static art and HTML as the fallback, pause or disable it for reduced motion/low-power/data-saver/hidden tabs, and expose the new `/studio` route without changing token-gated flows |
 
 ---
 
