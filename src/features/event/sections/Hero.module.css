@@ -49,6 +49,12 @@
   will-change: transform;
 }
 
+.threeScene {
+  z-index: 1;
+  opacity: 0.56;
+  mix-blend-mode: multiply;
+}
+
 .sceneMid {
   transform: translate3d(var(--scene-mid-x, 0px), var(--scene-mid-y, 0px), 0);
   z-index: 2;

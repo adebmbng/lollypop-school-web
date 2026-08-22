@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { formatEventDate, formatEventTimeRange, formatTimezoneAbbr } from '@/lib/dates/format';
@@ -8,6 +8,12 @@ import { usePauseOnHidden } from '@/lib/motion/pauseOnHidden';
 import { useSceneParallax } from '@/lib/hooks/useSceneParallax';
 import type { Event } from '../schema';
 import styles from './Hero.module.css';
+
+const JourneyThreeScene = lazy(() =>
+  import('@/features/journey-studio/three/JourneyThreeScene').then((module) => ({
+    default: module.JourneyThreeScene,
+  })),
+);
 
 export function Hero({ event }: { event: Event }) {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -50,6 +56,19 @@ export function Hero({ event }: { event: Event }) {
         <div className={styles.sceneMid}>
           <AmbientSparkles />
         </div>
+        {enhancedMotion ? (
+          <Suspense fallback={null}>
+            <JourneyThreeScene
+              className={styles.threeScene}
+              label="A softly moving constellation path"
+              variant="wonder"
+              speed={0.7}
+              density={0.9}
+              orbitScale={1}
+              interactive={true}
+            />
+          </Suspense>
+        ) : null}
         {enhancedMotion ? (
           <div className={styles.sceneFront}>
             <img
