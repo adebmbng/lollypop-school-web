@@ -1,15 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { journeyHeaderNavigation } from '@/content/navigation';
 import type { JourneyNavItem } from '@/content/navigation';
 import { useMediaQuery } from '@/lib/hooks/useMediaQuery';
 import { JourneyCommandDialog } from './JourneyCommandDialog';
 import styles from './JourneyHeader.module.css';
-
-const PRIMARY_NAV = [
-  { to: '/', label: 'Event', end: true },
-  { to: '/schedule', label: 'Schedule', end: false },
-  { to: '/venue', label: 'Venue', end: false },
-];
 
 /**
  * Global header with a "journey compass" brand mark. On mobile the primary
@@ -23,6 +18,7 @@ export function JourneyHeader() {
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const exploreTriggerRef = useRef<HTMLButtonElement>(null);
+  const restoreExploreFocusRef = useRef(false);
   const isDesktop = useMediaQuery('(min-width: 640px)');
   const navigate = useNavigate();
   const { pathname, hash } = useLocation();
@@ -41,6 +37,7 @@ export function JourneyHeader() {
     setMenuOpen(false);
     setExploreOpen(false);
     setQuery('');
+    restoreExploreFocusRef.current = false;
   }, [pathname, hash]);
 
   // Escape closes the mobile menu and returns focus to the toggle.
@@ -61,6 +58,12 @@ export function JourneyHeader() {
     const firstLink = menuRef.current?.querySelector<HTMLAnchorElement>(`[data-menu-link="true"]`);
     firstLink?.focus();
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (exploreOpen || !restoreExploreFocusRef.current) return;
+    restoreExploreFocusRef.current = false;
+    exploreTriggerRef.current?.focus();
+  }, [exploreOpen]);
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -91,15 +94,14 @@ export function JourneyHeader() {
     return () => document.removeEventListener('keydown', handleKey);
   }, []);
 
-  function closeExplore() {
+  function closeExplore({ restoreFocus = true }: { restoreFocus?: boolean } = {}) {
+    restoreExploreFocusRef.current = restoreFocus;
     setExploreOpen(false);
     setQuery('');
-    exploreTriggerRef.current?.focus();
   }
 
   function handleExploreNavigate(item: JourneyNavItem) {
-    setExploreOpen(false);
-    setQuery('');
+    closeExplore();
     navigate(item.to);
   }
 
@@ -133,11 +135,11 @@ export function JourneyHeader() {
               className={menuOpen && !isDesktop ? `${styles.nav} ${styles.navOpen}` : styles.nav}
             >
               <ul className={styles.navList}>
-                {PRIMARY_NAV.map((item) => (
+                {journeyHeaderNavigation.map((item) => (
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
-                      end={item.end}
+                      end={item.to === '/'}
                       data-menu-link="true"
                       onClick={() => setMenuOpen(false)}
                       className={({ isActive }) =>
@@ -162,7 +164,7 @@ export function JourneyHeader() {
               >
                 <span className={styles.exploreLabel}>Explore</span>
                 <span className={styles.exploreHint} aria-hidden="true">
-                  ⌘K
+                  Ctrl/⌘K
                 </span>
               </button>
 
@@ -197,7 +199,7 @@ export function JourneyHeader() {
         open={exploreOpen}
         query={query}
         onQueryChange={setQuery}
-        onClose={closeExplore}
+        onClose={() => closeExplore()}
         onNavigate={handleExploreNavigate}
       />
     </>

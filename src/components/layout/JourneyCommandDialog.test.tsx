@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { renderWithProviders, screen } from '@/test/render';
+import { renderWithProviders, screen, within } from '@/test/render';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { JourneyCommandDialog } from './JourneyCommandDialog';
@@ -27,6 +27,16 @@ function DialogHarness({
 }
 
 describe('JourneyCommandDialog', () => {
+  it('offers the Event route from the shared journey model', async () => {
+    const user = userEvent.setup();
+
+    renderWithProviders(<DialogHarness />);
+
+    await user.type(screen.getByRole('textbox', { name: /search the journey/i }), 'landing');
+
+    expect(screen.getByRole('option', { name: /event/i })).toBeInTheDocument();
+  });
+
   it('stays absent when closed and exposes a labelled search dialog when opened', () => {
     const { rerender } = renderWithProviders(
       <JourneyCommandDialog
@@ -54,24 +64,30 @@ describe('JourneyCommandDialog', () => {
     expect(screen.getByRole('textbox', { name: /search the journey/i })).toBeInTheDocument();
   });
 
-  it('filters to the Venue result and activates it with Enter', async () => {
+  it('keeps the input as the active control while pointer activation happens on non-tabbable options', async () => {
     const user = userEvent.setup();
     const onNavigate = vi.fn();
 
     renderWithProviders(<DialogHarness onNavigate={onNavigate} />);
 
-    await user.type(screen.getByRole('textbox', { name: /search the journey/i }), 'venue');
+    const input = screen.getByRole('textbox', { name: /search the journey/i });
+    const listbox = screen.getByRole('listbox', { name: /journey destinations/i });
+    const startingOptionId = input.getAttribute('aria-activedescendant');
 
-    expect(screen.getByRole('option', { name: /venue/i })).toBeInTheDocument();
-    expect(screen.queryByRole('option', { name: /schedule/i })).not.toBeInTheDocument();
+    await user.keyboard('{ArrowDown}');
 
-    await user.keyboard('{Enter}');
+    expect(input.getAttribute('aria-activedescendant')).not.toBe(startingOptionId);
+    expect(within(listbox).queryByRole('button', { name: /venue/i })).not.toBeInTheDocument();
+
+    const venueOption = screen.getByRole('option', { name: /venue/i });
+    await user.click(venueOption);
 
     expect(onNavigate).toHaveBeenCalledWith(
       expect.objectContaining({
         to: '/venue',
       }),
     );
+    expect(input).toHaveFocus();
   });
 
   it('shows a no-results state with a clear action for unknown queries', async () => {

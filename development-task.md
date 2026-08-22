@@ -3222,3 +3222,32 @@ Open risks:
 Next task:
 
 - Build the home journey atlas with indexed chapter and practical route cards.
+
+### 2026-08-22 — Task 2 fix round 1
+
+Completed:
+
+- Added a shared `Event` destination plus `journeyHeaderNavigation` export in the typed navigation model so the top bar and Explore surface read from the same source of truth.
+- Reworked the Explore results into an input-owned listbox pattern with non-tabbable `option` rows, grouped semantics, and pointer activation that keeps focus on the search field.
+- Made command-result activation close/reset Explore through an explicit header-level focus-restore path so same-page hash navigation returns focus to the trigger while route changes still allow `RouteFocusManager` to move focus to `main`.
+- Updated the visible shortcut hint to `Ctrl/⌘K` and removed border/shadow transitions so optional motion stays transform-only.
+
+Verification:
+
+- Red phase:
+  - `npm test -- src/components/layout/JourneyHeader.test.tsx` — failed because the Explore hint still rendered `⌘K`.
+  - `npm test -- src/components/layout/JourneyCommandDialog.test.tsx` — failed because the shared Event route was missing and the listbox still contained nested buttons.
+- Green phase:
+  - `npm test -- src/components/layout/JourneyCommandDialog.test.tsx src/app/App.test.tsx` — 2 files, 9 tests passed.
+  - `npm test -- src/components/feedback/Dialog.test.tsx src/components/layout/JourneyHeader.test.tsx` — 2 files, 7 tests passed.
+  - `npm run typecheck` — passed.
+  - `npm run lint` — passed with existing repository warnings only.
+
+Open risks:
+
+- This fix round does not yet cover the later Phase 7B atlas, guest-frame metadata/handoff work, or the broader browse-shell responsive/image-blocked/axe pass.
+- The Event route is now available inside Explore to keep the header/search model aligned; any future curation of which shared destinations appear in Explore should happen in the typed navigation model rather than in the header component.
+
+Next task:
+
+- Build the home journey atlas with indexed chapter and practical route cards.

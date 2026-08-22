@@ -36,6 +36,16 @@ export const journeyNavGroups: readonly JourneyNavGroup[] = [
   },
 ];
 
+const eventItem: JourneyNavItem = {
+  id: 'event',
+  group: 'experience',
+  label: 'Event',
+  description: 'Return to the landing page and browse the full journey from the opening scene.',
+  to: '/',
+  keywords: ['home', 'landing', 'journey', 'overview'],
+  kind: 'route',
+};
+
 const chapterItems: readonly JourneyNavItem[] = journeyChapters.map((chapter) => ({
   id: chapter.key,
   group: 'experience',
@@ -112,4 +122,16 @@ const practicalItems: readonly JourneyNavItem[] = [
   },
 ];
 
-export const journeyNavigation: readonly JourneyNavItem[] = [...chapterItems, ...practicalItems];
+export const journeyNavigation: readonly JourneyNavItem[] = [eventItem, ...chapterItems, ...practicalItems];
+
+const JOURNEY_HEADER_IDS = ['event', 'schedule', 'venue'] as const;
+
+export const journeyHeaderNavigation: readonly JourneyNavItem[] = JOURNEY_HEADER_IDS.map((id) => {
+  const item = journeyNavigation.find((candidate) => candidate.id === id);
+
+  if (!item) {
+    throw new Error(`Missing journey header navigation item: ${id}`);
+  }
+
+  return item;
+});

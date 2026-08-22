@@ -141,7 +141,12 @@ export function JourneyCommandDialog({
         {visibleGroups.length > 0 ? (
           <div id={listboxId} className={styles.results} role="listbox" aria-label="Journey destinations">
             {visibleGroups.map((group) => (
-              <section key={group.id} className={styles.group} aria-labelledby={`${listboxId}-${group.id}`}>
+              <div
+                key={group.id}
+                className={styles.group}
+                role="group"
+                aria-labelledby={`${listboxId}-${group.id}`}
+              >
                 <header className={styles.groupHeader}>
                   <p id={`${listboxId}-${group.id}`} className={styles.groupLabel}>
                     {group.label}
@@ -161,14 +166,13 @@ export function JourneyCommandDialog({
                         id={optionId}
                         role="option"
                         aria-selected={isActive}
+                        tabIndex={-1}
                         className={isActive ? `${styles.option} ${styles.optionActive}` : styles.option}
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => onNavigate(item)}
+                        onMouseEnter={() => setActiveItemId(item.id)}
                       >
-                        <button
-                          type="button"
-                          className={styles.optionButton}
-                          onClick={() => onNavigate(item)}
-                          onMouseEnter={() => setActiveItemId(item.id)}
-                        >
+                        <div className={styles.optionContent}>
                           <span className={styles.optionMeta}>
                             <span className={styles.optionIndex}>{String(index).padStart(2, '0')}</span>
                             <span className={styles.optionKind}>
@@ -179,12 +183,12 @@ export function JourneyCommandDialog({
                             <span className={styles.optionLabel}>{item.label}</span>
                             <span className={styles.optionDescription}>{item.description}</span>
                           </span>
-                        </button>
+                        </div>
                       </div>
                     );
                   })}
                 </div>
-              </section>
+              </div>
             ))}
           </div>
         ) : (
