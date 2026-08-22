@@ -6,6 +6,7 @@ import {
   TrustPanel,
 } from '@/components/story';
 import { Button } from '@/components/primitives/Button';
+import { Link } from 'react-router-dom';
 import { useEvent } from '../useEvent';
 import styles from './AccessibilityPage.module.css';
 
@@ -40,7 +41,7 @@ export default function AccessibilityPage() {
       routeLabel="Accessibility guide"
       nextStep={
         <Button asChild variant="secondary">
-          <a href="/venue">Check the venue plan</a>
+          <Link to="/venue">Check the venue plan</Link>
         </Button>
       }
     >

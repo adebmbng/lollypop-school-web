@@ -31,9 +31,15 @@ describe('ScannerPage', () => {
     renderScanner();
 
     expect(screen.getByTestId('guest-page-frame')).toHaveAttribute('data-route-theme', 'trust');
+    expect(screen.getByText('PROFILE / 00')).toBeVisible();
+    expect(screen.getByText('QR scanner')).toBeVisible();
     expect(screen.getByRole('heading', { name: "Open a graduate's story" })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Enter the code manually' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Use camera' })).toBeInTheDocument();
+    expect(
+      screen.getByText('A valid private code is the next step; camera access is optional.'),
+    ).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Enter the code manually' })).not.toBeInTheDocument();
     expect(navigator.mediaDevices.getUserMedia).not.toHaveBeenCalled();
   });
 

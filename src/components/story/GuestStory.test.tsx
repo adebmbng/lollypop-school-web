@@ -77,6 +77,53 @@ describe('guest story primitives', () => {
     );
   });
 
+  it('renders partial route metadata without inventing a separator', () => {
+    const { rerender } = renderWithProviders(
+      <GuestPageFrame theme="event" routeCode="EVENT / 01">
+        <p>Schedule content</p>
+      </GuestPageFrame>,
+    );
+
+    let frame = screen.getByTestId('guest-page-frame');
+    expect(frame.querySelector(`.${styles.routeMeta}`)).toHaveTextContent('EVENT / 01');
+    expect(frame.querySelector(`.${styles.routeLabel}`)).toBeNull();
+    expect(frame.querySelector(`.${styles.routeRule}`)).toBeNull();
+
+    rerender(
+      <GuestPageFrame theme="event" routeLabel="Schedule">
+        <p>Schedule content</p>
+      </GuestPageFrame>,
+    );
+
+    frame = screen.getByTestId('guest-page-frame');
+    expect(frame.querySelector(`.${styles.routeMeta}`)).toHaveTextContent('Schedule');
+    expect(frame.querySelector(`.${styles.routeCode}`)).toBeNull();
+    expect(frame.querySelector(`.${styles.routeRule}`)).toBeNull();
+
+    rerender(
+      <GuestPageFrame theme="event">
+        <p>Schedule content</p>
+      </GuestPageFrame>,
+    );
+
+    frame = screen.getByTestId('guest-page-frame');
+    expect(frame.querySelector(`.${styles.routeMeta}`)).toBeNull();
+    expect(screen.queryByText('Next step')).not.toBeInTheDocument();
+  });
+
+  it('marks the frame with a static motion hook for reduced-motion styling', () => {
+    renderWithProviders(
+      <GuestPageFrame theme="trust">
+        <p>Accessible content</p>
+      </GuestPageFrame>,
+    );
+
+    const frame = screen.getByTestId('guest-page-frame');
+    expect(frame).toHaveClass(styles.frame);
+    expect(frame).toHaveAttribute('data-motion-mode', 'static');
+    expect(frame.querySelector(`.${styles.content}`)).not.toBeNull();
+  });
+
   it('exposes progress, trust, and actions with semantic labels', () => {
     renderWithProviders(
       <>

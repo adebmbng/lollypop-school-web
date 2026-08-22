@@ -149,6 +149,16 @@
   margin: 0;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .frame[data-motion-mode='static'],
+  .frame[data-motion-mode='static'] *,
+  .frame[data-motion-mode='static']::before,
+  .frame[data-motion-mode='static']::after {
+    animation: none;
+    transition: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .frame {
     min-height: 0;

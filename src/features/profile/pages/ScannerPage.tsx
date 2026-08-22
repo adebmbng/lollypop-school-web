@@ -176,11 +176,7 @@ export default function ScannerPage() {
       ariaLabelledBy="scanner-title"
       routeCode="PROFILE / 00"
       routeLabel="QR scanner"
-      nextStep={
-        <Button asChild variant="secondary">
-          <a href="#manual-title">Enter the code manually</a>
-        </Button>
-      }
+      nextStep={<p>A valid private code is the next step; camera access is optional.</p>}
     >
       <StoryIntro
         eyebrow="Private QR access"

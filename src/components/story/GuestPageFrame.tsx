@@ -29,6 +29,7 @@ export function GuestPageFrame({
       className={[styles.frame, className].filter(Boolean).join(' ')}
       data-testid="guest-page-frame"
       data-route-theme={theme}
+      data-motion-mode="static"
       aria-labelledby={ariaLabelledBy}
     >
       {art ? (
