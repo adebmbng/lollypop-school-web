@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react';
+import { Component, lazy, Suspense, useRef, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/primitives/Button';
 import { formatEventDate, formatEventTimeRange, formatTimezoneAbbr } from '@/lib/dates/format';
@@ -14,6 +14,26 @@ const JourneyThreeScene = lazy(() =>
     default: module.JourneyThreeScene,
   })),
 );
+
+interface ThreeSceneBoundaryProps {
+  children: ReactNode;
+}
+
+interface ThreeSceneBoundaryState {
+  hasError: boolean;
+}
+
+class ThreeSceneBoundary extends Component<ThreeSceneBoundaryProps, ThreeSceneBoundaryState> {
+  state: ThreeSceneBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError(): ThreeSceneBoundaryState {
+    return { hasError: true };
+  }
+
+  render() {
+    return this.state.hasError ? null : this.props.children;
+  }
+}
 
 export function Hero({ event }: { event: Event }) {
   const heroRef = useRef<HTMLElement | null>(null);
@@ -57,17 +77,19 @@ export function Hero({ event }: { event: Event }) {
           <AmbientSparkles />
         </div>
         {enhancedMotion ? (
-          <Suspense fallback={null}>
-            <JourneyThreeScene
-              className={styles.threeScene}
-              label="A softly moving constellation path"
-              variant="wonder"
-              speed={0.7}
-              density={0.9}
-              orbitScale={1}
-              interactive={true}
-            />
-          </Suspense>
+          <ThreeSceneBoundary>
+            <Suspense fallback={null}>
+              <JourneyThreeScene
+                className={styles.threeScene}
+                label="A softly moving constellation path"
+                variant="wonder"
+                speed={0.7}
+                density={0.9}
+                orbitScale={1}
+                interactive={true}
+              />
+            </Suspense>
+          </ThreeSceneBoundary>
         ) : null}
         {enhancedMotion ? (
           <div className={styles.sceneFront}>

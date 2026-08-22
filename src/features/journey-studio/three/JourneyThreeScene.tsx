@@ -27,12 +27,17 @@ const DEFAULT_SCENE_OPTIONS: JourneySceneOptions = {
   interactive: true,
 };
 
-type IdleWindow = Window & {
+type IdleWindow = {
   requestIdleCallback?: (callback: () => void) => number;
   cancelIdleCallback?: (handle: number) => void;
 };
 
-function sceneOptionsFromProps(props: JourneyThreeSceneProps): JourneySceneOptions {
+type JourneyScenePropsOnly = Pick<
+  JourneyThreeSceneProps,
+  'variant' | 'speed' | 'density' | 'orbitScale' | 'interactive'
+>;
+
+function sceneOptionsFromProps(props: JourneyScenePropsOnly): JourneySceneOptions {
   return {
     variant: props.variant ?? DEFAULT_SCENE_OPTIONS.variant,
     speed: props.speed ?? DEFAULT_SCENE_OPTIONS.speed,
@@ -59,10 +64,10 @@ export function JourneyThreeScene({
 
   useEffect(() => {
     const host = hostRef.current;
-    const canvas = canvasRef.current;
-    if (!host || !canvas) return undefined;
+    if (!host) return undefined;
 
-    if (!shouldUseJourneyScene()) {
+    let sceneEnabled = shouldUseJourneyScene();
+    if (!sceneEnabled) {
       setState('fallback');
       return undefined;
     }
@@ -72,7 +77,7 @@ export function JourneyThreeScene({
     let pageVisible = !document.hidden;
     let idleHandle: number | null = null;
 
-    const browserWindow = window as IdleWindow;
+    const browserWindow = window as unknown as IdleWindow;
 
     const stopFrame = () => {
       if (frameRef.current === null) return;
@@ -82,7 +87,7 @@ export function JourneyThreeScene({
 
     const renderFrame = (now: number) => {
       frameRef.current = null;
-      if (disposed || !pageVisible || !isVisible) return;
+      if (disposed || !sceneEnabled || !pageVisible || !isVisible) return;
       rendererRef.current?.render(now);
       frameRef.current = window.requestAnimationFrame(renderFrame);
     };
@@ -90,6 +95,7 @@ export function JourneyThreeScene({
     const startFrame = () => {
       if (
         disposed ||
+        !sceneEnabled ||
         !pageVisible ||
         !isVisible ||
         rendererRef.current === null ||
@@ -107,20 +113,37 @@ export function JourneyThreeScene({
 
     const startRenderer = () => {
       idleHandle = null;
-      if (disposed || !isVisible || rendererRef.current) return;
+      if (disposed || !sceneEnabled || !isVisible || rendererRef.current) return;
 
+      const canvas = document.createElement('canvas');
+      canvas.className = styles.canvas;
+      canvas.setAttribute('aria-hidden', 'true');
+      host.appendChild(canvas);
+      canvasRef.current = canvas;
+
+      let renderer: JourneySceneRenderer | null = null;
       try {
-        rendererRef.current = createJourneySceneRenderer(canvas, () => optionsRef.current);
+        renderer = createJourneySceneRenderer(canvas, () => optionsRef.current);
+        rendererRef.current = renderer;
         resize();
         setState('ready');
         startFrame();
       } catch {
+        renderer?.dispose();
+        rendererRef.current = null;
+        canvas.remove();
+        canvasRef.current = null;
         setState('error');
       }
     };
 
     const scheduleRenderer = () => {
-      if (disposed || !isVisible || rendererRef.current || idleHandle !== null) return;
+      if (disposed || !sceneEnabled || !isVisible) return;
+      if (rendererRef.current) {
+        startFrame();
+        return;
+      }
+      if (idleHandle !== null) return;
       if (browserWindow.requestIdleCallback) {
         idleHandle = browserWindow.requestIdleCallback(startRenderer);
       } else {
@@ -138,6 +161,14 @@ export function JourneyThreeScene({
       idleHandle = null;
     };
 
+    const disposeRenderer = () => {
+      stopFrame();
+      rendererRef.current?.dispose();
+      rendererRef.current = null;
+      canvasRef.current?.remove();
+      canvasRef.current = null;
+    };
+
     const intersection =
       typeof IntersectionObserver === 'function'
         ? new IntersectionObserver(([entry]) => {
@@ -151,13 +182,21 @@ export function JourneyThreeScene({
 
     const handleVisibility = () => {
       pageVisible = !document.hidden;
-      if (pageVisible) startFrame();
+      if (pageVisible) scheduleRenderer();
       else stopFrame();
     };
 
     const handlePointerMove = (event: PointerEvent) => {
       if (!optionsRef.current.interactive || !rendererRef.current) return;
       const bounds = host.getBoundingClientRect();
+      if (
+        event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom
+      ) {
+        return;
+      }
       const width = Math.max(1, bounds.width);
       const height = Math.max(1, bounds.height);
       rendererRef.current.setPointer(
@@ -165,6 +204,30 @@ export function JourneyThreeScene({
         ((event.clientY - bounds.top) / height) * 2 - 1,
       );
     };
+
+    const handleMotionPreference = () => {
+      sceneEnabled = shouldUseJourneyScene();
+      if (!sceneEnabled) {
+        cancelScheduledRenderer();
+        disposeRenderer();
+        setState('fallback');
+        return;
+      }
+
+      setState('pending');
+      if (isVisible) scheduleRenderer();
+    };
+
+    const motionQuery =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : null;
+    const motionQueryWithLegacyListener = motionQuery as
+      | (MediaQueryList & {
+          addListener?: (listener: (event: MediaQueryListEvent) => void) => void;
+          removeListener?: (listener: (event: MediaQueryListEvent) => void) => void;
+        })
+      | null;
 
     if (intersection) {
       intersection.observe(host);
@@ -174,7 +237,12 @@ export function JourneyThreeScene({
     }
     resizeObserver?.observe(host);
     document.addEventListener('visibilitychange', handleVisibility);
-    host.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    if (motionQueryWithLegacyListener?.addEventListener) {
+      motionQueryWithLegacyListener.addEventListener('change', handleMotionPreference);
+    } else {
+      motionQueryWithLegacyListener?.addListener?.(handleMotionPreference);
+    }
 
     return () => {
       disposed = true;
@@ -183,9 +251,13 @@ export function JourneyThreeScene({
       intersection?.disconnect();
       resizeObserver?.disconnect();
       document.removeEventListener('visibilitychange', handleVisibility);
-      host.removeEventListener('pointermove', handlePointerMove);
-      rendererRef.current?.dispose();
-      rendererRef.current = null;
+      window.removeEventListener('pointermove', handlePointerMove);
+      if (motionQueryWithLegacyListener?.removeEventListener) {
+        motionQueryWithLegacyListener.removeEventListener('change', handleMotionPreference);
+      } else {
+        motionQueryWithLegacyListener?.removeListener?.(handleMotionPreference);
+      }
+      disposeRenderer();
     };
   }, []);
 
@@ -198,8 +270,6 @@ export function JourneyThreeScene({
       data-testid="journey-three-scene"
       data-journey-scene-state={state}
       data-journey-scene={state === 'ready' ? 'webgl' : 'static'}
-    >
-      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
-    </div>
+    />
   );
 }

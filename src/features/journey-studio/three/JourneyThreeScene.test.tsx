@@ -83,6 +83,13 @@ afterEach(() => {
   TestResizeObserver.latest = null;
 });
 
+async function enterViewport() {
+  await act(async () => {
+    TestIntersectionObserver.latest?.trigger(true);
+    await vi.advanceTimersByTimeAsync(100);
+  });
+}
+
 describe('JourneyThreeScene', () => {
   it('keeps a labeled static host when the capability gate disables WebGL', async () => {
     shouldUseJourneySceneMock.mockReturnValue(false);
@@ -92,6 +99,7 @@ describe('JourneyThreeScene', () => {
     const host = screen.getByTestId('journey-three-scene');
     expect(host).toHaveAttribute('data-journey-scene-state', 'fallback');
     expect(host).toHaveAccessibleName('A live journey scene');
+    expect(host.querySelector('canvas')).not.toBeInTheDocument();
     expect(createRendererMock).not.toHaveBeenCalled();
   });
 
@@ -100,17 +108,123 @@ describe('JourneyThreeScene', () => {
 
     expect(createRendererMock).not.toHaveBeenCalled();
     expect(TestIntersectionObserver.latest).not.toBeNull();
+    expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeNull();
 
-    act(() => {
-      TestIntersectionObserver.latest?.trigger(true);
-      vi.advanceTimersByTime(100);
-    });
+    await enterViewport();
 
     expect(createRendererMock).toHaveBeenCalledTimes(1);
     expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
       'data-journey-scene-state',
       'ready',
     );
+    expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeInTheDocument();
+  });
+
+  it('resumes the existing renderer when the host re-enters the viewport', async () => {
+    render(<JourneyThreeScene label="Resumable preview" />);
+
+    await enterViewport();
+    expect(createRendererMock).toHaveBeenCalledTimes(1);
+
+    act(() => {
+      TestIntersectionObserver.latest?.trigger(false);
+      TestIntersectionObserver.latest?.trigger(true);
+    });
+
+    expect(window.requestAnimationFrame).toHaveBeenCalledTimes(2);
+  });
+
+  it('resizes and forwards pointer input without blocking the page', async () => {
+    const renderer = createFakeRenderer();
+    createRendererMock.mockReturnValue(renderer);
+    render(<JourneyThreeScene label="Interactive preview" />);
+
+    await enterViewport();
+
+    const host = screen.getByTestId('journey-three-scene');
+    Object.defineProperty(host, 'getBoundingClientRect', {
+      configurable: true,
+      value: () => ({
+        bottom: 100,
+        height: 100,
+        left: 0,
+        right: 100,
+        top: 0,
+        width: 100,
+        x: 0,
+        y: 0,
+        toJSON: () => undefined,
+      }),
+    });
+
+    act(() => {
+      TestResizeObserver.latest?.trigger();
+      const event = new Event('pointermove');
+      Object.defineProperties(event, {
+        clientX: { value: 50 },
+        clientY: { value: 50 },
+      });
+      window.dispatchEvent(event);
+    });
+
+    expect(renderer.resize).toHaveBeenCalledTimes(2);
+    expect(renderer.setPointer).toHaveBeenCalledWith(0, 0);
+  });
+
+  it('disposes and removes the canvas when reduced motion becomes active', async () => {
+    let onMotionChange: ((event: MediaQueryListEvent) => void) | undefined;
+    const mediaQuery = {
+      matches: false,
+      media: '(prefers-reduced-motion: reduce)',
+      onchange: null,
+      addEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+        onMotionChange = listener;
+      },
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(() => false),
+    };
+    vi.stubGlobal('matchMedia', () => mediaQuery);
+    const renderer = createFakeRenderer();
+    createRendererMock.mockReturnValue(renderer);
+    render(<JourneyThreeScene label="Motion-aware preview" />);
+
+    await enterViewport();
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'ready',
+    );
+
+    shouldUseJourneySceneMock.mockReturnValue(false);
+    act(() => {
+      onMotionChange?.({ matches: true } as MediaQueryListEvent);
+    });
+
+    expect(renderer.dispose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'fallback',
+    );
+    expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeNull();
+  });
+
+  it('disposes a partially created renderer when resize fails', async () => {
+    const renderer = createFakeRenderer();
+    renderer.resize.mockImplementation(() => {
+      throw new Error('resize failed');
+    });
+    createRendererMock.mockReturnValue(renderer);
+    render(<JourneyThreeScene label="Error-safe preview" />);
+
+    await enterViewport();
+
+    expect(renderer.dispose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'error',
+    );
+    expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeNull();
   });
 
   it('disposes the renderer when the host unmounts', async () => {
@@ -118,10 +232,7 @@ describe('JourneyThreeScene', () => {
     createRendererMock.mockReturnValue(renderer);
     const view = render(<JourneyThreeScene label="Disposable preview" />);
 
-    act(() => {
-      TestIntersectionObserver.latest?.trigger(true);
-      vi.advanceTimersByTime(100);
-    });
+    await enterViewport();
     expect(createRendererMock).toHaveBeenCalledTimes(1);
 
     view.unmount();

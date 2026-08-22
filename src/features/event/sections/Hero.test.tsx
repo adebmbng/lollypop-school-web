@@ -1,8 +1,12 @@
 import { eventFixture } from '@/content/fixtures/event';
 import { renderWithProviders, screen } from '@/test/render';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Hero } from './Hero';
+
+vi.mock('@/lib/three/capabilities', () => ({
+  shouldUseJourneyScene: () => false,
+}));
 
 function renderHero() {
   return renderWithProviders(
@@ -45,5 +49,14 @@ describe('Hero', () => {
       container.querySelector('img[src="/generated/motion-cloud-cream.webp"]'),
     ).toBeInTheDocument();
     expect(container.querySelector('img[alt=""]')).toBeInTheDocument();
+  });
+
+  it('keeps the Three.js layer optional while preserving the static hero', async () => {
+    renderHero();
+
+    const scene = await screen.findByTestId('journey-three-scene');
+    expect(scene).toHaveAttribute('role', 'img');
+    expect(scene).toHaveAccessibleName('A softly moving constellation path');
+    expect(scene).toHaveAttribute('data-journey-scene', 'static');
   });
 });
