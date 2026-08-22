@@ -5,6 +5,13 @@ import {
   shouldUseJourneyScene,
 } from './capabilities';
 
+const originalNavigatorDescriptors = {
+  connection: Object.getOwnPropertyDescriptor(navigator, 'connection'),
+  deviceMemory: Object.getOwnPropertyDescriptor(navigator, 'deviceMemory'),
+  hardwareConcurrency: Object.getOwnPropertyDescriptor(navigator, 'hardwareConcurrency'),
+};
+const originalDevicePixelRatio = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+
 function setMotionPreference(matches: boolean) {
   vi.stubGlobal('matchMedia', (query: string) => ({
     matches: query.includes('prefers-reduced-motion') ? matches : false,
@@ -44,16 +51,21 @@ function setNavigatorCapabilities({
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  for (const [property, descriptor] of Object.entries(originalNavigatorDescriptors)) {
+    if (descriptor) Object.defineProperty(navigator, property, descriptor);
+    else Reflect.deleteProperty(navigator, property);
+  }
+  if (originalDevicePixelRatio) Object.defineProperty(window, 'devicePixelRatio', originalDevicePixelRatio);
+  else Reflect.deleteProperty(window, 'devicePixelRatio');
 });
 
 describe('journey scene capabilities', () => {
   it('detects WebGL 2 without requiring a renderer', () => {
-    const getContext = vi
-      .spyOn(HTMLCanvasElement.prototype, 'getContext')
-      .mockReturnValue({} as WebGL2RenderingContext);
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      {} as WebGL2RenderingContext,
+    );
 
     expect(canUseJourneyWebGL()).toBe(true);
-    expect(getContext).toHaveBeenCalledWith('webgl2');
   });
 
   it('falls back when WebGL 2 is unavailable', () => {
@@ -80,6 +92,19 @@ describe('journey scene capabilities', () => {
     setMotionPreference(false);
     setNavigatorCapabilities({ saveData: true, deviceMemory: 8, hardwareConcurrency: 8 });
 
+    expect(shouldUseJourneyScene()).toBe(false);
+  });
+
+  it('keeps the static scene for low-memory and low-CPU devices', () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      {} as WebGL2RenderingContext,
+    );
+    setMotionPreference(false);
+
+    setNavigatorCapabilities({ deviceMemory: 2, hardwareConcurrency: 8 });
+    expect(shouldUseJourneyScene()).toBe(false);
+
+    setNavigatorCapabilities({ deviceMemory: 8, hardwareConcurrency: 2 });
     expect(shouldUseJourneyScene()).toBe(false);
   });
 

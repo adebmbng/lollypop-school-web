@@ -3405,3 +3405,28 @@ Open risks:
 Next task:
 
 - Commit and push this correction on `feat/threeui-inspired-journey-ui`, then hand off the branch for review.
+
+### 2026-08-22 — Three.js runtime authorization and capability foundation
+
+Completed:
+
+- Recorded the user-authorized exception to the earlier presentation-only ThreeUI decision in the Decision Log and added Phase 7C for the bounded runtime work.
+- Added `three` and `@types/three` to the application dependencies.
+- Added a capability boundary that detects WebGL 2 without creating a renderer, reuses the shared low-power/data-saver policy, respects reduced motion, and caps the future scene pixel ratio at 1.5.
+- Wrote the ThreeUI runtime design and implementation plan at `docs/superpowers/specs/2026-08-22-threeui-runtime-journey-design.md` and `docs/superpowers/plans/2026-08-22-threeui-runtime-journey-plan.md`.
+
+Verification:
+
+- Red phase: `npm test -- src/lib/three/capabilities.test.ts` failed with the expected unresolved capability import.
+- Green phase: the focused capability suite passed (6 tests), including WebGL 2, missing WebGL, reduced motion, Save-Data, low-memory, low-CPU, and pixel-ratio cases.
+- `npm run typecheck` — passed.
+- `npm audit --omit=dev` after dependency installation — 0 vulnerabilities.
+
+Open risks:
+
+- The renderer factory, host lifecycle, Studio shell, browser coverage, and final device review remain pending in Phase 7C.
+- Three.js remains disabled for reduced-motion, data-saver, low-power, or WebGL-incompatible clients; static story art is still the required fallback.
+
+Next task:
+
+- Complete the typed Studio catalog and renderer factory, then integrate the lifecycle-safe host into the home hero.
