@@ -1,5 +1,25 @@
 import { expect, test } from '@playwright/test';
 
+test('home hero keeps the optional Three.js layer full bleed', async ({ page }) => {
+  await page.goto('/');
+
+  const geometry = await page.getByTestId('journey-three-scene').evaluate((scene) => {
+    const host = scene.closest('[aria-labelledby="hero-title"]');
+    const sceneRect = scene.getBoundingClientRect();
+    const heroRect = host?.getBoundingClientRect();
+
+    return {
+      heightRatio: sceneRect.height / (heroRect?.height ?? 1),
+      position: getComputedStyle(scene).position,
+      widthRatio: sceneRect.width / (heroRect?.width ?? 1),
+    };
+  });
+
+  expect(geometry.position).toBe('absolute');
+  expect(geometry.widthRatio).toBeGreaterThan(0.98);
+  expect(geometry.heightRatio).toBeGreaterThan(0.98);
+});
+
 test('Studio exposes the public scene catalog, live preview, and command search', async ({ page }) => {
   await page.goto('/studio');
 
