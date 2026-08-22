@@ -3,6 +3,9 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
+  // The fixture-backed preview and browser suite share local state; one worker
+  // keeps invitation and shell flows deterministic under the full matrix.
+  workers: 1,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
   reporter: [['html', { open: 'never' }]],

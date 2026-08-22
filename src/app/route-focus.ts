@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { prefersReducedMotion } from '@/lib/motion/prefersReducedMotion';
 
 const ROUTE_TITLES: Array<[string, string]> = [
   ['/admin', 'Organizer access — Lollypop Preschool Bandung Graduation'],
@@ -35,13 +36,39 @@ function setRobotsMeta(noindex: boolean) {
  * succeeded.
  */
 export function RouteFocusManager() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const previousPathnameRef = useRef<string | null>(null);
 
   useEffect(() => {
-    try {
-      window.scrollTo(0, 0);
-    } catch {
-      // jsdom does not implement scrollTo; navigation still works in tests.
+    const pathnameChanged =
+      previousPathnameRef.current === null || previousPathnameRef.current !== pathname;
+    previousPathnameRef.current = pathname;
+
+    let hashObserver: MutationObserver | null = null;
+    if (hash) {
+      const scrollToHashTarget = () => {
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return false;
+
+        target.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          block: 'start',
+        });
+        return true;
+      };
+
+      if (!scrollToHashTarget() && typeof MutationObserver !== 'undefined' && document.body) {
+        hashObserver = new MutationObserver(() => {
+          if (scrollToHashTarget()) hashObserver?.disconnect();
+        });
+        hashObserver.observe(document.body, { childList: true, subtree: true });
+      }
+    } else if (pathnameChanged) {
+      try {
+        window.scrollTo(0, 0);
+      } catch {
+        // jsdom does not implement scrollTo; navigation still works in tests.
+      }
     }
 
     const match = ROUTE_TITLES.find(([prefix]) =>
@@ -54,11 +81,12 @@ export function RouteFocusManager() {
     setRobotsMeta(NOINDEX_ROUTE_PREFIXES.some((prefix) => pathname.startsWith(prefix)));
 
     const main = document.getElementById('main');
-    if (main) {
+    if (main && pathnameChanged) {
       main.setAttribute('tabindex', '-1');
       main.focus({ preventScroll: true });
     }
-  }, [pathname]);
+    return () => hashObserver?.disconnect();
+  }, [pathname, hash]);
 
   return null;
 }

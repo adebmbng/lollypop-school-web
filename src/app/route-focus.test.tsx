@@ -1,6 +1,6 @@
-import { renderWithProviders } from '@/test/render';
+import { renderWithProviders, waitFor } from '@/test/render';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { RouteFocusManager } from './route-focus';
 
 function renderAt(path: string) {
@@ -30,5 +30,25 @@ describe('RouteFocusManager robots meta', () => {
 
     renderAt('/admin');
     expect(robotsMeta()?.getAttribute('content')).toBe('noindex, nofollow');
+  });
+});
+
+describe('RouteFocusManager hash navigation', () => {
+  it('scrolls a hash target when the routed content mounts after the location effect', async () => {
+    renderAt('/#chapter-wonder');
+
+    const target = document.createElement('div');
+    target.id = 'chapter-wonder';
+    target.scrollIntoView = vi.fn();
+    document.body.appendChild(target);
+
+    await waitFor(() => {
+      expect(target.scrollIntoView).toHaveBeenCalledWith({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+
+    target.remove();
   });
 });

@@ -62,7 +62,7 @@ export function JourneyHeader() {
   useEffect(() => {
     if (exploreOpen || !restoreExploreFocusRef.current) return;
     restoreExploreFocusRef.current = false;
-    exploreTriggerRef.current?.focus();
+    exploreTriggerRef.current?.focus({ preventScroll: true });
   }, [exploreOpen]);
 
   useEffect(() => {

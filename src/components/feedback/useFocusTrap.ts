@@ -54,7 +54,7 @@ export function useFocusTrap(active: boolean, containerRef: RefObject<HTMLElemen
 
     return () => {
       document.removeEventListener('keydown', handleKeydown);
-      previouslyFocused?.focus();
+      previouslyFocused?.focus({ preventScroll: true });
     };
   }, [active, containerRef]);
 }
