@@ -128,3 +128,45 @@ Responsive/accessibility notes:
 - Canonical chapter anchors remain ordinary HTML links, now sourced directly from the typed navigation model.
 - Practical route cards still use router links, but their visible atlas codes and action labels now come from the shared typed source instead of local arrays.
 - The new pressed state adds tactile feedback for touch/pointer activation without depending on transform-only motion.
+
+---
+
+Fix round 2
+
+Status: completed
+
+Review item handled:
+- Updated `JourneyAtlas.test.tsx` so the atlas image-alt assertion inspects the rendered `<img>` elements directly via the render container instead of `screen.getAllByRole('img')`, which excludes decorative `alt=""` images from role queries.
+
+Fix scope:
+- Test-only. No production component or stylesheet changes were needed because the current atlas rendering already satisfies the spec once the assertion inspects the actual rendered images.
+
+Files changed in fix round:
+- `src/features/event/sections/JourneyAtlas.test.tsx`
+
+Red/green TDD evidence:
+- Adjusted the focused atlas image test first to query the rendered `img` elements directly, keep the exact five-image requirement, allow only `''` or the fixture alt per image, and retain the at-least-one-meaningful-alt check.
+- Ran:
+  - `npm test -- src/features/event/sections/JourneyAtlas.test.tsx src/features/event/pages/HomePage.test.tsx`
+- Result:
+  - `Test Files  2 passed (2)`
+  - `Tests  5 passed (5)`
+- Outcome:
+  - The corrected assertion stayed green, confirming no production implementation change was required for this review item.
+
+Verification:
+- `npm test -- src/features/event/sections/JourneyAtlas.test.tsx src/features/event/pages/HomePage.test.tsx`
+  - `Test Files  2 passed (2)`
+  - `Tests  5 passed (5)`
+- `npm run typecheck`
+  - passed (`tsc -b`)
+- `npm run lint`
+  - passed with existing repository warning-only output
+- `npm run build`
+  - passed
+  - exact build result included:
+    - `✓ built in 3.79s`
+    - `PWA v1.3.0`
+    - unresolved runtime font references remained unchanged:
+      - `/fonts/fraunces-variable.woff2`
+      - `/fonts/manrope-variable.woff2`

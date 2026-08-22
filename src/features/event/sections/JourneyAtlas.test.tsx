@@ -68,9 +68,9 @@ describe('JourneyAtlas', () => {
   });
 
   it('keeps chapter previews decorative or context-rich and lazy below the fold', () => {
-    renderJourneyAtlas();
+    const { container } = renderJourneyAtlas();
 
-    const chapterImages = screen.getAllByRole('img');
+    const chapterImages = [...container.querySelectorAll('img')];
     expect(chapterImages).toHaveLength(5);
     let meaningfulAltCount = 0;
 
