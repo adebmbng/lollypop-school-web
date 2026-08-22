@@ -5,7 +5,7 @@ import { runAxe } from './axe-helper';
 const mobileViewport = { width: 390, height: 844 };
 
 function atlas(page: Page) {
-  return page.getByRole('region', { name: 'Browse the journey atlas' });
+  return page.getByRole('region', { name: 'Plan the day at a glance' });
 }
 
 test('desktop shell and atlas expose public destinations with an active route link', async ({
@@ -21,12 +21,8 @@ test('desktop shell and atlas expose public destinations with an active route li
   await expect(header.getByRole('link', { name: 'RSVP' })).toHaveAttribute('href', '/rsvp');
   await expect(header.getByRole('link', { name: 'Event' })).toHaveAttribute('aria-current', 'page');
   await expect(
-    journeyAtlas.getByRole('heading', { name: 'Browse the journey atlas' }),
+    journeyAtlas.getByRole('heading', { name: 'Plan the day at a glance' }),
   ).toBeVisible();
-  await expect(journeyAtlas.getByRole('link', { name: /A tiny beginning/i })).toHaveAttribute(
-    'href',
-    '/#chapter-wonder',
-  );
   await expect(journeyAtlas.getByRole('link', { name: /Schedule/i })).toHaveAttribute(
     'href',
     '/schedule',
@@ -36,7 +32,7 @@ test('desktop shell and atlas expose public destinations with an active route li
     '/venue',
   );
   await expect(journeyAtlas.getByRole('link', { name: /RSVP/i })).toHaveAttribute('href', '/rsvp');
-  await expect(journeyAtlas.getByRole('link')).toHaveCount(8);
+  await expect(journeyAtlas.getByRole('link')).toHaveCount(3);
 
   await header.getByRole('link', { name: 'Schedule' }).click();
   await expect(page).toHaveURL(/\/schedule$/);
@@ -47,10 +43,13 @@ test('desktop shell and atlas expose public destinations with an active route li
   );
 });
 
-test('atlas hash links move the requested chapter below the sticky shell', async ({ page }) => {
+test('journey index hash links move the requested chapter below the sticky shell', async ({
+  page,
+}) => {
   await page.goto('/');
 
-  await atlas(page)
+  await page
+    .getByRole('navigation', { name: 'Journey chapters' })
     .getByRole('link', { name: /A tiny beginning/i })
     .click();
 
@@ -140,11 +139,74 @@ test('atlas remains text-first when all image requests are blocked', async ({ co
   const journeyAtlas = atlas(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Journey to Tomorrow/);
   await expect(
-    journeyAtlas.getByRole('heading', { name: 'Browse the journey atlas' }),
+    journeyAtlas.getByRole('heading', { name: 'Plan the day at a glance' }),
   ).toBeVisible();
-  await expect(journeyAtlas.getByRole('link', { name: /A tiny beginning/i })).toBeVisible();
-  await expect(journeyAtlas.getByText('Plan the day without hunting')).toBeVisible();
+  await expect(journeyAtlas.getByText(/Keep the practical stops close/i)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Five chapters, one path' })).toBeVisible();
+});
+
+test('chapter reveals begin hidden and settle into view when scrolled into the story', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const reveal = page.locator('#chapter-wonder [class*="reveal"]').first();
+  await expect(reveal).toBeAttached();
+  await expect
+    .poll(() =>
+      reveal.evaluate((element) => ({
+        opacity: getComputedStyle(element).opacity,
+        isVisible: element.className.includes('isVisible'),
+      })),
+    )
+    .toMatchObject({ opacity: '0', isVisible: false });
+
+  const initialMotion = await reveal.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return { transitionDuration: style.transitionDuration, transform: style.transform };
+  });
+  expect(Number.parseFloat(initialMotion.transitionDuration)).toBeGreaterThan(0.1);
+  expect(initialMotion.transform).not.toBe('none');
+
+  await page.locator('#chapter-wonder').scrollIntoViewIfNeeded();
+
+  await expect
+    .poll(() =>
+      reveal.evaluate((element) => ({
+        opacity: getComputedStyle(element).opacity,
+        isVisible: element.className.includes('isVisible'),
+      })),
+    )
+    .toMatchObject({ opacity: '1', isVisible: true });
+});
+
+test('practical route cards reveal into view instead of appearing as a static block', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const plan = atlas(page);
+  const reveal = plan.locator('[class*="reveal"]').first();
+  await expect(reveal).toBeAttached();
+  await expect
+    .poll(() =>
+      reveal.evaluate((element) => ({
+        opacity: getComputedStyle(element).opacity,
+        isVisible: element.className.includes('isVisible'),
+      })),
+    )
+    .toMatchObject({ opacity: '0', isVisible: false });
+
+  await plan.scrollIntoViewIfNeeded();
+
+  await expect
+    .poll(() =>
+      reveal.evaluate((element) => ({
+        opacity: getComputedStyle(element).opacity,
+        isVisible: element.className.includes('isVisible'),
+      })),
+    )
+    .toMatchObject({ opacity: '1', isVisible: true });
 });
 
 test('reduced motion keeps the shell and atlas immediately usable', async ({ page }) => {
@@ -169,6 +231,13 @@ test('reduced motion keeps the shell and atlas immediately usable', async ({ pag
     );
 
   expect(longRunningAnimations).toEqual([]);
+
+  const revealDelays = await page
+    .locator('[aria-labelledby="journey-atlas-heading"] [class*="reveal"]')
+    .evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).transitionDelay),
+    );
+  expect(revealDelays).toEqual(['0s', '0s', '0s']);
 });
 
 test('public landing route has no serious or critical axe violations', async ({ page }) => {

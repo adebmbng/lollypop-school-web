@@ -1,5 +1,6 @@
 .section {
   padding-block: var(--space-7);
+  background: color-mix(in srgb, var(--color-open-sky) 10%, var(--color-story-cream));
 }
 
 .intro {
@@ -16,42 +17,32 @@
   text-transform: uppercase;
 }
 
-.intro h2,
-.practicalIntro h3 {
+.intro h2 {
   margin: 0;
 }
 
 .description {
+  max-width: 34rem;
   margin: var(--space-3) 0 0;
   color: color-mix(in srgb, var(--color-ink-night) 72%, white);
-  max-width: 34rem;
 }
 
-.layout {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.chapterList,
 .practicalList {
+  display: grid;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.chapterList {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.chapterItem,
-.featuredChapter,
 .practicalItem {
   min-width: 0;
 }
 
 .card {
   display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
   gap: var(--space-4);
   min-height: 100%;
   padding: var(--space-4);
@@ -92,39 +83,6 @@
   border-color: var(--color-coral-deep);
 }
 
-.previewFrame {
-  position: relative;
-  overflow: hidden;
-  border-radius: calc(var(--radius-xl) - var(--space-2));
-  background:
-    radial-gradient(circle at 20% 20%, rgb(247 104 142 / 0.18), transparent 38%),
-    linear-gradient(180deg, rgb(255 250 241 / 0.94), rgb(243 248 255 / 0.9));
-  border: 1px solid color-mix(in srgb, var(--color-ink-night) 12%, transparent);
-}
-
-.previewMarker {
-  position: absolute;
-  inset: auto auto 1rem 1rem;
-  z-index: 1;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--color-coral-deep), var(--color-star-gold));
-  box-shadow: 0 0 0 0.35rem rgb(255 248 233 / 0.88);
-}
-
-.picture,
-.picture img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.picture img {
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
 .cardBody {
   display: grid;
   gap: var(--space-2);
@@ -132,7 +90,7 @@
 }
 
 .routeCode,
-.theme {
+.copy {
   margin: 0;
 }
 
@@ -144,19 +102,12 @@
   text-transform: uppercase;
 }
 
-.theme {
-  color: var(--color-coral-deep);
-  font-size: var(--text-sm);
-  font-weight: 700;
-}
-
 .card h3 {
   margin: 0;
   font-size: clamp(1.2rem, 0.95rem + 1.2vw, 1.8rem);
 }
 
 .copy {
-  margin: 0;
   color: color-mix(in srgb, var(--color-ink-night) 74%, white);
 }
 
@@ -174,33 +125,13 @@
   content: '→';
 }
 
-.practicalPane {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.practicalIntro {
-  padding: var(--space-4);
-  border-top: 1px solid color-mix(in srgb, var(--color-ink-night) 16%, transparent);
-}
-
-.practicalList {
-  display: grid;
-  gap: var(--space-3);
-}
-
-.practicalCard {
-  grid-template-columns: auto 1fr;
-  align-items: start;
-}
-
 .practicalMarker {
   display: grid;
   place-items: center;
   width: 3rem;
   aspect-ratio: 1;
-  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--color-ink-night) 12%, transparent);
+  border-radius: 999px;
   background: linear-gradient(135deg, rgb(247 104 142 / 0.12), rgb(100 205 177 / 0.14));
 }
 
@@ -216,26 +147,8 @@
     padding-block: var(--space-8);
   }
 
-  .layout {
-    grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.9fr);
-    align-items: start;
-  }
-
-  .chapterList {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .featuredChapter {
-    grid-column: 1 / -1;
-  }
-
-  .featuredChapter .card {
-    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 1fr);
-    align-items: center;
-  }
-
-  .featuredChapter .picture img {
-    aspect-ratio: 16 / 9;
+  .practicalList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

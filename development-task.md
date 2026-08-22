@@ -1505,18 +1505,18 @@ Validate required client variables at startup and show a clear development error
 
 Append decisions; do not rewrite history. Use date, decision, reason, owner, and consequences.
 
-| Date       | Decision                                                                                       | Reason                                                                                                                                | Consequence                                                                                                                                                                                |
-| ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                 | Requested stack and empty repository                                                                                                  | Phase 0 starts from official scaffold                                                                                                                                                      |
-| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                           | Protect minors and avoid biometric identity processing                                                                                | Selfie cannot unlock otherwise unauthorized data                                                                                                                                           |
-| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                   | RSVP and seating require authoritative persistent transactions                                                                        | Provider can change without coupling UI                                                                                                                                                    |
-| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                          | Enables another AI agent to execute without fragmented context                                                                        | Keep supporting docs short and link here                                                                                                                                                   |
-| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                     | The implementation agent should continue autonomously without losing quality or falsifying progress                                   | It stops only at verified completion or genuine documented external blockers                                                                                                               |
-| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested           | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass                 |
-| 2026-08-09 | Use the verified public Lollypop Preschool Bandung branch location and general contact channel | User requested the real Bandung location; the official branch listing and Indonesian education registry agree on Jl. Cipaganti No. 47 | Update typed fixtures, Supabase seed/migration, map links, and public recovery/contact copy; keep event date, schedule, RSVP data, and operational arrangements as fixtures until approved |
-| 2026-08-09 | Treat the school campus as the ceremony venue                                                  | User clarified that the venue is inside Lollypop Preschool Bandung                                                                    | State the school-campus venue in written directions and keep the verified Cipaganti address across all public and backend surfaces                                                         |
-| 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets  | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience           | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification                            |
-| 2026-08-22 | Use ThreeUI as an interaction reference for a browseable event shell         | The user requested a UI/UX revamp using MengTo/threeui; its compact shell, grouped navigation, and local search improve orientation without changing event data or privacy boundaries | Add a typed journey navigation model, accessible Explore dialog, indexed home atlas, and optional guest-frame metadata; do not add Three.js/WebGL or copy reference assets/code |
+| Date       | Decision                                                                                       | Reason                                                                                                                                                                                | Consequence                                                                                                                                                                                |
+| ---------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-08-09 | Use current Vite + React + TypeScript baseline                                                 | Requested stack and empty repository                                                                                                                                                  | Phase 0 starts from official scaffold                                                                                                                                                      |
+| 2026-08-09 | QR token is authorization; selfie is optional two-face presence only                           | Protect minors and avoid biometric identity processing                                                                                                                                | Selfie cannot unlock otherwise unauthorized data                                                                                                                                           |
+| 2026-08-09 | Use a provider adapter with Supabase as default backend plan                                   | RSVP and seating require authoritative persistent transactions                                                                                                                        | Provider can change without coupling UI                                                                                                                                                    |
+| 2026-08-09 | Centralize plan, prompts, acceptance, and status here                                          | Enables another AI agent to execute without fragmented context                                                                                                                        | Keep supporting docs short and link here                                                                                                                                                   |
+| 2026-08-09 | Claude uses a verify-record-repeat loop, one Section 18 checkbox at a time                     | The implementation agent should continue autonomously without losing quality or falsifying progress                                                                                   | It stops only at verified completion or genuine documented external blockers                                                                                                               |
+| 2026-08-09 | Preserve the built-in image tool's returned master dimensions and create derivatives from them | The built-in tool managed output dimensions instead of honoring every requested master size; CLI fallback was not requested                                                           | PNG masters remain lossless, while WebP/AVIF derivatives are generated from the returned dimensions; exact-size print masters may require a later approved production pass                 |
+| 2026-08-09 | Use the verified public Lollypop Preschool Bandung branch location and general contact channel | User requested the real Bandung location; the official branch listing and Indonesian education registry agree on Jl. Cipaganti No. 47                                                 | Update typed fixtures, Supabase seed/migration, map links, and public recovery/contact copy; keep event date, schedule, RSVP data, and operational arrangements as fixtures until approved |
+| 2026-08-09 | Treat the school campus as the ceremony venue                                                  | User clarified that the venue is inside Lollypop Preschool Bandung                                                                                                                    | State the school-campus venue in written directions and keep the verified Cipaganti address across all public and backend surfaces                                                         |
+| 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets  | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience                                                           | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification                            |
+| 2026-08-22 | Use ThreeUI as an interaction reference for a browseable event shell                           | The user requested a UI/UX revamp using MengTo/threeui; its compact shell, grouped navigation, and local search improve orientation without changing event data or privacy boundaries | Add a typed journey navigation model, accessible Explore dialog, indexed home atlas, and optional guest-frame metadata; do not add Three.js/WebGL or copy reference assets/code            |
 
 ---
 
@@ -3356,3 +3356,40 @@ Handoff:
 - Scope: ThreeUI-inspired browse shell, Explore command surface, home atlas, route workspace metadata/handoffs, and browser/accessibility hardening.
 - No generated imagery or new dependency was required; existing approved-safe fixture art remains in use.
 - Next task after this branch: review and push/merge through the normal repository workflow; do not treat this presentation branch as production launch approval.
+
+### 2026-08-22 — Duplicate chapter and motion correction
+
+Completed:
+
+- Removed the repeated five-card chapter presentation from `JourneyAtlas`; the home page now keeps `JourneyIndex` as the compact chapter navigator, `JourneyChapters` as the single long-form story, and `JourneyAtlas` as the practical Schedule/Venue/RSVP route surface.
+- Fixed the `Reveal` CSS Module selector by making the document-level `.js` hook global; scroll reveals now start hidden and settle into view instead of rendering statically.
+- Added the same reveal treatment to practical route cards with a restrained 100ms stagger and kept reduced-motion behavior immediate.
+- Added regression coverage for singular chapter headings, the global reveal selector, chapter scroll reveals, practical-card scroll reveals, blocked images, and updated hash navigation.
+
+Verification:
+
+- Red phase: focused unit tests failed on the old duplicate chapter cards and scoped `.js` selector; the new practical-card browser test failed because no reveal wrapper existed.
+- Green phase: focused unit suite — 3 files, 5 tests passed; journey-shell browser slice — 10 tests passed.
+- `npm test` — 57 files, 163 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with the repository's existing warning-only output.
+- `npm run build` — passed; the existing runtime font-reference warnings remain.
+- `npm run test:e2e` — 32 tests passed with one deterministic worker.
+- `npm audit --omit=dev` — 0 vulnerabilities.
+- Changed-file Prettier check and `git diff --check` — passed.
+
+Review:
+
+- The Luna-max read-only review identified two Important coverage gaps (reduced-motion delays and proving a real transition) plus one Minor no-duplicate-art assertion; all three were addressed with explicit CSS and browser/unit coverage. No post-fix reviewer approval is claimed.
+
+Decision:
+
+- The practical atlas remains a useful browse surface, but chapter copy and art belong to the animated long-form story only; this avoids repeating the same emotional content back-to-back on the landing page.
+
+Open risks:
+
+- Real-device visual review and low-power acceptance remain launch review items; enhanced motion is intentionally disabled for reduced-motion, data-saver, and low-power environments.
+
+Next task:
+
+- Commit and push this correction on `feat/threeui-inspired-journey-ui`, then hand off the branch for review.

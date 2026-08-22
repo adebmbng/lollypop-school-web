@@ -5,7 +5,7 @@
 }
 
 /* Progressive enhancement: only when JS is active do we start hidden. */
-.js .reveal:not(.isVisible) {
+:global(.js) .reveal:not(.isVisible) {
   opacity: 0;
   transform: translateY(16px);
 }
@@ -16,7 +16,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .reveal:not(.isVisible) {
+  .reveal {
+    transition-delay: 0ms !important;
+  }
+
+  :global(.js) .reveal:not(.isVisible) {
     opacity: 1;
     transform: none;
   }
