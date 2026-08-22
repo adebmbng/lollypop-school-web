@@ -25,10 +25,7 @@ export function JourneyCommandDialog({
   const listboxId = useId();
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
 
-  const visibleItems = useMemo(
-    () => filterJourneyNavigation(journeyNavigation, query),
-    [query],
-  );
+  const visibleItems = useMemo(() => filterJourneyNavigation(journeyNavigation, query), [query]);
 
   const visibleGroups = useMemo(
     () =>
@@ -42,7 +39,7 @@ export function JourneyCommandDialog({
   );
 
   const activeIndex = visibleItems.findIndex((item) => item.id === activeItemId);
-  const activeItem = activeIndex >= 0 ? visibleItems[activeIndex] : visibleItems[0] ?? null;
+  const activeItem = activeIndex >= 0 ? visibleItems[activeIndex] : (visibleItems[0] ?? null);
   const resultCountLabel =
     visibleItems.length === 1 ? '1 destination ready' : `${visibleItems.length} destinations ready`;
 
@@ -139,7 +136,12 @@ export function JourneyCommandDialog({
         </p>
 
         {visibleGroups.length > 0 ? (
-          <div id={listboxId} className={styles.results} role="listbox" aria-label="Journey destinations">
+          <div
+            id={listboxId}
+            className={styles.results}
+            role="listbox"
+            aria-label="Journey destinations"
+          >
             {visibleGroups.map((group) => (
               <div
                 key={group.id}
@@ -167,14 +169,18 @@ export function JourneyCommandDialog({
                         role="option"
                         aria-selected={isActive}
                         tabIndex={-1}
-                        className={isActive ? `${styles.option} ${styles.optionActive}` : styles.option}
+                        className={
+                          isActive ? `${styles.option} ${styles.optionActive}` : styles.option
+                        }
                         onMouseDown={(event) => event.preventDefault()}
                         onClick={() => onNavigate(item)}
                         onMouseEnter={() => setActiveItemId(item.id)}
                       >
                         <div className={styles.optionContent}>
                           <span className={styles.optionMeta}>
-                            <span className={styles.optionIndex}>{String(index).padStart(2, '0')}</span>
+                            <span className={styles.optionIndex}>
+                              {String(index).padStart(2, '0')}
+                            </span>
                             <span className={styles.optionKind}>
                               {item.kind === 'anchor' ? 'Chapter stop' : 'Guest route'}
                             </span>
@@ -194,12 +200,10 @@ export function JourneyCommandDialog({
         ) : (
           <div className={styles.empty} role="status">
             <p className={styles.emptyTitle}>No journey stops match “{query.trim()}”.</p>
-            <p className={styles.emptyCopy}>Try a chapter title, route name, or a practical keyword like map or RSVP.</p>
-            <button
-              type="button"
-              className={styles.emptyAction}
-              onClick={() => onQueryChange('')}
-            >
+            <p className={styles.emptyCopy}>
+              Try a chapter title, route name, or a practical keyword like map or RSVP.
+            </p>
+            <button type="button" className={styles.emptyAction} onClick={() => onQueryChange('')}>
               Clear search
             </button>
           </div>

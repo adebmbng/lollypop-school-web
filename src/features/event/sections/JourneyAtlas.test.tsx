@@ -60,7 +60,9 @@ describe('JourneyAtlas', () => {
       screen.getByText('See the full event rundown, key times, and what to expect next.'),
     ).toBeInTheDocument();
     expect(
-      screen.getByText('Find where to go, arrival guidance, and practical directions for families.'),
+      screen.getByText(
+        'Find where to go, arrival guidance, and practical directions for families.',
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByText('Reply, review guest details, and keep your place on the journey.'),

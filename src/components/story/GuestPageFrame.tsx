@@ -41,7 +41,9 @@ export function GuestPageFrame({
         {routeCode || routeLabel ? (
           <div className={styles.routeMeta}>
             {routeCode ? <span className={styles.routeCode}>{routeCode}</span> : null}
-            {routeCode && routeLabel ? <span className={styles.routeRule} aria-hidden="true" /> : null}
+            {routeCode && routeLabel ? (
+              <span className={styles.routeRule} aria-hidden="true" />
+            ) : null}
             {routeLabel ? <span className={styles.routeLabel}>{routeLabel}</span> : null}
           </div>
         ) : null}

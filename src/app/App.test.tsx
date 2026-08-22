@@ -47,7 +47,9 @@ describe('App shell', () => {
     renderWithProviders(<App />);
 
     await user.keyboard('{Control>}k{/Control}');
-    expect(await screen.findByRole('dialog', { name: /explore the journey/i }, WAIT)).toBeInTheDocument();
+    expect(
+      await screen.findByRole('dialog', { name: /explore the journey/i }, WAIT),
+    ).toBeInTheDocument();
 
     await user.keyboard('{Escape}');
 

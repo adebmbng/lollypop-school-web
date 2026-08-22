@@ -125,7 +125,8 @@ const practicalItems: readonly JourneyNavItem[] = [
     id: 'accessibility',
     group: 'plan',
     label: 'Accessibility',
-    description: 'Check support details for step-free access, readable guidance, and help on arrival.',
+    description:
+      'Check support details for step-free access, readable guidance, and help on arrival.',
     to: '/accessibility',
     keywords: ['access', 'support', 'wheelchair', 'assistance'],
     kind: 'route',
@@ -141,7 +142,11 @@ const practicalItems: readonly JourneyNavItem[] = [
   },
 ];
 
-export const journeyNavigation: readonly JourneyNavItem[] = [eventItem, ...chapterItems, ...practicalItems];
+export const journeyNavigation: readonly JourneyNavItem[] = [
+  eventItem,
+  ...chapterItems,
+  ...practicalItems,
+];
 
 const JOURNEY_HEADER_IDS = ['event', 'schedule', 'venue'] as const;
 

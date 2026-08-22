@@ -21,7 +21,9 @@ describe('HomePage', () => {
     const atlasHeading = screen.getByRole('heading', { name: 'Browse the journey atlas' });
     const longformHeading = screen.getByRole('heading', { name: 'Five chapters, one path' });
 
-    expect(heroHeading.compareDocumentPosition(atlasHeading)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(heroHeading.compareDocumentPosition(atlasHeading)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
     expect(atlasHeading.compareDocumentPosition(longformHeading)).toBe(
       Node.DOCUMENT_POSITION_FOLLOWING,
     );

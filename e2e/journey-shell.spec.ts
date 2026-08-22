@@ -20,7 +20,9 @@ test('desktop shell and atlas expose public destinations with an active route li
   await expect(header.getByRole('button', { name: 'Explore' })).toBeVisible();
   await expect(header.getByRole('link', { name: 'RSVP' })).toHaveAttribute('href', '/rsvp');
   await expect(header.getByRole('link', { name: 'Event' })).toHaveAttribute('aria-current', 'page');
-  await expect(journeyAtlas.getByRole('heading', { name: 'Browse the journey atlas' })).toBeVisible();
+  await expect(
+    journeyAtlas.getByRole('heading', { name: 'Browse the journey atlas' }),
+  ).toBeVisible();
   await expect(journeyAtlas.getByRole('link', { name: /A tiny beginning/i })).toHaveAttribute(
     'href',
     '/#chapter-wonder',
@@ -48,7 +50,9 @@ test('desktop shell and atlas expose public destinations with an active route li
 test('atlas hash links move the requested chapter below the sticky shell', async ({ page }) => {
   await page.goto('/');
 
-  await atlas(page).getByRole('link', { name: /A tiny beginning/i }).click();
+  await atlas(page)
+    .getByRole('link', { name: /A tiny beginning/i })
+    .click();
 
   await expect(page).toHaveURL(/\/#chapter-wonder$/);
   await expect(page.locator('#chapter-wonder')).toBeInViewport();
@@ -111,7 +115,9 @@ test.describe('390px mobile shell', () => {
     await menu.click();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(page.getByRole('navigation', { name: 'Primary' })).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Event' })).toBeFocused();
+    await expect(
+      page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Event' }),
+    ).toBeFocused();
 
     await page.keyboard.press('Escape');
     await expect(primaryNav).toBeHidden();
@@ -133,7 +139,9 @@ test('atlas remains text-first when all image requests are blocked', async ({ co
 
   const journeyAtlas = atlas(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/The Journey to Tomorrow/);
-  await expect(journeyAtlas.getByRole('heading', { name: 'Browse the journey atlas' })).toBeVisible();
+  await expect(
+    journeyAtlas.getByRole('heading', { name: 'Browse the journey atlas' }),
+  ).toBeVisible();
   await expect(journeyAtlas.getByRole('link', { name: /A tiny beginning/i })).toBeVisible();
   await expect(journeyAtlas.getByText('Plan the day without hunting')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Five chapters, one path' })).toBeVisible();
@@ -150,12 +158,14 @@ test('reduced motion keeps the shell and atlas immediately usable', async ({ pag
   const longRunningAnimations = await page
     .locator('header, [aria-labelledby="journey-atlas-heading"]')
     .evaluateAll((elements) =>
-      elements.flatMap((element) => {
-        const computed = getComputedStyle(element);
-        return [computed.animationDuration, computed.transitionDuration]
-          .flatMap((duration) => duration.split(','))
-          .map((duration) => Number.parseFloat(duration));
-      }).filter((duration) => duration > 0.1),
+      elements
+        .flatMap((element) => {
+          const computed = getComputedStyle(element);
+          return [computed.animationDuration, computed.transitionDuration]
+            .flatMap((duration) => duration.split(','))
+            .map((duration) => Number.parseFloat(duration));
+        })
+        .filter((duration) => duration > 0.1),
     );
 
   expect(longRunningAnimations).toEqual([]);

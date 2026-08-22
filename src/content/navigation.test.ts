@@ -23,7 +23,15 @@ describe('journey navigation content', () => {
 
   it('includes the practical journey destinations', () => {
     expect(journeyNavigation.map((item) => item.to)).toEqual(
-      expect.arrayContaining(['/schedule', '/venue', '/rsvp', '/scan', '/privacy', '/accessibility', '/offline']),
+      expect.arrayContaining([
+        '/schedule',
+        '/venue',
+        '/rsvp',
+        '/scan',
+        '/privacy',
+        '/accessibility',
+        '/offline',
+      ]),
     );
   });
 });

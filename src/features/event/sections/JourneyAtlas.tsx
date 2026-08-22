@@ -53,13 +53,7 @@ function ChapterImage({ chapter }: { chapter: JourneyChapter }) {
   );
 }
 
-function ChapterCard({
-  chapter,
-  item,
-}: {
-  chapter: JourneyChapter;
-  item: JourneyNavItem;
-}) {
+function ChapterCard({ chapter, item }: { chapter: JourneyChapter; item: JourneyNavItem }) {
   return (
     <a className={styles.card} href={item.to}>
       <div className={styles.previewFrame}>
