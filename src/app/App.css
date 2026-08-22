@@ -1,8 +1,14 @@
 /* Application shell — main and footer. The header lives in JourneyHeader. */
 
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .app-main {
   flex: 1;
-  padding-block: var(--space-7);
+  padding-block: var(--space-6) var(--space-7);
 }
 
 .site-footer {

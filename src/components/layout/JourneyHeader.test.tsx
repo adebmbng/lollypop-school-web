@@ -36,13 +36,33 @@ describe('JourneyHeader (desktop)', () => {
   it('renders the brand and primary navigation', () => {
     renderHeader();
     expect(screen.getByRole('link', { name: /the journey to tomorrow/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /explore/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'RSVP' })).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Schedule' })).toBeInTheDocument();
+  });
+
+  it('opens Explore and returns focus to the trigger on Escape', async () => {
+    const user = userEvent.setup();
+    renderHeader();
+
+    const trigger = screen.getByRole('button', { name: /explore/i });
+    expect(screen.queryByRole('dialog', { name: /explore the journey/i })).not.toBeInTheDocument();
+
+    await user.click(trigger);
+
+    expect(screen.getByRole('dialog', { name: /explore the journey/i })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: /search the journey/i })).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+
+    expect(screen.queryByRole('dialog', { name: /explore the journey/i })).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 });
 
 describe('JourneyHeader (mobile)', () => {
-  it('collapses the nav and exposes an accessible toggle', async () => {
+  it('collapses the nav, moves focus into the menu, and restores focus on Escape', async () => {
     stubMobileViewport();
     const user = userEvent.setup();
     renderHeader();
@@ -56,9 +76,11 @@ describe('JourneyHeader (mobile)', () => {
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Event' })).toHaveFocus();
 
     await user.keyboard('{Escape}');
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByRole('navigation', { name: 'Primary' })).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
   });
 });

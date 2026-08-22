@@ -13,25 +13,27 @@ function App() {
     <Providers>
       <BrowserRouter>
         <RouteFocusManager />
-        <a className="skip-link" href="#main">
-          Skip to main content
-        </a>
-        <JourneyHeader />
-        <main id="main" className="app-main">
-          <div className="container">
-            <RouteTransition>
-              <AppRoutes />
-            </RouteTransition>
-          </div>
-        </main>
-        <footer className="site-footer">
-          <div className="container">
-            <p>
-              © {CURRENT_YEAR} Lollypop Preschool Bandung · Development fixture ·{' '}
-              <Link to="/admin">Organizer access</Link>
-            </p>
-          </div>
-        </footer>
+        <div className="app-shell">
+          <a className="skip-link" href="#main">
+            Skip to main content
+          </a>
+          <JourneyHeader />
+          <main id="main" className="app-main">
+            <div className="container">
+              <RouteTransition>
+                <AppRoutes />
+              </RouteTransition>
+            </div>
+          </main>
+          <footer className="site-footer">
+            <div className="container">
+              <p>
+                © {CURRENT_YEAR} Lollypop Preschool Bandung · Development fixture ·{' '}
+                <Link to="/admin">Organizer access</Link>
+              </p>
+            </div>
+          </footer>
+        </div>
       </BrowserRouter>
     </Providers>
   );

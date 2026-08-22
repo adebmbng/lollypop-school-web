@@ -1396,8 +1396,8 @@ Exit criteria: art is cohesive, every motion moment has an accessible static fal
 
 ### Phase 7B — ThreeUI-inspired browse shell and UX revamp (user-authorized)
 
-- [ ] Add the typed grouped navigation model and compact journey top bar.
-- [ ] Add the accessible local Explore command surface with keyboard shortcuts and empty states.
+- [x] Add the typed grouped navigation model and compact journey top bar.
+- [x] Add the accessible local Explore command surface with keyboard shortcuts and empty states.
 - [ ] Add the home journey atlas with indexed chapter and practical route cards.
 - [ ] Refine the shared guest page frame with optional route metadata and next-step handoffs.
 - [ ] Verify responsive, keyboard, reduced-motion, image-blocked, and axe behavior for the new shell and browse surfaces.
@@ -3196,3 +3196,29 @@ Open risks:
 Next task:
 
 - Add the accessible local Explore command surface with keyboard shortcuts and empty states.
+
+### 2026-08-22 — Journey header and Explore command surface
+
+Completed:
+
+- Rebuilt `JourneyHeader` as the compact browse shell top bar with a sticky brand, compact public-route nav, Explore trigger, RSVP action, and the existing mobile disclosure behavior preserved behind `hidden`.
+- Added `JourneyCommandDialog` as a local-only Explore surface driven entirely by the typed `journeyNavigation` model and `filterJourneyNavigation`, with grouped results, arrow-key active-state movement, Enter activation, aria-live result counts, and a no-results recovery action.
+- Added document-level `Ctrl+K`, `Meta+K`, and `/` shortcuts while explicitly ignoring `/` inside input, textarea, select, and contenteditable targets.
+- Kept the slice presentation-only: no token resolution, no private-data reads, no route-path changes, and no new dependencies.
+
+Verification:
+
+- Red phase: `npm test -- src/components/layout/JourneyCommandDialog.test.tsx src/app/App.test.tsx` failed with the missing dialog import plus missing Explore trigger/dialog behavior; `npm test -- src/components/layout/JourneyHeader.test.tsx` failed because the header still lacked the Explore control.
+- Green phase: `npm test -- src/components/layout/JourneyCommandDialog.test.tsx src/app/App.test.tsx` — 2 files, 8 tests passed.
+- Regression check: `npm test -- src/components/feedback/Dialog.test.tsx src/components/layout/JourneyHeader.test.tsx` — 2 files, 6 tests passed.
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with the repository's existing warnings only (no new warnings from this slice).
+
+Open risks:
+
+- Phase 7B still needs the home journey atlas, shared guest-frame metadata/next-step handoffs, and the broader responsive/image-blocked/axe verification pass before the browse-shell revamp is complete.
+- The Explore shortcut hint currently renders as a static `⌘K` label; if a Windows/Linux-specific hint becomes a product requirement, that should be handled as a later copy refinement rather than inferred here.
+
+Next task:
+
+- Build the home journey atlas with indexed chapter and practical route cards.
