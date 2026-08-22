@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { StructuredEvent } from '../components/StructuredEvent';
 import { EventEssentials } from '../sections/EventEssentials';
 import { Hero } from '../sections/Hero';
+import { JourneyAtlas } from '../sections/JourneyAtlas';
 import { JourneyChapters } from '../sections/JourneyChapters';
 import { JourneyIndex } from '../sections/JourneyIndex';
 import { SchedulePreview } from '../sections/SchedulePreview';
@@ -44,6 +45,7 @@ export default function HomePage() {
       ) : null}
       <Hero event={event} />
       <JourneyIndex />
+      <JourneyAtlas />
       <JourneyChapters />
       <EventEssentials event={event} />
       <SchedulePreview event={event} />

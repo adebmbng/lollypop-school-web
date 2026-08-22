@@ -1,0 +1,240 @@
+.section {
+  padding-block: var(--space-7);
+}
+
+.intro {
+  max-width: 38rem;
+  margin-block-end: var(--space-5);
+}
+
+.kicker {
+  margin: 0 0 var(--space-2);
+  color: var(--color-coral-deep);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.intro h2,
+.practicalIntro h3 {
+  margin: 0;
+}
+
+.description {
+  margin: var(--space-3) 0 0;
+  color: color-mix(in srgb, var(--color-ink-night) 72%, white);
+  max-width: 34rem;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.chapterList,
+.practicalList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapterList {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.chapterItem,
+.featuredChapter,
+.practicalItem {
+  min-width: 0;
+}
+
+.card {
+  display: grid;
+  gap: var(--space-4);
+  min-height: 100%;
+  padding: var(--space-4);
+  border: 1px solid color-mix(in srgb, var(--color-ink-night) 12%, transparent);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.98)),
+    linear-gradient(135deg, rgb(247 104 142 / 0.08), rgb(100 205 177 / 0.08));
+  box-shadow: 0 1.25rem 2.5rem rgb(18 22 43 / 0.08);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-0.2rem);
+  border-color: color-mix(in srgb, var(--color-coral-deep) 28%, transparent);
+  box-shadow: 0 1.5rem 3rem rgb(18 22 43 / 0.12);
+}
+
+.card:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-coral-deep) 62%, white);
+  outline-offset: 3px;
+  border-color: var(--color-coral-deep);
+}
+
+.previewFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(var(--radius-xl) - var(--space-2));
+  background:
+    radial-gradient(circle at 20% 20%, rgb(247 104 142 / 0.18), transparent 38%),
+    linear-gradient(180deg, rgb(255 250 241 / 0.94), rgb(243 248 255 / 0.9));
+  border: 1px solid color-mix(in srgb, var(--color-ink-night) 12%, transparent);
+}
+
+.previewMarker {
+  position: absolute;
+  inset: auto auto 1rem 1rem;
+  z-index: 1;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-coral-deep), var(--color-star-gold));
+  box-shadow: 0 0 0 0.35rem rgb(255 248 233 / 0.88);
+}
+
+.picture,
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.picture img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.cardBody {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.routeCode,
+.theme {
+  margin: 0;
+}
+
+.routeCode {
+  color: color-mix(in srgb, var(--color-ink-night) 68%, white);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.theme {
+  color: var(--color-coral-deep);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 0.95rem + 1.2vw, 1.8rem);
+}
+
+.copy {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-ink-night) 74%, white);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-start: var(--space-2);
+  color: var(--color-ink-night);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.action::after {
+  content: '→';
+}
+
+.practicalPane {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.practicalIntro {
+  padding: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, var(--color-ink-night) 16%, transparent);
+}
+
+.practicalList {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.practicalCard {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+}
+
+.practicalMarker {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--color-ink-night) 12%, transparent);
+  background: linear-gradient(135deg, rgb(247 104 142 / 0.12), rgb(100 205 177 / 0.14));
+}
+
+.practicalMarker span {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-coral-deep), var(--color-star-gold));
+}
+
+@media (min-width: 720px) {
+  .section {
+    padding-block: var(--space-8);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.9fr);
+    align-items: start;
+  }
+
+  .chapterList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featuredChapter {
+    grid-column: 1 / -1;
+  }
+
+  .featuredChapter .card {
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 1fr);
+    align-items: center;
+  }
+
+  .featuredChapter .picture img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
