@@ -189,7 +189,7 @@ export function createJourneySceneRenderer(
       if (disposed) return;
       const options = normalizeJourneySceneOptions(getOptions());
       const palette = getJourneyScenePalette(options.variant);
-      const delta = elapsed === 0 ? 0 : Math.min(0.1, Math.max(0, now - elapsed));
+      const delta = elapsed === 0 ? 0 : Math.min(0.1, Math.max(0, (now - elapsed) * 0.001));
       elapsed = now;
       const seconds = now * 0.001;
 
@@ -202,6 +202,7 @@ export function createJourneySceneRenderer(
         material.color.set(index === nodes.length - 1 ? palette.node : palette.ribbon);
       });
 
+      root.scale.setScalar(responsiveScale * options.orbitScale);
       const motion = options.speed * Math.max(delta, 0.001);
       root.rotation.y += motion * 0.00065;
       particles.rotation.y += motion * 0.0011;

@@ -1,5 +1,50 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+const { fakeRenderer, fakeRendererConstructor, FakeWebGLRenderer } = vi.hoisted(() => {
+  const fakeRenderer = {
+    setPixelRatio: vi.fn(),
+    setClearColor: vi.fn(),
+    setSize: vi.fn(),
+    render: vi.fn(),
+    dispose: vi.fn(),
+  };
+  const fakeRendererConstructor = vi.fn();
+  class FakeWebGLRenderer {
+    constructor(...args: unknown[]) {
+      fakeRendererConstructor(...args);
+    }
+
+    setPixelRatio(value: number) {
+      fakeRenderer.setPixelRatio(value);
+    }
+
+    setClearColor(...args: unknown[]) {
+      fakeRenderer.setClearColor(...args);
+    }
+
+    setSize(...args: unknown[]) {
+      fakeRenderer.setSize(...args);
+    }
+
+    render(...args: unknown[]) {
+      fakeRenderer.render(...args);
+    }
+
+    dispose() {
+      fakeRenderer.dispose();
+    }
+  }
+
+  return { fakeRenderer, fakeRendererConstructor, FakeWebGLRenderer };
+});
+
+vi.mock('three', async () => {
+  const actual = await vi.importActual<typeof import('three')>('three');
+  return { ...actual, WebGLRenderer: FakeWebGLRenderer };
+});
+
 import {
+  createJourneySceneRenderer,
   createJourneyParticlePositions,
   getJourneyScenePalette,
   normalizeJourneySceneOptions,
@@ -42,7 +87,43 @@ describe('journey scene renderer contract', () => {
     const second = createJourneyParticlePositions(4, 7);
 
     expect(first).toEqual(second);
+    expect(createJourneyParticlePositions(4, 8)).not.toEqual(first);
     expect(first).toHaveLength(12);
     expect(first.every((value) => Number.isFinite(value))).toBe(true);
+  });
+
+  it('owns the WebGL lifecycle behind a GPU-free renderer contract', () => {
+    fakeRendererConstructor.mockClear();
+    fakeRenderer.setPixelRatio.mockClear();
+    fakeRenderer.setClearColor.mockClear();
+    fakeRenderer.setSize.mockClear();
+    fakeRenderer.render.mockClear();
+    fakeRenderer.dispose.mockClear();
+
+    const scene = createJourneySceneRenderer({} as HTMLCanvasElement, () => ({
+      variant: 'wonder',
+      speed: 0.8,
+      density: 1,
+      orbitScale: 1.2,
+      interactive: true,
+    }));
+
+    expect(fakeRendererConstructor).toHaveBeenCalledWith(
+      expect.objectContaining({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power',
+      }),
+    );
+    scene.resize(640, 360);
+    scene.setPointer(0.4, -0.2);
+    scene.render(1000);
+    scene.dispose();
+    scene.dispose();
+
+    expect(fakeRenderer.setPixelRatio).toHaveBeenCalledWith(1);
+    expect(fakeRenderer.setSize).toHaveBeenCalledWith(640, 360, false);
+    expect(fakeRenderer.render).toHaveBeenCalledTimes(1);
+    expect(fakeRenderer.dispose).toHaveBeenCalledTimes(1);
   });
 });
