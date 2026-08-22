@@ -20,7 +20,9 @@ test('home hero keeps the optional Three.js layer full bleed', async ({ page }) 
   expect(geometry.heightRatio).toBeGreaterThan(0.98);
 });
 
-test('Studio exposes the public scene catalog, live preview, and command search', async ({ page }) => {
+test('Studio exposes the public scene catalog, live preview, and command search', async ({
+  page,
+}) => {
   await page.goto('/studio');
 
   await expect(page.getByRole('heading', { name: 'Browse the journey in motion' })).toBeVisible();

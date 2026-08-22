@@ -1407,12 +1407,12 @@ Exit criteria: the event is faster to browse and act on from desktop and mobile,
 
 ### Phase 7C — ThreeUI runtime experience (user-authorized)
 
-- [ ] Record and implement the user-authorized exception to the earlier no-WebGL decision in `docs/superpowers/specs/2026-08-22-threeui-runtime-journey-design.md`.
-- [ ] Add a lazy, capability-gated Three.js renderer with deterministic journey scenes, static art fallback, reduced-motion behavior, low-power/data-saver gating, hidden-tab pause, resize handling, and disposal.
-- [ ] Integrate the live Three.js scene into the home hero without moving event facts or private data into the canvas.
-- [ ] Build the responsive `/studio` catalog shell with rail navigation, browse grid, search, category filters, theme palettes, live detail previews, variants, controls, and source-style tabs.
-- [ ] Add unit/component/E2E coverage for renderer fallback and lifecycle, Studio interaction, keyboard/mobile behavior, blocked images, reduced motion, and axe checks.
-- [ ] Run the full quality gate, dependency audit, review, and branch handoff.
+- [x] Record and implement the user-authorized exception to the earlier no-WebGL decision in `docs/superpowers/specs/2026-08-22-threeui-runtime-journey-design.md`.
+- [x] Add a lazy, capability-gated Three.js renderer with deterministic journey scenes, static art fallback, reduced-motion behavior, low-power/data-saver gating, hidden-tab pause, resize handling, and disposal.
+- [x] Integrate the live Three.js scene into the home hero without moving event facts or private data into the canvas.
+- [x] Build the responsive `/studio` catalog shell with rail navigation, browse grid, search, category filters, theme palettes, live detail previews, variants, controls, and source-style tabs.
+- [x] Add unit/component/E2E coverage for renderer fallback and lifecycle, Studio interaction, keyboard/mobile behavior, blocked images, reduced motion, and axe checks.
+- [x] Run the full quality gate, dependency audit, review, and branch handoff.
 
 Exit criteria: the home route visibly uses a real Three.js scene when the browser is capable and enhanced motion is allowed; `/studio` exposes the complete reference interaction model; all fallbacks and existing privacy/data contracts remain intact; and the full quality gate passes.
 
@@ -3388,7 +3388,7 @@ Verification:
 - `npm run build` — passed; the existing runtime font-reference warnings remain.
 - `npm run test:e2e` — 32 tests passed with one deterministic worker.
 - `npm audit --omit=dev` — 0 vulnerabilities.
-- Changed-file Prettier check and `git diff --check` — passed.
+- Changed implementation/e2e-file Prettier check and `git diff --check` — passed. The long-form `development-task.md` retains historical formatting outside the implementation formatting gate.
 
 Review:
 
@@ -3430,3 +3430,34 @@ Open risks:
 Next task:
 
 - Complete the typed Studio catalog and renderer factory, then integrate the lifecycle-safe host into the home hero.
+
+### 2026-08-22 — ThreeUI runtime experience complete
+
+Completed:
+
+- Shipped the bounded Three.js runtime exception authorized for this request: a deterministic scene factory, typed controls, explicit capability gate, lazy host, full-bleed Hero layer, static fallback, and lifecycle-safe disposal.
+- Shipped `/studio` as the complete ThreeUI-style reference surface: grouped rail, browse grid, search command palette, category filters, Night/Paper/Moss themes, live detail preview, five variants, motion/density/orbit controls, reset action, public route handoffs, and Experience/Renderer notes/Accessibility tabs.
+- Added browser geometry coverage proving the code-split host remains full bleed in the home Hero, plus Studio desktop/mobile/reduced-motion flows.
+- Kept canvas content decorative and public-only; event facts, invitation tokens, graduate data, camera frames, and private access state remain outside the renderer.
+
+Verification:
+
+- `npm test -- --run` — 65 files, 205 tests passed.
+- `npm run lint` — passed with existing warning-only output.
+- `npm run typecheck` — passed.
+- `npm run build` — passed; Three.js remains isolated in the lazy `JourneyThreeScene` chunk. Existing runtime font-reference and large-chunk warnings remain.
+- `npm run test:e2e` — 35/35 passed with the configured one-worker fixture setting.
+- `npm audit --omit=dev` — 0 vulnerabilities.
+- Changed-file Prettier check and `git diff --check` — passed.
+
+Review:
+
+- Luna-max scoped reviews approved the renderer factory and final host/Hero layout after fixes for reduced-motion reactivation, runtime error disposal, hidden-tab idle cancellation, and code-split CSS full-bleed behavior.
+
+Open risks:
+
+- Real-device visual and low-power acceptance remain launch review items. Production still requires organizer-approved event content, consented graduate content, privacy/legal approval, and final generated-art/photography rights.
+
+Next task:
+
+- Push `feat/threeui-runtime-journey` and hand off for review; no remaining executable work is open in Phase 7C.

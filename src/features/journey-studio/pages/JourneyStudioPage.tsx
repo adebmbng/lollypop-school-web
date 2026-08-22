@@ -1,4 +1,13 @@
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type RefObject } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type RefObject,
+} from 'react';
 import { Link } from 'react-router-dom';
 import type { JourneySceneVariant, JourneyStudioItem } from '../catalog';
 import { journeyStudioItems } from '../catalog';
@@ -62,7 +71,12 @@ function StudioSearchDialog({
             <p className={styles.dialogEyebrow}>Command palette / public scenes</p>
             <h2 id={`${dialogId}-heading`}>Find a moment in the journey</h2>
           </div>
-          <button type="button" className={styles.dialogClose} onClick={onClose} aria-label="Close search">
+          <button
+            type="button"
+            className={styles.dialogClose}
+            onClick={onClose}
+            aria-label="Close search"
+          >
             Esc
           </button>
         </header>
@@ -82,24 +96,39 @@ function StudioSearchDialog({
           />
           <kbd>⌘ K</kbd>
         </label>
-        <div id={`${dialogId}-results`} className={styles.dialogResults} role="listbox" aria-label="Search results">
+        <div
+          id={`${dialogId}-results`}
+          className={styles.dialogResults}
+          role="listbox"
+          aria-label="Search results"
+        >
           {results.length > 0 ? (
             results.map((item, index) => (
               <button
                 type="button"
                 role="option"
                 aria-selected={index === activeIndex}
-                className={index === activeIndex ? `${styles.searchResult} ${styles.searchResultActive}` : styles.searchResult}
+                className={
+                  index === activeIndex
+                    ? `${styles.searchResult} ${styles.searchResultActive}`
+                    : styles.searchResult
+                }
                 key={item.id}
                 onMouseEnter={() => onActiveChange(index)}
                 onClick={() => onSelect(item)}
               >
-                <span className={styles.searchResultIndex}>{String(index + 1).padStart(2, '0')}</span>
+                <span className={styles.searchResultIndex}>
+                  {String(index + 1).padStart(2, '0')}
+                </span>
                 <span className={styles.searchResultCopy}>
                   <strong>{item.label}</strong>
-                  <small>{item.category} · {item.description}</small>
+                  <small>
+                    {item.category} · {item.description}
+                  </small>
                 </span>
-                <span className={styles.searchResultArrow} aria-hidden="true">↗</span>
+                <span className={styles.searchResultArrow} aria-hidden="true">
+                  ↗
+                </span>
               </button>
             ))
           ) : (
@@ -107,9 +136,16 @@ function StudioSearchDialog({
           )}
         </div>
         <footer className={styles.dialogFooter}>
-          <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
-          <span><kbd>Enter</kbd> open</span>
-          <span><kbd>Esc</kbd> close</span>
+          <span>
+            <kbd>↑</kbd>
+            <kbd>↓</kbd> move
+          </span>
+          <span>
+            <kbd>Enter</kbd> open
+          </span>
+          <span>
+            <kbd>Esc</kbd> close
+          </span>
         </footer>
       </section>
     </div>
@@ -305,7 +341,10 @@ export default function JourneyStudioPage() {
           </button>
           <Link to="/" className={styles.studioBrand}>
             <span className={styles.brandOrb} aria-hidden="true" />
-            <span><strong>Journey Studio</strong><small>Public scene system / 01</small></span>
+            <span>
+              <strong>Journey Studio</strong>
+              <small>Public scene system / 01</small>
+            </span>
           </Link>
           <div className={styles.topbarActions}>
             <button
@@ -325,7 +364,9 @@ export default function JourneyStudioPage() {
               <span className={styles.paletteMini} data-palette={palette} aria-hidden="true" />
               <span>{paletteDefinition.label}</span>
             </button>
-            <Link className={styles.topbarCta} to="/rsvp">Open RSVP <span aria-hidden="true">↗</span></Link>
+            <Link className={styles.topbarCta} to="/rsvp">
+              Open RSVP <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </header>
@@ -343,14 +384,21 @@ export default function JourneyStudioPage() {
           onClose={() => setRailOpen(false)}
         />
         {railOpen ? (
-          <button type="button" className={styles.railScrim} aria-label="Dismiss Studio menu" onClick={() => setRailOpen(false)} />
+          <button
+            type="button"
+            className={styles.railScrim}
+            aria-label="Dismiss Studio menu"
+            onClick={() => setRailOpen(false)}
+          />
         ) : null}
         <section className={styles.mainPane} aria-label="Journey Studio workspace">
           <div className={styles.breadcrumbs}>
             <Link to="/">Event</Link>
             <span aria-hidden="true">/</span>
             <span>Studio</span>
-            <span className={styles.breadcrumbMeta}>{journeyStudioItems.length} public scenes · {paletteDefinition.description}</span>
+            <span className={styles.breadcrumbMeta}>
+              {journeyStudioItems.length} public scenes · {paletteDefinition.description}
+            </span>
           </div>
           <div className={styles.contentGrid}>
             <StudioBrowse

@@ -72,7 +72,9 @@ export function StudioDetail({
       <div className={styles.previewHeader}>
         <div>
           <p className={styles.eyebrow}>Live component / {item.category}</p>
-          <p className={styles.previewCode}>{item.id.toUpperCase()} / {variant.toUpperCase()}</p>
+          <p className={styles.previewCode}>
+            {item.id.toUpperCase()} / {variant.toUpperCase()}
+          </p>
         </div>
         <span className={styles.liveBadge}>
           <span aria-hidden="true" /> Live preview
@@ -80,7 +82,13 @@ export function StudioDetail({
       </div>
 
       <div className={styles.preview} data-active-variant={variant}>
-        <img className={styles.previewImage} src={item.thumbnail} alt="" loading="lazy" decoding="async" />
+        <img
+          className={styles.previewImage}
+          src={item.thumbnail}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
         <div className={styles.previewWash} aria-hidden="true" />
         <JourneyThreeScene
           className={styles.previewScene}
@@ -117,7 +125,9 @@ export function StudioDetail({
             <button
               type="button"
               key={candidate}
-              className={candidate === variant ? `${styles.variant} ${styles.variantActive}` : styles.variant}
+              className={
+                candidate === variant ? `${styles.variant} ${styles.variantActive}` : styles.variant
+              }
               aria-pressed={candidate === variant}
               aria-label={`${variantLabel(candidate)} (${candidate})`}
               onClick={() => onVariantChange(candidate)}
@@ -131,7 +141,10 @@ export function StudioDetail({
 
       <StudioControls values={options} onChange={onControlChange} onReset={onResetControls} />
 
-      <section className={styles.documentation} aria-labelledby={`${tabListId}-documentation-heading`}>
+      <section
+        className={styles.documentation}
+        aria-labelledby={`${tabListId}-documentation-heading`}
+      >
         <div className={styles.sectionHeading}>
           <p className={styles.eyebrow}>Component notes</p>
           <h3 id={`${tabListId}-documentation-heading`}>Read the contract</h3>

@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { JourneySceneOptions, JourneySceneVariant } from '../catalog';
 import { shouldUseJourneyScene } from '@/lib/three/capabilities';
-import {
-  createJourneySceneRenderer,
-  type JourneySceneRenderer,
-} from './journeySceneRenderer';
+import { createJourneySceneRenderer, type JourneySceneRenderer } from './journeySceneRenderer';
 import styles from './JourneyThreeScene.module.css';
 
 export interface JourneyThreeSceneProps {
@@ -61,7 +58,8 @@ export function JourneyThreeScene({
   const frameRef = useRef<number | null>(null);
   const [state, setState] = useState<JourneySceneState>('pending');
   const classNames = className ? `${styles.scene} ${className}` : styles.scene;
-  const layoutStyle = layout === 'fill' ? { position: 'absolute' as const, inset: 0, minHeight: 0 } : undefined;
+  const layoutStyle =
+    layout === 'fill' ? { position: 'absolute' as const, inset: 0, minHeight: 0 } : undefined;
 
   optionsRef.current = sceneOptionsFromProps(props);
 
@@ -199,8 +197,7 @@ export function JourneyThreeScene({
             else stopFrame();
           })
         : null;
-    const resizeObserver =
-      typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
+    const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
 
     const handleVisibility = () => {
       pageVisible = !document.hidden;
