@@ -49,6 +49,16 @@ const eventItem: JourneyNavItem = {
   kind: 'route',
 };
 
+const studioItem: JourneyNavItem = {
+  id: 'studio',
+  group: 'experience',
+  label: 'Studio',
+  description: 'Browse the live ThreeUI-inspired journey scenes and their public controls.',
+  to: '/studio',
+  keywords: ['three', 'threejs', 'webgl', 'scene', 'components', 'live'],
+  kind: 'route',
+};
+
 const chapterAtlasCodes: Record<JourneyChapter['key'], string> = {
   wonder: '01 / BEGIN',
   courage: '02 / STEP',
@@ -144,11 +154,12 @@ const practicalItems: readonly JourneyNavItem[] = [
 
 export const journeyNavigation: readonly JourneyNavItem[] = [
   eventItem,
+  studioItem,
   ...chapterItems,
   ...practicalItems,
 ];
 
-const JOURNEY_HEADER_IDS = ['event', 'schedule', 'venue'] as const;
+const JOURNEY_HEADER_IDS = ['event', 'schedule', 'venue', 'studio'] as const;
 
 export const journeyHeaderNavigation: readonly JourneyNavItem[] = JOURNEY_HEADER_IDS.map((id) => {
   const item = journeyNavigation.find((candidate) => candidate.id === id);

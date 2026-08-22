@@ -66,6 +66,8 @@ export function JourneyHeader() {
   }, [exploreOpen]);
 
   useEffect(() => {
+    if (pathname === '/studio') return;
+
     const handleKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return;
 
@@ -92,7 +94,7 @@ export function JourneyHeader() {
 
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [pathname]);
 
   function closeExplore({ restoreFocus = true }: { restoreFocus?: boolean } = {}) {
     restoreExploreFocusRef.current = restoreFocus;

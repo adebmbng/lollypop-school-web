@@ -1,0 +1,95 @@
+.controls {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--studio-border);
+  background: var(--studio-surface);
+}
+
+.headingRow {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-1);
+  color: var(--studio-highlight);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.headingRow h3 {
+  color: var(--studio-text);
+  font-size: var(--text-xl);
+}
+
+.reset {
+  min-height: 2.5rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--studio-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.reset:hover,
+.reset:focus-visible {
+  border-color: var(--studio-accent);
+  color: var(--studio-text);
+}
+
+.controlList {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.control {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.controlHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.controlHeader > span {
+  display: grid;
+  gap: 0.16rem;
+}
+
+.controlHeader strong {
+  color: var(--studio-text);
+  font-size: var(--text-sm);
+}
+
+.controlHeader small {
+  color: var(--studio-muted);
+  font-size: 0.72rem;
+}
+
+.controlHeader output {
+  min-width: 3.2rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--studio-border);
+  color: var(--studio-highlight);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.control input {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--studio-accent);
+  cursor: pointer;
+}

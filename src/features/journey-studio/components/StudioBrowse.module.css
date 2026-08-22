@@ -1,0 +1,305 @@
+.browse {
+  min-width: 0;
+  padding: clamp(var(--space-5), 4vw, var(--space-8));
+  background: var(--studio-content-background);
+  color: var(--studio-text);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+  align-items: end;
+  gap: var(--space-6);
+  padding-block-end: var(--space-5);
+  border-block-end: 1px solid var(--studio-border);
+}
+
+.headingCopy {
+  max-width: 40rem;
+}
+
+.eyebrow,
+.emptyCode {
+  margin: 0 0 var(--space-2);
+  color: var(--studio-highlight);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.headingCopy h1 {
+  max-width: 13ch;
+  color: var(--studio-text);
+  font-size: clamp(2.2rem, 5vw, 4.8rem);
+  line-height: 0.96;
+}
+
+.headingCopy > p:last-child {
+  max-width: 36rem;
+  margin-block-start: var(--space-4);
+  color: var(--studio-muted);
+  font-size: var(--text-md);
+}
+
+.searchField {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.1rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-sm);
+  background: var(--studio-surface);
+}
+
+.searchField:focus-within {
+  border-color: var(--studio-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--studio-accent) 18%, transparent);
+}
+
+.searchGlyph {
+  color: var(--studio-highlight);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--studio-text);
+}
+
+.searchField input::placeholder {
+  color: var(--studio-muted);
+}
+
+.searchField kbd {
+  color: var(--studio-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+.filter {
+  min-height: 2.4rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--studio-border);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--studio-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.filter:hover,
+.filter:focus-visible {
+  border-color: var(--studio-accent);
+  color: var(--studio-text);
+}
+
+.filterActive {
+  border-color: var(--studio-text);
+  background: var(--studio-text);
+  color: var(--studio-background);
+}
+
+.resultCount {
+  margin-inline-start: auto;
+  color: var(--studio-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--studio-border);
+  background: var(--studio-border);
+}
+
+.card {
+  min-width: 0;
+  background: var(--studio-surface);
+}
+
+.cardSelected {
+  background: var(--studio-surface-raised);
+}
+
+.cardButton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--studio-text);
+  text-align: start;
+  cursor: pointer;
+}
+
+.cardButton:hover .media img,
+.cardButton:focus-visible .media img {
+  transform: scale(1.04);
+}
+
+.media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 70% 30%, color-mix(in srgb, var(--studio-highlight) 38%, transparent), transparent 28%),
+    linear-gradient(135deg, var(--studio-surface-raised), var(--studio-background));
+}
+
+.media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+  transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base) var(--ease-out);
+}
+
+.mediaOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgb(0 0 0 / 0.52));
+}
+
+.mediaIndex {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-start: var(--space-3);
+  color: var(--studio-text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.cardBody {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--studio-highlight);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cardBody strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1;
+}
+
+.description {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--studio-muted);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+  color: var(--studio-text);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+.cardAction span {
+  color: var(--studio-accent);
+  font-size: 1.15rem;
+}
+
+.empty {
+  display: grid;
+  min-height: 18rem;
+  place-content: center;
+  gap: var(--space-2);
+  padding: var(--space-7);
+  border: 1px dashed var(--studio-border);
+  text-align: center;
+}
+
+.empty h2 {
+  color: var(--studio-text);
+  font-size: var(--text-xl);
+}
+
+.empty > p:not(.emptyCode) {
+  max-width: 28rem;
+  color: var(--studio-muted);
+}
+
+.empty button {
+  justify-self: center;
+  min-height: 2.75rem;
+  margin-block-start: var(--space-3);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--studio-accent);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--studio-text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 42rem) {
+  .browse {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .headingCopy h1 {
+    max-width: 14ch;
+  }
+
+  .resultCount {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img {
+    transition: none;
+  }
+}

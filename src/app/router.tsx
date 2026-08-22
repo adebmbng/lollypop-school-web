@@ -16,6 +16,7 @@ const ConfirmationPage = lazy(() => import('@/features/invitation/pages/Confirma
 const SeatsPage = lazy(() => import('@/features/seating/pages/SeatsPage'));
 const GraduateProfilePage = lazy(() => import('@/features/profile/pages/GraduateProfilePage'));
 const ScannerPage = lazy(() => import('@/features/profile/pages/ScannerPage'));
+const JourneyStudioPage = lazy(() => import('@/features/journey-studio/pages/JourneyStudioPage'));
 const AdminPage = lazy(() => import('@/features/admin/pages/AdminPage'));
 
 // The playground ships only in development; the dead branch is tree-shaken
@@ -50,6 +51,7 @@ export function AppRoutes() {
         <Route path="/i/:invitationToken/confirmation" element={<ConfirmationPage />} />
         <Route path="/g/:profileToken" element={<GraduateProfilePage />} />
         <Route path="/scan" element={<ScannerPage />} />
+        <Route path="/studio" element={<JourneyStudioPage />} />
         {PlaygroundPage ? <Route path="/playground" element={<PlaygroundPage />} /> : null}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
