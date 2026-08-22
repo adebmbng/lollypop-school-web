@@ -1,4 +1,5 @@
 import { journeyChapters } from '@/content/fixtures/journey';
+import type { JourneyChapter } from '@/content/fixtures/journey';
 
 export type JourneyNavGroupId = 'experience' | 'plan' | 'celebrate';
 
@@ -16,6 +17,8 @@ export interface JourneyNavItem {
   to: string;
   keywords: readonly string[];
   kind: 'route' | 'anchor';
+  atlasCode?: string;
+  atlasActionLabel?: string;
 }
 
 export const journeyNavGroups: readonly JourneyNavGroup[] = [
@@ -46,6 +49,14 @@ const eventItem: JourneyNavItem = {
   kind: 'route',
 };
 
+const chapterAtlasCodes: Record<JourneyChapter['key'], string> = {
+  wonder: '01 / BEGIN',
+  courage: '02 / STEP',
+  curiosity: '03 / DISCOVER',
+  celebration: '04 / CELEBRATE',
+  possibility: '05 / DREAM',
+};
+
 const chapterItems: readonly JourneyNavItem[] = journeyChapters.map((chapter) => ({
   id: chapter.key,
   group: 'experience',
@@ -54,6 +65,8 @@ const chapterItems: readonly JourneyNavItem[] = journeyChapters.map((chapter) =>
   to: `/#chapter-${chapter.key}`,
   keywords: [chapter.theme, chapter.key, 'chapter', 'journey'],
   kind: 'anchor',
+  atlasCode: chapterAtlasCodes[chapter.key],
+  atlasActionLabel: 'Open chapter',
 }));
 
 const practicalItems: readonly JourneyNavItem[] = [
@@ -65,6 +78,8 @@ const practicalItems: readonly JourneyNavItem[] = [
     to: '/schedule',
     keywords: ['calendar', 'timeline', 'rundown', 'agenda'],
     kind: 'route',
+    atlasCode: 'PLAN / 01',
+    atlasActionLabel: 'Open schedule',
   },
   {
     id: 'venue',
@@ -74,6 +89,8 @@ const practicalItems: readonly JourneyNavItem[] = [
     to: '/venue',
     keywords: ['where', 'location', 'directions', 'map'],
     kind: 'route',
+    atlasCode: 'PLAN / 02',
+    atlasActionLabel: 'Open venue',
   },
   {
     id: 'rsvp',
@@ -83,6 +100,8 @@ const practicalItems: readonly JourneyNavItem[] = [
     to: '/rsvp',
     keywords: ['attend', 'reply', 'guests', 'attendance'],
     kind: 'route',
+    atlasCode: 'PLAN / 03',
+    atlasActionLabel: 'Open RSVP',
   },
   {
     id: 'scan',

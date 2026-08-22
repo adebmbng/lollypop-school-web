@@ -5,40 +5,14 @@ import type { JourneyChapter } from '@/content/fixtures/journey';
 import type { JourneyNavItem } from '@/content/navigation';
 import styles from './JourneyAtlas.module.css';
 
-const chapterCodes = [
-  '01 / BEGIN',
-  '02 / STEP',
-  '03 / DISCOVER',
-  '04 / CELEBRATE',
-  '05 / DREAM',
-] as const;
+function getChapter(item: JourneyNavItem) {
+  const chapter = journeyChapters.find((candidate) => candidate.key === item.id);
 
-const practicalCards = [
-  { id: 'schedule', routeCode: 'PLAN / 01', action: 'Open schedule' },
-  { id: 'venue', routeCode: 'PLAN / 02', action: 'Open venue' },
-  { id: 'rsvp', routeCode: 'PLAN / 03', action: 'Open RSVP' },
-] as const;
-
-function getAnchorItem(chapter: JourneyChapter) {
-  const item = journeyNavigation.find(
-    (candidate) => candidate.kind === 'anchor' && candidate.id === chapter.key,
-  );
-
-  if (!item) {
-    throw new Error(`Missing journey anchor navigation item for ${chapter.key}`);
+  if (!chapter) {
+    throw new Error(`Missing chapter fixture for atlas navigation item ${item.id}`);
   }
 
-  return item;
-}
-
-function getPracticalItem(id: (typeof practicalCards)[number]['id']) {
-  const item = journeyNavigation.find((candidate) => candidate.kind === 'route' && candidate.id === id);
-
-  if (!item) {
-    throw new Error(`Missing practical journey navigation item for ${id}`);
-  }
-
-  return item;
+  return chapter;
 }
 
 function ChapterImage({ chapter }: { chapter: JourneyChapter }) {
@@ -81,61 +55,66 @@ function ChapterImage({ chapter }: { chapter: JourneyChapter }) {
 
 function ChapterCard({
   chapter,
-  index,
   item,
 }: {
   chapter: JourneyChapter;
-  index: number;
   item: JourneyNavItem;
 }) {
-  const href = item.to.replace(/^\/(?=#)/, '');
-
   return (
-    <li className={index === 0 ? styles.featuredChapter : styles.chapterItem}>
-      <a className={styles.card} href={href}>
-        <div className={styles.previewFrame}>
-          <span className={styles.previewMarker} aria-hidden="true" />
-          <ChapterImage chapter={chapter} />
-        </div>
-        <div className={styles.cardBody}>
-          <p className={styles.routeCode}>{chapterCodes[index]}</p>
-          <p className={styles.theme}>{chapter.theme}</p>
-          <h3>{chapter.title}</h3>
-          <p className={styles.copy}>{chapter.copy}</p>
-          <span className={styles.action}>Open chapter</span>
-        </div>
-      </a>
-    </li>
+    <a className={styles.card} href={item.to}>
+      <div className={styles.previewFrame}>
+        <span className={styles.previewMarker} aria-hidden="true" />
+        <ChapterImage chapter={chapter} />
+      </div>
+      <div className={styles.cardBody}>
+        <p className={styles.routeCode}>{item.atlasCode}</p>
+        <p className={styles.theme}>{chapter.theme}</p>
+        <h3>{chapter.title}</h3>
+        <p className={styles.copy}>{chapter.copy}</p>
+        <span className={styles.action}>{item.atlasActionLabel}</span>
+      </div>
+    </a>
   );
 }
 
-function PracticalCard({
-  item,
-  routeCode,
-  action,
-}: {
-  item: JourneyNavItem;
-  routeCode: string;
-  action: string;
-}) {
+function PracticalCard({ item }: { item: JourneyNavItem }) {
   return (
-    <li className={styles.practicalItem}>
-      <Link className={`${styles.card} ${styles.practicalCard}`} to={item.to}>
-        <div className={styles.practicalMarker} aria-hidden="true">
-          <span />
-        </div>
-        <div className={styles.cardBody}>
-          <p className={styles.routeCode}>{routeCode}</p>
-          <h3>{item.label}</h3>
-          <p className={styles.copy}>{item.description}</p>
-          <span className={styles.action}>{action}</span>
-        </div>
-      </Link>
-    </li>
+    <Link className={`${styles.card} ${styles.practicalCard}`} to={item.to}>
+      <div className={styles.practicalMarker} aria-hidden="true">
+        <span />
+      </div>
+      <div className={styles.cardBody}>
+        <p className={styles.routeCode}>{item.atlasCode}</p>
+        <h3>{item.label}</h3>
+        <p className={styles.copy}>{item.description}</p>
+        <span className={styles.action}>{item.atlasActionLabel}</span>
+      </div>
+    </Link>
+  );
+}
+
+function getAtlasChapterItems() {
+  return journeyNavigation.filter(
+    (item): item is JourneyNavItem =>
+      item.kind === 'anchor' &&
+      typeof item.atlasCode === 'string' &&
+      typeof item.atlasActionLabel === 'string',
+  );
+}
+
+function getAtlasPracticalItems() {
+  return journeyNavigation.filter(
+    (item): item is JourneyNavItem =>
+      item.kind === 'route' &&
+      typeof item.atlasCode === 'string' &&
+      typeof item.atlasActionLabel === 'string',
   );
 }
 
 export function JourneyAtlas() {
+  const chapterItems = getAtlasChapterItems();
+  const practicalItems = getAtlasPracticalItems();
+
   return (
     <section className={styles.section} aria-labelledby="journey-atlas-heading">
       <div className="container">
@@ -150,13 +129,13 @@ export function JourneyAtlas() {
 
         <div className={styles.layout}>
           <ol className={styles.chapterList}>
-            {journeyChapters.map((chapter, index) => (
-              <ChapterCard
-                chapter={chapter}
-                index={index}
-                item={getAnchorItem(chapter)}
-                key={chapter.key}
-              />
+            {chapterItems.map((item, index) => (
+              <li
+                className={index === 0 ? styles.featuredChapter : styles.chapterItem}
+                key={item.id}
+              >
+                <ChapterCard chapter={getChapter(item)} item={item} />
+              </li>
             ))}
           </ol>
 
@@ -166,13 +145,10 @@ export function JourneyAtlas() {
               <h3>Plan the day without hunting</h3>
             </div>
             <ul className={styles.practicalList}>
-              {practicalCards.map(({ id, routeCode, action }) => (
-                <PracticalCard
-                  action={action}
-                  item={getPracticalItem(id)}
-                  key={id}
-                  routeCode={routeCode}
-                />
+              {practicalItems.map((item) => (
+                <li className={styles.practicalItem} key={item.id}>
+                  <PracticalCard item={item} />
+                </li>
               ))}
             </ul>
           </div>
