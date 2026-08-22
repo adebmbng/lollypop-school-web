@@ -84,6 +84,7 @@ export function StudioDetail({
         <div className={styles.previewWash} aria-hidden="true" />
         <JourneyThreeScene
           className={styles.previewScene}
+          layout="fill"
           variant={variant}
           speed={options.speed}
           density={options.density}

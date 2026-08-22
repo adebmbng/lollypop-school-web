@@ -13,6 +13,7 @@ export interface JourneyThreeSceneProps {
   density?: number;
   orbitScale?: number;
   interactive?: boolean;
+  layout?: 'flow' | 'fill';
   label: string;
   className?: string;
 }
@@ -50,6 +51,7 @@ function sceneOptionsFromProps(props: JourneyScenePropsOnly): JourneySceneOption
 export function JourneyThreeScene({
   label,
   className,
+  layout = 'flow',
   ...props
 }: JourneyThreeSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -59,6 +61,7 @@ export function JourneyThreeScene({
   const frameRef = useRef<number | null>(null);
   const [state, setState] = useState<JourneySceneState>('pending');
   const classNames = className ? `${styles.scene} ${className}` : styles.scene;
+  const layoutStyle = layout === 'fill' ? { position: 'absolute' as const, inset: 0, minHeight: 0 } : undefined;
 
   optionsRef.current = sceneOptionsFromProps(props);
 
@@ -287,6 +290,7 @@ export function JourneyThreeScene({
     <div
       ref={hostRef}
       className={classNames}
+      style={layoutStyle}
       role="img"
       aria-label={label}
       data-testid="journey-three-scene"

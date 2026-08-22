@@ -81,6 +81,7 @@ export function Hero({ event }: { event: Event }) {
             <Suspense fallback={null}>
               <JourneyThreeScene
                 className={styles.threeScene}
+                layout="fill"
                 label="A softly moving constellation path"
                 variant="wonder"
                 speed={0.7}

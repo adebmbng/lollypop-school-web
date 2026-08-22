@@ -170,6 +170,16 @@ describe('JourneyThreeScene', () => {
     expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeInTheDocument();
   });
 
+  it('exposes an explicit fill layout for layered hero and Studio previews', () => {
+    render(<JourneyThreeScene label="Full-bleed preview" layout="fill" />);
+
+    expect(screen.getByTestId('journey-three-scene')).toHaveStyle({
+      inset: '0px',
+      minHeight: '0px',
+      position: 'absolute',
+    });
+  });
+
   it('resumes the existing renderer when the host re-enters the viewport', async () => {
     render(<JourneyThreeScene label="Resumable preview" />);
 
