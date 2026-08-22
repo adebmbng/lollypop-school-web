@@ -1394,6 +1394,17 @@ Exit criteria: the feature adds delight but never changes authorization, stores 
 
 Exit criteria: art is cohesive, every motion moment has an accessible static fallback, off-screen animation is paused, and performance/accessibility budgets still pass on a mid-range mobile device.
 
+### Phase 7B — ThreeUI-inspired browse shell and UX revamp (user-authorized)
+
+- [ ] Add the typed grouped navigation model and compact journey top bar.
+- [ ] Add the accessible local Explore command surface with keyboard shortcuts and empty states.
+- [ ] Add the home journey atlas with indexed chapter and practical route cards.
+- [ ] Refine the shared guest page frame with optional route metadata and next-step handoffs.
+- [ ] Verify responsive, keyboard, reduced-motion, image-blocked, and axe behavior for the new shell and browse surfaces.
+- [ ] Run the full quality gate and record the branch handoff.
+
+Exit criteria: the event is faster to browse and act on from desktop and mobile, all existing route/data/privacy contracts remain intact, and the new shell passes the full quality gate.
+
 ### Phase 8 — organizer operations, optional P1
 
 - [ ] Confirm roles/authentication and audit requirements. (proposal in docs/admin-roles.md + migration 0006 audit-table groundwork applied; confirmation itself needs the organizer)
@@ -1505,6 +1516,7 @@ Append decisions; do not rewrite history. Use date, decision, reason, owner, and
 | 2026-08-09 | Use the verified public Lollypop Preschool Bandung branch location and general contact channel | User requested the real Bandung location; the official branch listing and Indonesian education registry agree on Jl. Cipaganti No. 47 | Update typed fixtures, Supabase seed/migration, map links, and public recovery/contact copy; keep event date, schedule, RSVP data, and operational arrangements as fixtures until approved |
 | 2026-08-09 | Treat the school campus as the ceremony venue                                                  | User clarified that the venue is inside Lollypop Preschool Bandung                                                                    | State the school-campus venue in written directions and keep the verified Cipaganti address across all public and backend surfaces                                                         |
 | 2026-08-09 | Expand the motion scope into a prompt-driven animation system with optional decorative assets  | The existing brief had choreography but not enough implementation tasks or asset guidance for a premium animated experience           | Phase 7 now requires a motion inventory, focused build prompt, generated foreground/sparkle/confetti prompts, reduced-motion fallbacks, and device verification                            |
+| 2026-08-22 | Use ThreeUI as an interaction reference for a browseable event shell         | The user requested a UI/UX revamp using MengTo/threeui; its compact shell, grouped navigation, and local search improve orientation without changing event data or privacy boundaries | Add a typed journey navigation model, accessible Explore dialog, indexed home atlas, and optional guest-frame metadata; do not add Three.js/WebGL or copy reference assets/code |
 
 ---
 
