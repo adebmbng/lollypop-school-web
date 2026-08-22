@@ -1,0 +1,115 @@
+import { journeyChapters } from '@/content/fixtures/journey';
+
+export type JourneyNavGroupId = 'experience' | 'plan' | 'celebrate';
+
+export interface JourneyNavGroup {
+  id: JourneyNavGroupId;
+  label: string;
+  detail: string;
+}
+
+export interface JourneyNavItem {
+  id: string;
+  group: JourneyNavGroupId;
+  label: string;
+  description: string;
+  to: string;
+  keywords: readonly string[];
+  kind: 'route' | 'anchor';
+}
+
+export const journeyNavGroups: readonly JourneyNavGroup[] = [
+  {
+    id: 'experience',
+    label: 'Experience the story',
+    detail: 'Follow the five chapters that shape The Journey to Tomorrow.',
+  },
+  {
+    id: 'plan',
+    label: 'Plan your visit',
+    detail: 'Find the essentials for timing, arrival, and practical help.',
+  },
+  {
+    id: 'celebrate',
+    label: 'Celebrate each graduate',
+    detail: 'Open profile moments, privacy guidance, and keepsake-friendly tools.',
+  },
+];
+
+const chapterItems: readonly JourneyNavItem[] = journeyChapters.map((chapter) => ({
+  id: chapter.key,
+  group: 'experience',
+  label: chapter.title,
+  description: chapter.copy,
+  to: `/#chapter-${chapter.key}`,
+  keywords: [chapter.theme, chapter.key, 'chapter', 'journey'],
+  kind: 'anchor',
+}));
+
+const practicalItems: readonly JourneyNavItem[] = [
+  {
+    id: 'schedule',
+    group: 'plan',
+    label: 'Schedule',
+    description: 'See the full event rundown, key times, and what to expect next.',
+    to: '/schedule',
+    keywords: ['calendar', 'timeline', 'rundown', 'agenda'],
+    kind: 'route',
+  },
+  {
+    id: 'venue',
+    group: 'plan',
+    label: 'Venue',
+    description: 'Find where to go, arrival guidance, and practical directions for families.',
+    to: '/venue',
+    keywords: ['where', 'location', 'directions', 'map'],
+    kind: 'route',
+  },
+  {
+    id: 'rsvp',
+    group: 'plan',
+    label: 'RSVP',
+    description: 'Reply, review guest details, and keep your place on the journey.',
+    to: '/rsvp',
+    keywords: ['attend', 'reply', 'guests', 'attendance'],
+    kind: 'route',
+  },
+  {
+    id: 'scan',
+    group: 'celebrate',
+    label: 'Scan a graduate code',
+    description: 'Open a graduate profile from a QR card or typed access code.',
+    to: '/scan',
+    keywords: ['qr', 'profile', 'camera', 'code'],
+    kind: 'route',
+  },
+  {
+    id: 'privacy',
+    group: 'celebrate',
+    label: 'Privacy',
+    description: 'Read how invitation links, profile access, and camera moments stay privacy-safe.',
+    to: '/privacy',
+    keywords: ['policy', 'safety', 'camera', 'consent'],
+    kind: 'route',
+  },
+  {
+    id: 'accessibility',
+    group: 'plan',
+    label: 'Accessibility',
+    description: 'Check support details for step-free access, readable guidance, and help on arrival.',
+    to: '/accessibility',
+    keywords: ['access', 'support', 'wheelchair', 'assistance'],
+    kind: 'route',
+  },
+  {
+    id: 'offline',
+    group: 'plan',
+    label: 'Offline essentials',
+    description: 'Keep the core event details handy when your connection disappears.',
+    to: '/offline',
+    keywords: ['download', 'connection', 'cached', 'backup'],
+    kind: 'route',
+  },
+];
+
+export const journeyNavigation: readonly JourneyNavItem[] = [...chapterItems, ...practicalItems];

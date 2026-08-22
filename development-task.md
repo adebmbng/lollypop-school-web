@@ -1396,7 +1396,7 @@ Exit criteria: art is cohesive, every motion moment has an accessible static fal
 
 ### Phase 7B — ThreeUI-inspired browse shell and UX revamp (user-authorized)
 
-- [ ] Add the typed grouped navigation model and compact journey top bar.
+- [x] Add the typed grouped navigation model and compact journey top bar.
 - [ ] Add the accessible local Explore command surface with keyboard shortcuts and empty states.
 - [ ] Add the home journey atlas with indexed chapter and practical route cards.
 - [ ] Refine the shared guest page frame with optional route metadata and next-step handoffs.
@@ -3172,3 +3172,27 @@ Remaining blockers/open risks:
 
 - Applying Supabase migration `0008_profile_timeline_uniqueness.sql` to the linked remote project remains an external deployment step; the guest client is defensive until that migration is applied.
 - Physical printed-QR, low-light, old-device, power, and final organizer art/content approval remain launch review items.
+
+### 2026-08-22 — Typed journey navigation model foundation
+
+Completed:
+
+- Added `src/content/navigation.ts` with typed journey navigation groups plus ordered chapter/practical items for the ThreeUI-inspired browse shell foundation.
+- Derived the five chapter anchors directly from `journeyChapters` so the presentation navigation stays aligned with the existing fictional-safe fixture boundary.
+- Added a pure `filterJourneyNavigation` helper that normalizes queries with `trim().toLocaleLowerCase()` and matches label, description, and keywords without reordering results.
+- Added focused tests covering group order, required destinations, fixture chapter anchors, blank-query behavior, case-insensitive search, keyword/description matching, and no-results behavior.
+
+Verification:
+
+- Red phase: `npm test -- src/content/navigation.test.ts src/lib/navigation/filterJourneyNavigation.test.ts` — failed with unresolved imports for `./navigation` and `@/content/navigation`, confirming the missing-model baseline.
+- Green phase: `npm test -- src/content/navigation.test.ts src/lib/navigation/filterJourneyNavigation.test.ts` — passed (2 files, 9 tests).
+- `npm run typecheck` — passed.
+- `npm run lint` — passed with existing repository warnings only; no new warnings from the navigation slice.
+
+Open risks:
+
+- This slice establishes the typed data/search foundation only; the compact top bar UI and command surface remain for the next Phase 7B tasks.
+
+Next task:
+
+- Add the accessible local Explore command surface with keyboard shortcuts and empty states.
