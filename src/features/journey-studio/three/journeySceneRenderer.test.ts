@@ -49,19 +49,25 @@ import {
   getJourneyScenePalette,
   normalizeJourneySceneOptions,
 } from './journeySceneRenderer';
+import type { JourneySceneVariant } from '../catalog';
 
 describe('journey scene renderer contract', () => {
   it('maps every story variant to a complete visual palette', () => {
-    expect(getJourneyScenePalette('wonder')).toEqual({
-      ribbon: '#f59a57',
-      node: '#f3c84b',
-      glow: '#fff8ec',
-    });
-    expect(getJourneyScenePalette('celebration')).toEqual({
-      ribbon: '#f7688e',
-      node: '#f3c84b',
-      glow: '#fff8ec',
-    });
+    const variants: readonly JourneySceneVariant[] = [
+      'wonder',
+      'courage',
+      'curiosity',
+      'celebration',
+      'possibility',
+    ];
+
+    expect(variants.map((variant) => getJourneyScenePalette(variant))).toEqual([
+      { ribbon: '#f59a57', node: '#f3c84b', glow: '#fff8ec' },
+      { ribbon: '#64cdb1', node: '#f7688e', glow: '#fff8ec' },
+      { ribbon: '#69b8e8', node: '#8174d8', glow: '#fff8ec' },
+      { ribbon: '#f7688e', node: '#f3c84b', glow: '#fff8ec' },
+      { ribbon: '#8174d8', node: '#69b8e8', glow: '#fff8ec' },
+    ]);
   });
 
   it('clamps live controls to the bounded renderer contract', () => {
