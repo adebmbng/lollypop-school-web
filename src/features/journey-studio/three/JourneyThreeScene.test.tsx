@@ -91,7 +91,7 @@ async function enterViewport() {
 }
 
 describe('JourneyThreeScene', () => {
-  it('keeps a labeled static host when the capability gate disables WebGL', async () => {
+  it('keeps a labeled static host when reduced motion disables the enhancement', async () => {
     shouldUseJourneySceneMock.mockReturnValue(false);
 
     render(<JourneyThreeScene label="A live journey scene" />);
@@ -101,6 +101,56 @@ describe('JourneyThreeScene', () => {
     expect(host).toHaveAccessibleName('A live journey scene');
     expect(host.querySelector('canvas')).not.toBeInTheDocument();
     expect(createRendererMock).not.toHaveBeenCalled();
+  });
+
+  it('keeps a labeled static host when the low-power gate disables the enhancement', () => {
+    shouldUseJourneySceneMock.mockReturnValue(false);
+
+    render(<JourneyThreeScene label="A low-power static scene" />);
+
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'fallback',
+    );
+    expect(createRendererMock).not.toHaveBeenCalled();
+  });
+
+  it('reactivates after reduced motion is disabled while the host remains visible', async () => {
+    let onMotionChange: ((event: MediaQueryListEvent) => void) | undefined;
+    const mediaQuery = {
+      matches: true,
+      media: '(prefers-reduced-motion: reduce)',
+      onchange: null,
+      addEventListener: (_type: string, listener: (event: MediaQueryListEvent) => void) => {
+        onMotionChange = listener;
+      },
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(() => false),
+    };
+    vi.stubGlobal('matchMedia', () => mediaQuery);
+    shouldUseJourneySceneMock.mockReturnValue(false);
+    render(<JourneyThreeScene label="Reactivating scene" />);
+
+    act(() => {
+      TestIntersectionObserver.latest?.trigger(true);
+    });
+    expect(createRendererMock).not.toHaveBeenCalled();
+
+    shouldUseJourneySceneMock.mockReturnValue(true);
+    act(() => {
+      onMotionChange?.({ matches: false } as MediaQueryListEvent);
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+
+    expect(createRendererMock).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'ready',
+    );
   });
 
   it('creates the renderer only after the host intersects the viewport', async () => {
@@ -225,6 +275,75 @@ describe('JourneyThreeScene', () => {
       'error',
     );
     expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeNull();
+  });
+
+  it('disposes the renderer when a mounted resize fails', async () => {
+    const renderer = createFakeRenderer();
+    createRendererMock.mockReturnValue(renderer);
+    render(<JourneyThreeScene label="Mounted resize error preview" />);
+
+    await enterViewport();
+    renderer.resize.mockImplementation(() => {
+      throw new Error('mounted resize failed');
+    });
+
+    act(() => {
+      TestResizeObserver.latest?.trigger();
+    });
+
+    expect(renderer.dispose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'error',
+    );
+  });
+
+  it('disposes the renderer when a render frame fails', async () => {
+    const renderer = createFakeRenderer();
+    let frameCallback: FrameRequestCallback | undefined;
+    renderer.render.mockImplementation(() => {
+      throw new Error('render failed');
+    });
+    createRendererMock.mockReturnValue(renderer);
+    vi.stubGlobal(
+      'requestAnimationFrame',
+      vi.fn((callback: FrameRequestCallback) => {
+        frameCallback = callback;
+        return 1;
+      }),
+    );
+    render(<JourneyThreeScene label="Render error preview" />);
+
+    await enterViewport();
+    act(() => {
+      frameCallback?.(16);
+    });
+
+    expect(renderer.dispose).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId('journey-three-scene')).toHaveAttribute(
+      'data-journey-scene-state',
+      'error',
+    );
+  });
+
+  it('cancels pending renderer work when the document becomes hidden', async () => {
+    const originalHidden = document.hidden;
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false });
+    const view = render(<JourneyThreeScene label="Hidden tab preview" />);
+
+    act(() => {
+      TestIntersectionObserver.latest?.trigger(true);
+      Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+
+    expect(createRendererMock).not.toHaveBeenCalled();
+    expect(screen.getByTestId('journey-three-scene').querySelector('canvas')).toBeNull();
+    view.unmount();
+    Object.defineProperty(document, 'hidden', { configurable: true, value: originalHidden });
   });
 
   it('disposes the renderer when the host unmounts', async () => {
