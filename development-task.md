@@ -1396,7 +1396,7 @@ Exit criteria: art is cohesive, every motion moment has an accessible static fal
 
 ### Phase 7B — ThreeUI-inspired browse shell and UX revamp (user-authorized)
 
-- [x] Add the typed grouped navigation model and compact journey top bar.
+- [ ] Add the typed grouped navigation model and compact journey top bar.
 - [ ] Add the accessible local Explore command surface with keyboard shortcuts and empty states.
 - [ ] Add the home journey atlas with indexed chapter and practical route cards.
 - [ ] Refine the shared guest page frame with optional route metadata and next-step handoffs.
@@ -3191,7 +3191,7 @@ Verification:
 
 Open risks:
 
-- This slice establishes the typed data/search foundation only; the compact top bar UI and command surface remain for the next Phase 7B tasks.
+- The typed grouped navigation/filter foundation is complete, but the compact top bar UI and command surface remain pending in the next Phase 7B tasks.
 
 Next task:
 

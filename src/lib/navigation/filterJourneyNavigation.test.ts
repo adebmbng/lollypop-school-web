@@ -7,16 +7,22 @@ describe('filterJourneyNavigation', () => {
     expect(filterJourneyNavigation(journeyNavigation, '   ')).toEqual(journeyNavigation);
   });
 
-  it('matches a practical route by label or keyword without changing source order', () => {
-    const result = filterJourneyNavigation(journeyNavigation, 'where');
+  it('matches a practical route by literal label without changing source order', () => {
+    const result = filterJourneyNavigation(journeyNavigation, 'Venue');
 
     expect(result.map((item) => item.id)).toEqual(['venue']);
   });
 
-  it('matches by description text', () => {
+  it('matches by keyword text', () => {
     const result = filterJourneyNavigation(journeyNavigation, 'calendar');
 
     expect(result.map((item) => item.id)).toEqual(['schedule']);
+  });
+
+  it('matches by description text', () => {
+    const result = filterJourneyNavigation(journeyNavigation, 'disappears');
+
+    expect(result.map((item) => item.id)).toEqual(['offline']);
   });
 
   it('matches case-insensitively', () => {
