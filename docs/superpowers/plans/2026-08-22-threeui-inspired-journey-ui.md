@@ -86,7 +86,6 @@
 - Create: `src/components/layout/JourneyCommandDialog.tsx`
 - Create: `src/components/layout/JourneyCommandDialog.module.css`
 - Create: `src/components/layout/JourneyCommandDialog.test.tsx`
-- Modify: `src/components/feedback/Dialog.module.css` only if the new dialog needs a safe max-width hook; do not alter Dialog behavior
 - Modify: `src/app/App.tsx`
 - Modify: `src/app/App.css`
 - Modify: `src/app/App.test.tsx`
