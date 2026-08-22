@@ -49,7 +49,17 @@ export default function SchedulePage() {
   };
 
   return (
-    <GuestPageFrame theme="event" ariaLabelledBy="schedule-title">
+    <GuestPageFrame
+      theme="event"
+      ariaLabelledBy="schedule-title"
+      routeCode="EVENT / 01"
+      routeLabel="Day schedule"
+      nextStep={
+        <Button asChild variant="secondary">
+          <Link to="/venue">Plan your arrival</Link>
+        </Button>
+      }
+    >
       <StoryIntro
         eyebrow="Schedule"
         title={<span id="schedule-title">The day unfolds</span>}

@@ -131,7 +131,21 @@ export default function RsvpPage() {
   }
 
   return (
-    <GuestPageFrame theme="invitation" ariaLabelledBy="rsvp-title">
+    <GuestPageFrame
+      theme="invitation"
+      ariaLabelledBy="rsvp-title"
+      routeCode="INVITE / 02"
+      routeLabel="RSVP steps"
+      nextStep={
+        <p>
+          {answer === 'yes'
+            ? 'After you submit, we’ll guide you to seat selection.'
+            : answer === 'no'
+              ? 'After you submit, we’ll save the response and show your confirmation.'
+              : 'Once the RSVP is complete, the next stop is seats or confirmation.'}
+        </p>
+      }
+    >
       <StoryIntro
         eyebrow="RSVP"
         title={<span id="rsvp-title">Your response</span>}

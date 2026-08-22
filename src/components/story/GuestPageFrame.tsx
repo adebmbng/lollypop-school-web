@@ -9,6 +9,9 @@ export interface GuestPageFrameProps {
   ariaLabelledBy?: string;
   art?: ReactNode;
   className?: string;
+  routeCode?: string;
+  routeLabel?: string;
+  nextStep?: ReactNode;
 }
 
 export function GuestPageFrame({
@@ -17,6 +20,9 @@ export function GuestPageFrame({
   ariaLabelledBy,
   art,
   className,
+  routeCode,
+  routeLabel,
+  nextStep,
 }: GuestPageFrameProps) {
   return (
     <section
@@ -30,7 +36,22 @@ export function GuestPageFrame({
           {art}
         </div>
       ) : null}
-      <div className={styles.content}>{children}</div>
+      <div className={styles.content}>
+        {routeCode || routeLabel ? (
+          <div className={styles.routeMeta}>
+            {routeCode ? <span className={styles.routeCode}>{routeCode}</span> : null}
+            {routeCode && routeLabel ? <span className={styles.routeRule} aria-hidden="true" /> : null}
+            {routeLabel ? <span className={styles.routeLabel}>{routeLabel}</span> : null}
+          </div>
+        ) : null}
+        {children}
+        {nextStep ? (
+          <div className={styles.nextStep}>
+            <p className={styles.nextStepEyebrow}>Next step</p>
+            <div className={styles.nextStepContent}>{nextStep}</div>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

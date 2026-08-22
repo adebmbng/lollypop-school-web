@@ -9,6 +9,7 @@ import {
   StoryState,
   TrustPanel,
 } from './';
+import styles from './GuestPageFrame.module.css';
 
 describe('guest story primitives', () => {
   it('keeps a themed page intro and keepsake content in normal document flow', () => {
@@ -29,6 +30,51 @@ describe('guest story primitives', () => {
     expect(screen.getByRole('heading', { name: 'The day unfolds' })).toBeInTheDocument();
     expect(screen.getByText('A simple sequence of moments for the whole family.')).toBeVisible();
     expect(screen.getByText('Doors open at nine.')).toBeVisible();
+    expect(screen.queryByText('EVENT / 01')).not.toBeInTheDocument();
+    expect(screen.queryByText('Next step')).not.toBeInTheDocument();
+  });
+
+  it('renders optional route metadata and a next-step handoff before and after the page content', () => {
+    renderWithProviders(
+      <GuestPageFrame
+        theme="event"
+        ariaLabelledBy="schedule-title"
+        routeCode="EVENT / 01"
+        routeLabel="Schedule"
+        nextStep={<a href="/venue">Continue to venue details</a>}
+      >
+        <StoryIntro
+          eyebrow="Schedule"
+          title={<span id="schedule-title">The day unfolds</span>}
+          lead="A simple sequence of moments for the whole family."
+        />
+        <KeepsakeCard tone="cream">
+          <p>Doors open at nine.</p>
+        </KeepsakeCard>
+      </GuestPageFrame>,
+    );
+
+    const frame = screen.getByTestId('guest-page-frame');
+    const metadata = frame.querySelector(`.${styles.routeMeta}`);
+    const nextStep = frame.querySelector(`.${styles.nextStep}`);
+    const heading = screen.getByRole('heading', { name: 'The day unfolds' });
+    const handoffLink = screen.getByRole('link', { name: 'Continue to venue details' });
+
+    expect(metadata).not.toBeNull();
+    expect(nextStep).not.toBeNull();
+    if (!metadata || !nextStep) {
+      throw new Error('Expected route metadata and next step containers to render.');
+    }
+
+    expect(metadata).toHaveTextContent('EVENT / 01');
+    expect(metadata).toHaveTextContent('Schedule');
+    expect(nextStep).toContainElement(handoffLink);
+    expect(metadata.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(heading.compareDocumentPosition(nextStep) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
   });
 
   it('exposes progress, trust, and actions with semantic labels', () => {

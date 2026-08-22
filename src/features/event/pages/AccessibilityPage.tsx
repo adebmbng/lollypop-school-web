@@ -5,6 +5,7 @@ import {
   StoryState,
   TrustPanel,
 } from '@/components/story';
+import { Button } from '@/components/primitives/Button';
 import { useEvent } from '../useEvent';
 import styles from './AccessibilityPage.module.css';
 
@@ -32,7 +33,17 @@ export default function AccessibilityPage() {
   }
 
   return (
-    <GuestPageFrame theme="trust" ariaLabelledBy="accessibility-title">
+    <GuestPageFrame
+      theme="trust"
+      ariaLabelledBy="accessibility-title"
+      routeCode="TRUST / 02"
+      routeLabel="Accessibility guide"
+      nextStep={
+        <Button asChild variant="secondary">
+          <a href="/venue">Check the venue plan</a>
+        </Button>
+      }
+    >
       <StoryIntro
         eyebrow="Accessibility"
         title={<span id="accessibility-title">Welcoming everyone</span>}

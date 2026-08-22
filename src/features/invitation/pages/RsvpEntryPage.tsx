@@ -23,7 +23,17 @@ export default function RsvpEntryPage() {
   }
 
   return (
-    <GuestPageFrame theme="invitation" ariaLabelledBy="rsvp-entry-title">
+    <GuestPageFrame
+      theme="invitation"
+      ariaLabelledBy="rsvp-entry-title"
+      routeCode="INVITE / 00"
+      routeLabel="Private RSVP entry"
+      nextStep={
+        <Button asChild variant="secondary">
+          <Link to="/schedule">Review the schedule first</Link>
+        </Button>
+      }
+    >
       <StoryIntro
         eyebrow="Private RSVP"
         title={<span id="rsvp-entry-title">Begin your private journey</span>}

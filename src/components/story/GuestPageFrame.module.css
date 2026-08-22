@@ -97,6 +97,58 @@
   padding: clamp(var(--space-5), 5vw, var(--space-8));
 }
 
+.routeMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  color: color-mix(in srgb, var(--story-ink) 72%, var(--story-accent));
+  font-size: var(--font-size-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.routeCode {
+  font-weight: 700;
+}
+
+.routeRule {
+  flex: 0 0 clamp(2.5rem, 12vw, 4.5rem);
+  height: 1px;
+  background: color-mix(in srgb, var(--story-accent) 30%, transparent);
+}
+
+.routeLabel {
+  color: color-mix(in srgb, var(--story-ink) 88%, var(--story-accent));
+}
+
+.nextStep {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid color-mix(in srgb, var(--story-accent) 18%, transparent);
+}
+
+.nextStepEyebrow {
+  margin: 0;
+  color: color-mix(in srgb, var(--story-ink) 72%, var(--story-accent));
+  font-size: var(--font-size-label);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.nextStepContent {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.nextStepContent :global(p) {
+  margin: 0;
+}
+
 @media (min-width: 48rem) {
   .frame {
     min-height: 0;
@@ -105,5 +157,14 @@
   .content {
     gap: var(--space-7);
     padding: clamp(var(--space-7), 7vw, var(--space-9));
+  }
+
+  .routeMeta {
+    gap: var(--space-3);
+  }
+
+  .nextStep {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
   }
 }

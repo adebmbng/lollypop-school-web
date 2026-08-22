@@ -5,7 +5,13 @@ import styles from './OfflinePage.module.css';
 
 export default function OfflinePage() {
   return (
-    <GuestPageFrame theme="offline" ariaLabelledBy="offline-title">
+    <GuestPageFrame
+      theme="offline"
+      ariaLabelledBy="offline-title"
+      routeCode="OFFLINE / 01"
+      routeLabel="Cached essentials"
+      nextStep={<p>Reconnect, then reopen the event page for the latest public details.</p>}
+    >
       <StoryIntro
         eyebrow="A quiet pause"
         title={<span id="offline-title">You&apos;re offline</span>}

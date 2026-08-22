@@ -170,7 +170,18 @@ export default function ScannerPage() {
   }
 
   return (
-    <GuestPageFrame theme="trust" className={styles.page} ariaLabelledBy="scanner-title">
+    <GuestPageFrame
+      theme="trust"
+      className={styles.page}
+      ariaLabelledBy="scanner-title"
+      routeCode="PROFILE / 00"
+      routeLabel="QR scanner"
+      nextStep={
+        <Button asChild variant="secondary">
+          <a href="#manual-title">Enter the code manually</a>
+        </Button>
+      }
+    >
       <StoryIntro
         eyebrow="Private QR access"
         title={<span id="scanner-title">Open a graduate&apos;s story</span>}

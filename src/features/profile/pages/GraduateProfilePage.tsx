@@ -109,6 +109,13 @@ export default function GraduateProfilePage() {
       theme="profile"
       className={[styles.page, themeClass].join(' ')}
       ariaLabelledBy="profile-name"
+      routeCode="PROFILE / 01"
+      routeLabel="Graduate keepsake"
+      nextStep={
+        <Button asChild variant="secondary">
+          <Link to="/privacy">Read the privacy promise</Link>
+        </Button>
+      }
     >
       <StoryIntro
         eyebrow="Graduate story"

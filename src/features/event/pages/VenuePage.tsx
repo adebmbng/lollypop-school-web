@@ -29,7 +29,17 @@ export default function VenuePage() {
   }
 
   return (
-    <GuestPageFrame theme="event" ariaLabelledBy="venue-title">
+    <GuestPageFrame
+      theme="event"
+      ariaLabelledBy="venue-title"
+      routeCode="EVENT / 02"
+      routeLabel="Venue guide"
+      nextStep={
+        <Button asChild variant="secondary">
+          <Link to="/rsvp">Open the RSVP page</Link>
+        </Button>
+      }
+    >
       <StoryIntro
         eyebrow="Venue"
         title={<span id="venue-title">Find your way here</span>}

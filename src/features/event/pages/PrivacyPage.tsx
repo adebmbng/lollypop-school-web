@@ -5,7 +5,17 @@ import styles from './PrivacyPage.module.css';
 
 export default function PrivacyPage() {
   return (
-    <GuestPageFrame theme="trust" ariaLabelledBy="privacy-title">
+    <GuestPageFrame
+      theme="trust"
+      ariaLabelledBy="privacy-title"
+      routeCode="TRUST / 01"
+      routeLabel="Privacy promise"
+      nextStep={
+        <Button asChild variant="secondary">
+          <Link to="/accessibility">Read accessibility commitments</Link>
+        </Button>
+      }
+    >
       <StoryIntro
         eyebrow="Privacy"
         title={<span id="privacy-title">Your privacy, plainly</span>}

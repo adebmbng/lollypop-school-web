@@ -77,7 +77,23 @@ export default function InvitationPage() {
   }).format(new Date(invitation.rsvpDeadline));
 
   return (
-    <GuestPageFrame theme="invitation" ariaLabelledBy="invitation-title">
+    <GuestPageFrame
+      theme="invitation"
+      ariaLabelledBy="invitation-title"
+      routeCode="INVITE / 01"
+      routeLabel="Invitation reveal"
+      nextStep={
+        opened ? (
+          <Button asChild variant="secondary">
+            <Link to={`/i/${invitationToken}/rsvp`}>
+              {invitation.status === 'pending' ? 'Continue to RSVP' : 'Update your response'}
+            </Link>
+          </Button>
+        ) : (
+          <p>Open the invitation to unlock your private RSVP path.</p>
+        )
+      }
+    >
       {!opened ? (
         <>
           <StoryIntro

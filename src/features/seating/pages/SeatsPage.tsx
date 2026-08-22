@@ -142,7 +142,19 @@ export default function SeatsPage() {
   const seconds = timeLeft !== null ? Math.floor((timeLeft % 60000) / 1000) : 0;
 
   return (
-    <GuestPageFrame theme="seating" ariaLabelledBy="seating-title">
+    <GuestPageFrame
+      theme="seating"
+      ariaLabelledBy="seating-title"
+      routeCode="PLAN / 03"
+      routeLabel="Seating selection"
+      nextStep={
+        <p>
+          {hold
+            ? 'Confirm the held seats to continue to your response summary.'
+            : 'Hold your seats here, then continue to confirmation.'}
+        </p>
+      }
+    >
       <StoryIntro
         eyebrow="Choose your place"
         title={<span id="seating-title">{layout?.name}</span>}

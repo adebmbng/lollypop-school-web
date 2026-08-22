@@ -49,7 +49,23 @@ export default function ConfirmationPage() {
   };
 
   return (
-    <GuestPageFrame theme="invitation" ariaLabelledBy="confirmation-title">
+    <GuestPageFrame
+      theme="invitation"
+      ariaLabelledBy="confirmation-title"
+      routeCode="INVITE / 03"
+      routeLabel="Confirmation"
+      nextStep={
+        accepted ? (
+          <Button asChild variant="secondary">
+            <Link to="/venue">Review arrival details</Link>
+          </Button>
+        ) : (
+          <Button asChild variant="secondary">
+            <Link to="/schedule">Keep the schedule close</Link>
+          </Button>
+        )
+      }
+    >
       {accepted ? (
         <div className={styles.celebrationWrap} aria-hidden="true">
           {enhancedMotion ? (
